@@ -9,7 +9,10 @@ import { PmLeser } from "../pmtiles_node.mjs";
 function heil(f) {
   try {
     const L = new PmLeser(f); const gr = fs.statSync(f).size;
-    if (gr !== L.dataOff + L.dataLen) return `${f}: Größe ${gr}, erwartet ${L.dataOff + L.dataLen}`;
+    // Teile dürfen in beliebiger Reihenfolge liegen (Planetiler schreibt z. B. die Beschreibung ans Ende): Datei endet mit dem letzten Teil
+    const ende = Math.max(L.rootOff + L.rootLen, L.metaOff + L.metaLen, L.leafOff + L.leafLen, L.dataOff + L.dataLen);
+    if (gr !== ende) return `${f}: Größe ${gr}, erwartet ${ende}`;
+    if (L.metaLen) L.meta();   // Beschreibung lesbar
     if (!L.root.length) return `${f}: leeres Verzeichnis`;
     const erste = L.root[0]; if (erste.run === 0) L.dir(L.leafOff + erste.off, erste.len);   // erstes Blatt lesbar
     const letzte = L.root[L.root.length - 1]; if (letzte.run === 0) L.dir(L.leafOff + letzte.off, letzte.len);
