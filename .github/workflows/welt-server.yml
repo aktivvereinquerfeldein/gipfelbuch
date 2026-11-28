@@ -35,6 +35,10 @@ on:
         description: "Anzahl Reliefserver (je 16 geteilte Kerne)"
         type: string
         default: "2"
+      weiter_von:
+        description: "Nach Abbruch: Stand des abgebrochenen Laufs (z. B. 2026-11-28-1317). Fertige Teile (Grundkarte, Wege, Kartenstücke) werden übernommen, nur der Rest neu gerechnet. Leer = alles neu"
+        type: string
+        default: ""
       max_stunden:
         description: "Server werden spätestens nach so vielen Stunden gelöscht"
         type: string
@@ -65,12 +69,16 @@ jobs:
           M="${{ inputs.modus }}"; V="${{ inputs.verteilt }}"; N="${{ inputs.relief_server }}"; [ "${{ inputs.relief }}" = ja ] || N=0
           H="${{ inputs.max_stunden }}"; [ -n "$H" ] || { [ "$M" = voll ] && H=60 || H=4; }
           S=$(date -u +%Y-%m-%d-%H%M); echo "S=$S" >> $GITHUB_ENV
+          W="${{ inputs.weiter_von }}"; W=$(printf '%s' "$W" | tr -d '[:space:]')
+          if [ -n "$W" ]; then echo "$W" | grep -qE '^[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{4}$' || { echo "::error::weiter_von muss wie 2026-11-28-1317 aussehen"; exit 1; }
+            [ "${{ inputs.relief }}" = nein ] || { echo "::error::Weitermachen nur für die Karte: relief=nein setzen"; exit 1; }; fi
           ssh-keygen -t ed25519 -N "" -f lauf -q
           hcloud ssh-key create --name "welt-lauf-$S" --public-key-from-file lauf.pub --label qfe=welt-lauf > /dev/null
           hcloud ssh-key describe qfe-claude-mac > /dev/null 2>&1 || hcloud ssh-key create --name qfe-claude-mac --public-key-from-file karte/welt/claude_mac.pub > /dev/null
           git archive --format=tar.gz --prefix=gipfelbuch/ HEAD > repo.tgz
           O="-i lauf -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10 -o LogLevel=ERROR"
           echo "### Welt-Server ($M, Stand $S)" >> $GITHUB_STEP_SUMMARY
+          [ -z "$W" ] || echo "- Weitermachen ab Stand $W (fertige Teile aus R2 karte/welt/$W/ werden übernommen)" >> $GITHUB_STEP_SUMMARY
 
           # anlegen NAME "TYP1 TYP2 …" AUFGABE RELIEF_SERVER VOLUME_GB
           anlegen() {
@@ -93,8 +101,8 @@ jobs:
             for i in $(seq 1 60); do ssh $O root@$IP true 2>/dev/null && break; sleep 5; done
             scp $O repo.tgz root@$IP:/root/ && ssh $O root@$IP "tar -xzf /root/repo.tgz -C /root && rm /root/repo.tgz"
             PT=""   # Planetiler-Zwischendaten auf die Zusatzplatte (lokale Platte zu klein für die Welt, Lauf 26.11.)
-            printf 'MODUS=%s\nS=%s\nAUFGABE=%s\nRELIEF_SERVER=%s\nSERVER_ID=%s\nVOLUME_ID=%s\nPT_TMP=%s\nRELIEF=%s\nRELIEF_Z16=%s\nHCLOUD_TOKEN=%s\nRCLONE_CONFIG_R2_ACCESS_KEY_ID=%s\nRCLONE_CONFIG_R2_SECRET_ACCESS_KEY=%s\n' \
-              "$M" "$S" "$auf" "$rs" "$ID" "$VID" "$PT" "${{ inputs.relief }}" "${{ inputs.relief_z16 }}" "$HCLOUD_TOKEN" "$R2K" "$R2S" | ssh $O root@$IP "umask 077; cat > /root/welt.env"
+            printf 'MODUS=%s\nS=%s\nAUFGABE=%s\nRELIEF_SERVER=%s\nSERVER_ID=%s\nVOLUME_ID=%s\nPT_TMP=%s\nRELIEF=%s\nRELIEF_Z16=%s\nWEITER=%s\nHCLOUD_TOKEN=%s\nRCLONE_CONFIG_R2_ACCESS_KEY_ID=%s\nRCLONE_CONFIG_R2_SECRET_ACCESS_KEY=%s\n' \
+              "$M" "$S" "$auf" "$rs" "$ID" "$VID" "$PT" "${{ inputs.relief }}" "${{ inputs.relief_z16 }}" "$W" "$HCLOUD_TOKEN" "$R2K" "$R2S" | ssh $O root@$IP "umask 077; cat > /root/welt.env"
             scp $O karte/welt/loeschen.sh root@$IP:/root/loeschen.sh
             ssh $O root@$IP "chmod 700 /root/loeschen.sh && systemd-run --unit=welt-wachhund --on-active=${H}h /root/loeschen.sh && \
               systemd-run --unit=welt bash -c 'bash /root/gipfelbuch/karte/welt/welt.sh > /root/welt.log 2>&1'"

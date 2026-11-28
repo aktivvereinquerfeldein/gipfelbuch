@@ -23,7 +23,9 @@ export TMPDIR=$ARBEIT/tmp; mkdir -p $TMPDIR
 export RCLONE_CONFIG_R2_TYPE=s3 RCLONE_CONFIG_R2_PROVIDER=Cloudflare RCLONE_CONFIG_R2_NO_CHECK_BUCKET=true \
   RCLONE_CONFIG_R2_ENDPOINT=https://fbcade196ec6ad17a597c7ae5d75b31b.r2.cloudflarestorage.com \
   RCLONE_CONFIG_R2_ACCESS_KEY_ID RCLONE_CONFIG_R2_SECRET_ACCESS_KEY
-BUCKET=qfeaktivfotos; ZIEL="karte/welt/$S/welt"; [ "$MODUS" = probe ] && ZIEL="karte/welt/$S-probe/welt"
+# WEITER = Stand eines abgebrochenen Laufs: dessen fertige Teile (Grundkarte, Wege, Kartenstücke) aus R2 nehmen und dort weiterschreiben
+WEITER=${WEITER:-}; DS=${WEITER:-$S}
+BUCKET=qfeaktivfotos; ZIEL="karte/welt/$DS/welt"; [ "$MODUS" = probe ] && ZIEL="karte/welt/$DS-probe/welt"
 CPU=$(nproc); RAM=$(free -g | awk '/Mem:/{print $2}')
 PLANETILER=0.9.1
 schritt() { echo; echo "=== $(date -u +%H:%M) $*"; echo "$(date -u +%FT%TZ) $*" >> $ARBEIT/schritte.txt; }
@@ -53,11 +55,34 @@ fi
 rclone version | head -1
 if [ "$AUFGABE" != relief ]; then
 
+# ---------- Weitermachen nach Abbruch: fertige Teile holen und prüfen (kaputt oder unvollständig = neu rechnen) ----------
+HAT_G=0; HAT_Z=0   # HAT_G: Grundkarte da, HAT_Z: Wege + Kartenstücke da
+if [ -n "$WEITER" ]; then
+  schritt "Weitermachen ab Stand $WEITER: fertige Teile aus $ZIEL holen"
+  R2Z="r2:$BUCKET/$ZIEL"
+  if rclone copyto "$R2Z/grundkarte.pmtiles" grundkarte.pmtiles --multi-thread-streams 16 && node $K/welt/pm_pruefen.mjs grundkarte.pmtiles; then HAT_G=1
+  else echo "Grundkarte nicht (heil) vorhanden, wird neu gerechnet"; rm -f grundkarte.pmtiles; fi
+  mkdir -p zp
+  if rclone copyto "$R2Z/wege.pmtiles" wege.pmtiles --multi-thread-streams 16 && node $K/welt/pm_pruefen.mjs wege.pmtiles \
+     && rclone copy "$R2Z/" zp --include "zellen-*" --transfers 16 && node $K/welt/pm_pruefen.mjs --zellen zp; then HAT_Z=1
+  else echo "Wege/Kartenstücke nicht (heil) vorhanden, werden neu gerechnet"; rm -rf wege.pmtiles zp; fi
+  echo "übernommen: Grundkarte $HAT_G, Wege und Kartenstücke $HAT_Z"
+  if [ $HAT_Z = 1 ]; then echo "Regionen übernommen von Stand $WEITER" > regionen.log; fi
+fi
+
 # ---------- 2. Regionen und Weltdatei ----------
 schritt "Regionen bestimmen"
 if [ "$MODUS" = probe ]; then python3 $K/welt/regionen.py regionen.tsv --nur liechtenstein,andorra
 else python3 $K/welt/regionen.py regionen.tsv --max-gb 1.2; fi
 cat regionen.tsv | head -5; wc -l regionen.tsv
+
+mkdir -p r
+LADER=""
+lader() { [ $HAT_Z = 0 ] || return 0   # Regionen schon laden, solange die Grundkarte rechnet (nur Netz, kaum Rechenzeit)
+  ( mkdir -p pbf; while IFS=$'\t' read -r n u b; do echo "$n $u"; done < regionen.tsv | xargs -P 3 -n 2 sh -c '[ -s "pbf/$0.pbf" ] || curl -sSfL --retry 5 -o "pbf/$0.pbf.tmp" "$1" && mv "pbf/$0.pbf.tmp" "pbf/$0.pbf" || echo "Download $0 fehlgeschlagen"'
+  ) > laden.log 2>&1 &
+  LADER=$!; }
+if [ $HAT_G = 1 ]; then lader; else
 
 schritt "Zusatzdaten Grundkarte (Meer, Natural Earth, Seenamen)"
 mkdir -p data/sources
@@ -82,11 +107,7 @@ ls -la planet.osm.pbf
 
 # ---------- 3. Grundkarte (Planetiler, wie Österreich) – gleichzeitig laden die Regionen ----------
 schritt "Grundkarte Welt (Planetiler)"
-mkdir -p r
-( # Regionen schon laden, solange die Grundkarte rechnet (nur Netz, kaum Rechenzeit)
-  mkdir -p pbf; while IFS=$'\t' read -r n u b; do echo "$n $u"; done < regionen.tsv | xargs -P 3 -n 2 sh -c '[ -s "pbf/$0.pbf" ] || curl -sSfL --retry 5 -o "pbf/$0.pbf.tmp" "$1" && mv "pbf/$0.pbf.tmp" "pbf/$0.pbf" || echo "Download $0 fehlgeschlagen"'
-) > laden.log 2>&1 &
-LADER=$!
+lader
 XMX=$(( RAM * 55 / 100 )); STOR=mmap
 # Knotentabelle: „array“ nur bei viel Speicher (ganze Welt, über 120 GB), sonst „sparsearray“ (sonst eine riesige Datei, die bei wenig Speicher hängt)
 NM=sparsearray; [ "$RAM" -ge 120 ] && [ "$MODUS" = voll ] && NM=array
@@ -98,10 +119,12 @@ grep -E "Finished|archive|features" planetiler.log | tail -8
 rm -rf "${PT_TMP:-$ARBEIT/pt-tmp}" planet.osm.pbf; ls -la grundkarte.pmtiles
 rclone copyto grundkarte.pmtiles "r2:$BUCKET/$ZIEL/grundkarte.pmtiles" --s3-chunk-size 128M --s3-upload-concurrency 16 &
 HOCH1=$!
+fi   # Ende Grundkarte
 
+if [ $HAT_Z = 0 ]; then
 # ---------- 4. Regionen rechnen (wie Österreich) ----------
 schritt "Regionen rechnen ($(wc -l < regionen.tsv) Stück)"
-wait $LADER || true
+[ -z "$LADER" ] || wait $LADER || true
 # so viele gleichzeitig, wie Speicher frei ist (große Regionen zuerst; GNU parallel startet eine neue erst bei 12 GB frei, kleine Server: ein Viertel)
 echo "Kerne: $CPU, Speicher: $RAM GB"
 # Adresse durch die schon geladene Datei ersetzen (region.sh lädt sonst selbst)
@@ -139,6 +162,7 @@ schritt "Kartenstücke packen"
 python3 $K/welt/zellen_pack.py r zp $(( CPU < 16 ? CPU : 16 ))
 rclone copy zp "r2:$BUCKET/$ZIEL/" --transfers 16 --s3-chunk-size 64M &
 HOCH3=$!
+fi   # Ende Regionen, Wege, Kartenstücke
 
 # ---------- 7. Kartenpaket Welt (viele Stücke gleichzeitig) ----------
 schritt "Kartenpaket Welt"
@@ -183,8 +207,8 @@ print("PRUEFUNG", "OK" if ok else "FEHLER")
 EOF
 schritt "Hochladen"
 rclone copyto paket.pmtiles "r2:$BUCKET/$ZIEL/paket.pmtiles" --s3-chunk-size 128M --s3-upload-concurrency 16
-wait $HOCH1 $HOCH2 $HOCH3
-{ echo "# Welt-Server $S (Modus $MODUS)"; echo; echo "- Ziel in R2: $ZIEL/"; echo "- Server: $CPU Kerne, $RAM GB"
+for p in ${HOCH1:-} ${HOCH2:-} ${HOCH3:-}; do wait $p; done   # nur eigene Uploads (ein leeres „wait“ würde ewig auf den Melder warten)
+{ echo "# Welt-Server $S (Modus $MODUS)"; echo; echo "- Ziel in R2: $ZIEL/"; if [ -n "$WEITER" ]; then echo "- Weitergemacht ab Stand $WEITER: Grundkarte übernommen $HAT_G, Wege und Kartenstücke übernommen $HAT_Z"; fi; echo "- Server: $CPU Kerne, $RAM GB"
   echo "- Regionen: $(wc -l < regionen.tsv), fertig $(grep -c '^ok' regionen.log || true), fehlgeschlagen: $(grep '^FEHLT2 ' regionen.log | cut -d' ' -f2 | tr '\n' ' ')"
   for f in grundkarte.pmtiles wege.pmtiles paket.pmtiles; do echo "- $f: $(( $(stat -c %s $f) / 1000000 )) MB"; done
   echo "- Kartenstücke: $(du -sh zp | cut -f1) in $(ls zp/*.pmtiles | wc -l) Dateien"
@@ -201,7 +225,7 @@ w = json.load(open('welt-alt.json')); p = json.load(open('paket.pmtiles.json'));
 reg = [g for g in w.get('regionen', []) if g.get('name') != 'welt']
 reg.append({"name": "welt", "paket": "$ZIEL/paket.pmtiles", "gebiet": [[[[-180,-85.06],[180,-85.06],[180,85.06],[-180,85.06],[-180,-85.06]]]],
             "bounds": [-180,-85.06,180,85.06], "minzoomEigen": 0, "huelle": p["huelle"], "kacheln": p["kacheln"], "bytes": p["bytes"],
-            "zellen": "$ZIEL/", "cell": z["cell"], "pack": z["pack"], "osm": "planet $S"})
+            "zellen": "$ZIEL/", "cell": z["cell"], "pack": z["pack"], "osm": "planet $DS"})
 vl = w.get('vector_layers') or p['vector_layers']
 json.dump({"stand": "$S", "erzeugt": "$S", "regionen": reg, "vector_layers": vl}, open('welt-neu.json', 'w'), ensure_ascii=False)
 EOF
