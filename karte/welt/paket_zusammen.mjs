@@ -35,21 +35,28 @@ for (const t of TEILE) {
 }
 if (pf) fs.writeSync(fd, puffer, 0, pf); fs.closeSync(fd);
 
+// Zahlen (varint) in ein wachsendes Byte-Feld schreiben: eine JS-Liste fasst nur ~134 Mio. Werte (Welt: ~100 Mio. Einträge × 5 Werte)
+function schreiber() { let B = new Uint8Array(1 << 16), k = 0;
+  const vi = v => { if (k + 10 > B.length) { const x = new Uint8Array(B.length * 2); x.set(B); B = x; }
+    while (v >= 128) { B[k++] = (v % 128) | 128; v = Math.floor(v / 128); } B[k++] = v; };
+  return { vi, fertig: () => B.subarray(0, k) }; }
 function dirBytes(a, b) {
-  const o = []; const vi = v => { while (v >= 128) { o.push((v % 128) | 128); v = Math.floor(v / 128); } o.push(v); };
+  const o = schreiber(); const vi = o.vi;
   vi(b - a); let last = 0; for (let i = a; i < b; i++) { vi(EID[i] - last); last = EID[i]; }
   for (let i = a; i < b; i++) vi(ERUN[i]); for (let i = a; i < b; i++) vi(ELEN[i]);
   for (let i = a; i < b; i++) { if (i > a && EOFF[i] === EOFF[i - 1] + ELEN[i - 1]) vi(0); else vi(EOFF[i] + 1); }
-  return zlib.gzipSync(Buffer.from(o), { level: 9 });
+  return zlib.gzipSync(o.fertig(), { level: 9 });
 }
 function dirAus(R) { // R = [{id, off, len}] (Blätter)
-  const o = []; const vi = v => { while (v >= 128) { o.push((v % 128) | 128); v = Math.floor(v / 128); } o.push(v); };
+  const o = schreiber(); const vi = o.vi;
   vi(R.length); let last = 0; for (const e of R) { vi(e.id - last); last = e.id; } for (const e of R) vi(0); for (const e of R) vi(e.len);
   for (let i = 0; i < R.length; i++) { const e = R[i]; if (i > 0 && e.off === R[i - 1].off + R[i - 1].len) vi(0); else vi(e.off + 1); }
-  return zlib.gzipSync(Buffer.from(o), { level: 9 });
+  return zlib.gzipSync(o.fertig(), { level: 9 });
 }
-let root = dirBytes(0, n), leaves = [], leafLen = 0;
-if (root.length > 16384 - 127) {
+// Wurzel nur bei wenigen Einträgen direkt versuchen (passt sonst ohnehin nicht in 16 KB), sonst gleich Blätter
+const BLATT_AB = +(process.env.PAKET_BLATT_AB ?? 100000);
+let root = n <= BLATT_AB ? dirBytes(0, n) : null, leaves = [], leafLen = 0;
+if (!root || root.length > 16384 - 127) {
   for (let gr = 4096; ; gr *= 2) {
     const R = []; leaves = []; leafLen = 0;
     for (let i = 0; i < n; i += gr) { const b = dirBytes(i, Math.min(n, i + gr)); R.push({ id: EID[i], off: leafLen, len: b.length }); leaves.push(b); leafLen += b.length; }
