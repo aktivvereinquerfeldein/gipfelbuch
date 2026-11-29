@@ -758,7 +758,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2130</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2131</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -2014,11 +2014,15 @@ function reliefUmschalten(){
   try{ const an=$("#l-hill")?$("#l-hill").checked:true; const gb=map.getLayer("bf-relief")&&map.getLayoutProperty("bf-landuse","visibility")!=="none";
     const c=map.getCenter(), z0=map.getZoom(), B=RELIEF_BOUNDS, in_=(b,m)=>c.lng>b[0]+m&&c.lng<b[2]-m&&c.lat>b[1]+m&&c.lat<b[3]-m;
     const drin=gb&&in_(B,.05);
-    const g=in_(RW_KERN,.05)?10.3:in_(RW_ALPEN,0)?9.4:in_(RW_EUROPA,0)?6.4:3.4;            // bis hierher Reliefbilder „weit“ (Daten: Alpen bis 11, Europa bis 8, Welt bis 5)
+    let g=in_(RW_KERN,.05)?10.3:in_(RW_ALPEN,0)?9.4:in_(RW_EUROPA,0)?6.4:3.4;
+    // v2131: Welt – die kantigen Reliefbilder „weit“ gibt es überall bis Zoom 11 (Gebirge bis 12): sie tragen bis 11,7 und blenden bis 12,5 aus,
+    // genau dann ist das feine Relief voll da. Vorher kam dazwischen (10,5–12) nur der weiche Live-Schatten (Marcel: „verblasst“).
+    const tm1=map.style&&map.style.tileManagers, hat1m=!!(WELT&&tm1&&tm1.relief1m&&(()=>{ try{ return tm1.relief1m.getRenderableIds().length>0; }catch(e){ return false; } })());
+    if(WELT) g=11.4;            // bis hierher Reliefbilder „weit“ (Daten: Alpen bis 11, Europa bis 8, Welt bis 5)
     const hillAn=an&&z0>=g-.2; // v2030: Geländemodell schon etwas früher laden (unsichtbar), damit beim schnellen Reinzoomen sofort ein grober Schatten da ist statt gar keinem // v2028: Schatten (Geländemodell, ca. 1,3 MB je Ansicht) erst laden, wenn er sichtbar wird // v2020: weiche Live-Schatten überall (wie weiter draußen), feine Reliefbilder nur noch 0,35 für Details – keine Kante an der Reliefgrenze                                  // live Schatten nur außerhalb der feinen Bilder und erst danach
-    const z=[an,gb,drin,g,hillAn].join(); if(z===RELIEF_ZUST) return; RELIEF_ZUST=z;
+    const z=[an,gb,drin,g,hillAn,hat1m].join(); if(z===RELIEF_ZUST) return; RELIEF_ZUST=z;
     map.setLayoutProperty("hill","visibility",(gb?hillAn:an)?"visible":"none");
-    map.setPaintProperty("hill","hillshade-exaggeration", !gb?0.3:(g>=10?["interpolate",["linear"],["zoom"],g+.3,0,g+1.1,.85,Math.max(11.5,g+1.15),.85,12.5,.3]:["interpolate",["linear"],["zoom"],g+.3,0,g+1.1,.85]));
+    map.setPaintProperty("hill","hillshade-exaggeration", !gb?0.3:WELT?(hat1m?["interpolate",["linear"],["zoom"],11.5,0,12.2,.85,12.5,.6,13,.3]:["interpolate",["linear"],["zoom"],11.5,0,12.3,.85]):(g>=10?["interpolate",["linear"],["zoom"],g+.3,0,g+1.1,.85,Math.max(11.5,g+1.15),.85,12.5,.3]:["interpolate",["linear"],["zoom"],g+.3,0,g+1.1,.85]));
     if(map.getLayer("bf-reliefw")){ map.setLayoutProperty("bf-reliefw","visibility",an&&gb?"visible":"none"); RW_G=g; RW_NOT=null; reliefLuecke(); /* v2028: Ausblenden beginnt mit dem Schatten (g+.3); v2030: Deckkraft setzt reliefLuecke */ }
     for(const id of ["bf-relief","bf-relief1m"]) if(map.getLayer(id)){ map.setLayoutProperty(id,"visibility",an&&gb?"visible":"none"); map.setPaintProperty(id,"raster-opacity",RELIEF_OP); }
     if(map.getLayer("bf-wood-ueber")) map.setLayoutProperty("bf-wood-ueber","visibility",gb?"visible":"none");
@@ -2026,6 +2030,7 @@ function reliefUmschalten(){
   }catch(e){}
 }
 map.on("load",reliefUmschalten); map.on("moveend",reliefUmschalten); map.on("zoom",reliefUmschalten);
+if(WELT) map.on("sourcedata",e=>{ if(e&&e.sourceId==="relief1m") reliefUmschalten(); }); // v2131: Schatten passend dazu, ob feines Relief da ist
 // v2030: Solange nach schnellem Zoomen weder Schatten noch Reliefbilder da sind (sie laden noch), bleibt das weite Relief als Ersatz
 // stehen und blendet erst danach weich aus – vorher war die Karte dort ein paar Sekunden flach und heller (z. B. ab Zoom 12).
 let RW_G=10.3, RW_NOT=null, RW_T=0, RW_SEIT=0;
