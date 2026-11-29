@@ -758,7 +758,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2129</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2130</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1731,8 +1731,12 @@ function weltEbene(l){ if(!WELT_AN()) return l; const s=l.source;
   if(s==="wcf") return {...l,source:"ofm","source-layer":"wcf_water"};
   if(s==="wnc"&&!/-v$/.test(l.id)) return {...l,source:"ofm","source-layer":"wnc_water_name",maxzoom:15};
   return l; }
-if(WELT_AN()){ delete style.sources.lcf; delete style.sources.wcf; delete style.sources.wege; style.sources.wnc={...style.sources.wnc,minzoom:15};
-  const L=[]; for(const l of style.layers){ L.push(weltEbene(l)); if(l.source==="wnc"){ L.push({...l,id:l.id+"-v",minzoom:15}); VLAYERS.add(l.id); } } style.layers=L; }
+// v2130: Im Weltpaket stecken die Wege erst ab Zoom 11 (kleinere Kacheln bei Zoom 10). Was die App schon ab 10,4/10,5 zeigt (schmale Straßen,
+// lange Forststraßen, Lifte), kommt dafür bis Zoom 11 aus einer eigenen Quelle „weltwege“ (nur Zoom-10-Kacheln) – gleiche Daten, gleiche Darstellung.
+const WELTWEGE={type:"vector",tiles:[GB_ORIGIN+"/karte/welt/wege/{z}/{x}/{y}.pbf"],minzoom:10,maxzoom:10};
+function weltZ10(l){ return WELT_AN()&&l.source==="wege"&&(l.minzoom??0)<11?{...l,id:l.id+"-z10",source:"weltwege",maxzoom:11}:null; }
+if(WELT_AN()){ delete style.sources.lcf; delete style.sources.wcf; delete style.sources.wege; style.sources.wnc={...style.sources.wnc,minzoom:15}; style.sources.weltwege=WELTWEGE;
+  const L=[]; for(const l of style.layers){ L.push(weltEbene(l)); const c=weltZ10(l); if(c) L.push(c); if(l.source==="wnc"){ L.push({...l,id:l.id+"-v",minzoom:15}); VLAYERS.add(l.id); } } style.layers=L; }
 const lastView=(()=>{ try{ return JSON.parse(localStorage.getItem("gipfelbuch.view")||"null"); }catch(e){ return null; } })();
 const map = new maplibregl.Map({ container:"map", style, center:lastView?.c||[9.76,47.17], zoom:lastView?.z??12, maxZoom:18, maxPitch:75, attributionControl:{compact:true}, maxTileCacheSize:1500, refreshExpiredTiles:false, fadeDuration:150, pixelRatio:Math.min(2,devicePixelRatio||1) }); // v2027: höchstens doppelte Pixeldichte (iPhone hat dreifache: 44 % weniger Pixel je Bild, Zoomen flüssiger)
 // v2057: Handy – Infofenster (Gipfel, Hütte, Ort …) immer ganz sichtbar: freien Platz suchen und die Karte so weit verschieben,
@@ -1760,15 +1764,17 @@ function closeAllPops(){ [...OPEN_POPS].forEach(p=>{ try{ p.remove(); }catch(e){
     return r; }; }
 // v2032: Das Umschalten der Pixeldichte beim Zoomen/Wischen (v2031) ist wieder entfernt – die Karte war dabei unscharf und das Ziehen am Mac blockiert. Immer volle Schärfe.
 // Änderungen an einer Wege-Ebene gelten auch für ihre Vektor-Kopie (Sichtbarkeit, Filter, Antippen)
-for(const fn of ["setLayoutProperty","setPaintProperty","setFilter","setLayerZoomRange"]){ const o=map[fn].bind(map); map[fn]=(id,...a)=>{ const r=o(id,...a); if(VLAYERS.has(id)&&map.getLayer(id+"-v")) o(id+"-v",...(fn==="setFilter"?[ersetzeOnr(a[0]),...a.slice(1)]:a)); return r; }; }
+for(const fn of ["setLayoutProperty","setPaintProperty","setFilter","setLayerZoomRange"]){ const o=map[fn].bind(map); map[fn]=(id,...a)=>{ const r=o(id,...a); if(VLAYERS.has(id)&&map.getLayer(id+"-v")) o(id+"-v",...(fn==="setFilter"?[ersetzeOnr(a[0]),...a.slice(1)]:a));
+    if(fn!=="setLayerZoomRange") for(const z of [id+"-z10",id+"-v-z10"]) if(map.getLayer(z)) o(z,...(fn==="setFilter"&&/-v-z10$/.test(z)?[ersetzeOnr(a[0]),...a.slice(1)]:a)); return r; }; } // v2130: Zoom-10-Kopien (Welt) mitführen
 { const q=map.queryRenderedFeatures.bind(map); map.queryRenderedFeatures=(g,o)=>{ if(g&&!Array.isArray(g)&&!(g.x!==undefined)&&o===undefined){ o=g; g=undefined; } if(o&&o.layers) o={...o,layers:o.layers.flatMap(id=>VLAYERS.has(id)&&map.getLayer(id+"-v")?[id,id+"-v"]:[id])}; return g===undefined?q(o):q(g,o); };
   const on=map.on.bind(map); map.on=(t,id,...a)=>{ if(typeof id==="string"&&a.length&&typeof a[0]==="function"){ const r=on(t,id,...a); if(VKANDIDAT.has(id)) on(t,id+"-v",...a); return r; } return on(t,id,...a); }; }
 // erster Start: Wege-Vektorkacheln nachträglich einschalten, sobald der Server sie meldet
 async function wegeEinschalten(){ if(KSW||!KS.ok||!KS.wege) return;
   try{ const r=await ksFetch("/karte/abdeckung.json",8000); if(!r.ok) return; KSAB=await r.json(); localStorage.setItem("gipfelbuch.ksab",JSON.stringify(KSAB)); }catch(e){ return; }
-  const go=()=>{ if(KSW||map.getSource("wege")) return; try{ if(!WELT_AN()) map.addSource("wege",wegeQuelle()); map.setGlobalStateProperty("hikeOn",!!$("#l-hike")?.checked);
-      const ls=map.getStyle().layers; for(const c of vekKopien(ls)){ const i=ls.findIndex(l=>l.id===c.nach); map.addLayer(weltEbene(c.l),ls[i+1]?.id); VLAYERS.add(c.nach); }
-      { const j=ls.findIndex(l=>l.id==="bf-lift-goods"); if(j>=0){ for(const l of liftEbenen()) map.addLayer(weltEbene(l),ls[j+1]?.id); LIFT_OFM.forEach(id=>map.getLayer(id)&&map.setPaintProperty(id,"line-opacity",0)); }
+  const go=()=>{ if(KSW||map.getSource("wege")) return; try{ if(!WELT_AN()) map.addSource("wege",wegeQuelle()); else if(!map.getSource("weltwege")) map.addSource("weltwege",WELTWEGE); map.setGlobalStateProperty("hikeOn",!!$("#l-hike")?.checked);
+      const dazu=(l,vor)=>{ map.addLayer(weltEbene(l),vor); const c=weltZ10(l); if(c) map.addLayer(c,vor); };
+      const ls=map.getStyle().layers; for(const c of vekKopien(ls)){ const i=ls.findIndex(l=>l.id===c.nach); dazu(c.l,ls[i+1]?.id); VLAYERS.add(c.nach); }
+      { const j=ls.findIndex(l=>l.id==="bf-lift-goods"); if(j>=0){ for(const l of liftEbenen()) dazu(l,ls[j+1]?.id); LIFT_OFM.forEach(id=>map.getLayer(id)&&map.setPaintProperty(id,"line-opacity",0)); }
         const k=map.getStyle().layers.findIndex(l=>l.id==="bf-lift-label"); if(k>=0&&!map.getLayer("bf-lift-label-w")){ map.addLayer(weltEbene(LIFT_LABEL_W),map.getStyle().layers[k+1]?.id); map.setLayoutProperty("bf-lift-label","visibility","none"); } }
       KSW=true; refreshRoutes(); }catch(e){ console.warn("Wege-Vektorkacheln",e); } };
   if(map.isStyleLoaded()) go(); else map.once("load",go); }

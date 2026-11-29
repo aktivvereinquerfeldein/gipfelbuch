@@ -293,6 +293,22 @@ export async function karte(req, env, ctx, p) {
     });
   }
 
+  // v2130: Welt – Wege-Kacheln Zoom 10 (schmale Straßen, lange Forststraßen, Lifte ab 10,4/10,5). Nur, wenn das Weltpaket sie erst ab Zoom 11
+  // enthält (Region welt: wegeAb > 10), sonst leer – dann stecken sie schon in der Paket-Kachel.
+  m = p.match(/^\/karte\/welt\/wege\/(\d{1,2})\/(\d{1,6})\/(\d{1,6})\.pbf$/);
+  if (m) {
+    const z = +m[1], x = +m[2], y = +m[3];
+    const w = await zusatzAktuell(env, "welt"); const r = w && w.regionen ? w.regionen.find(g => g.name === "welt") : null;
+    if (!r || !r.wege || !(r.wegeAb > 10) || z < 10 || z >= r.wegeAb || x >= 2 ** z || y >= 2 ** z) return new Response(null, { status: 204, headers: { ...CORS, "Cache-Control": "public, max-age=300" } });
+    return edgeCache(req, ctx, `weltwege/${w.stand}/${z}/${x}/${y}`, async () => {
+      try {
+        const t = await pmTile(env, r.wege, z, x, y);
+        if (t) return tileResponse(t, "welt");
+        return new Response(null, { status: 204, headers: { ...CORS, "Cache-Control": MAXAGE_TILE } });
+      } catch (e) { return new Response("Fehler", { status: 503, headers: CORS }); }
+    });
+  }
+
   // v2129: Welt (Testmodus ?welt=1) – Kartenstücke der ganzen Welt. Im bisherigen Gebiet (Österreich + Südtirol) genau wie /karte/zellen
   // (mit Hütten-Öffnungszeiten), sonst aus den Paketdateien der Region „welt“ (karte/welt/<Stand>/welt/zellen-<ebene>.pmtiles, je Zelle
   // eine Kachel: z = pack.z, x = ix + pack.ox, y = iy + pack.oy, Inhalt wie bisher gzip-JSON im Overpass-Format).

@@ -88,6 +88,8 @@ const roh = t => t ? (t[0] === 0x1f && t[1] === 0x8b ? zlib.gunzipSync(t) : t) :
 // beide Kachelfolgen sind nach Nummer sortiert: zusammen durchlaufen
 const VON = process.env.PAKET_VON !== undefined ? +process.env.PAKET_VON : null, BIS = VON !== null ? +process.env.PAKET_BIS : null;
 const MINZ = process.env.PAKET_MINZ !== undefined ? +process.env.PAKET_MINZ : 8;
+// v2130: Wege-Kacheln (w, l, g) erst ab diesem Zoom ins Paket (Welt: 11 – in Zoom 10 sieht man sie erst ab 10,4, sie kommen dort aus eigener Quelle)
+const W_AB = process.env.PAKET_W_AB !== undefined ? +process.env.PAKET_W_AB : 10;
 function* vereint(a, b) {
   let x = a.next(), y = b ? b.next() : { done: true };
   while (!x.done || !y.done) {
@@ -128,7 +130,7 @@ for (const id of IDS) {
   const [z, x, y] = idZuZxy(id);
   if (!innen(z, x, y)) zahl0.grenze++;
   const st = [roh(basis(z, x, y))];
-  if (W && z >= 10) { const w = W.kachel(z, x, y); if (w) { st.push(roh(w)); zahl.wege++; } }
+  if (W && z >= Math.max(10, W_AB)) { const w = W.kachel(z, x, y); if (w) { st.push(roh(w)); zahl.wege++; } }
   if (z >= 10 && z <= 12) { const b = umbenennen(await mvtAusKindern(z, x, y, abort, (zz, xx, yy) => ctx.lcfHole(zz, xx, yy), "landcover", /^(grass|farmland|wood|rock|sand)$/), "lcf_landcover"); if (b.length) { st.push(b); zahl.lcf++; } }
   if (z >= 9 && z <= 10) { const hole = (zz, xx, yy) => zz >= 11 ? ctx.lcfHole(zz, xx, yy) : mvtAusKindern(zz, xx, yy, abort, hole, "water", null);
     const b = umbenennen(await mvtAusKindern(z, x, y, abort, hole, "water", null), "wcf_water"); if (b.length) { st.push(b); zahl.wcf++; } }

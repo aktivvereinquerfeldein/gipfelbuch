@@ -25,6 +25,8 @@ export RCLONE_CONFIG_R2_TYPE=s3 RCLONE_CONFIG_R2_PROVIDER=Cloudflare RCLONE_CONF
   RCLONE_CONFIG_R2_ACCESS_KEY_ID RCLONE_CONFIG_R2_SECRET_ACCESS_KEY
 # WEITER = Stand eines abgebrochenen Laufs: dessen fertige Teile (Grundkarte, Wege, Kartenstücke) aus R2 nehmen und dort weiterschreiben
 WEITER=${WEITER:-}; DS=${WEITER:-$S}
+# v2130: Wege erst ab Zoom WEGE_AB ins Paket (11 = Zoom 10 ohne Wege, kleinere Kacheln); eigener Dateiname, damit das laufende Paket bleibt
+WEGE_AB=${WEGE_AB:-10}; PN=paket.pmtiles; [ "$WEGE_AB" -gt 10 ] && PN=paket-w$WEGE_AB.pmtiles; export PAKET_W_AB=$WEGE_AB
 BUCKET=qfeaktivfotos; ZIEL="karte/welt/$DS/welt"; [ "$MODUS" = probe ] && ZIEL="karte/welt/$DS-probe/welt"
 CPU=$(nproc); RAM=$(free -g | awk '/Mem:/{print $2}')
 PLANETILER=0.9.1
@@ -206,7 +208,7 @@ with open('paket.pmtiles','rb') as f:
 print("PRUEFUNG", "OK" if ok else "FEHLER")
 EOF
 schritt "Hochladen"
-rclone copyto paket.pmtiles "r2:$BUCKET/$ZIEL/paket.pmtiles" --s3-chunk-size 128M --s3-upload-concurrency 16
+rclone copyto paket.pmtiles "r2:$BUCKET/$ZIEL/$PN" --s3-chunk-size 128M --s3-upload-concurrency 16
 for p in ${HOCH1:-} ${HOCH2:-} ${HOCH3:-}; do wait $p; done   # nur eigene Uploads (ein leeres „wait“ würde ewig auf den Melder warten)
 { echo "# Welt-Server $S (Modus $MODUS)"; echo; echo "- Ziel in R2: $ZIEL/"; if [ -n "$WEITER" ]; then echo "- Weitergemacht ab Stand $WEITER: Grundkarte übernommen $HAT_G, Wege und Kartenstücke übernommen $HAT_Z"; fi; echo "- Server: $CPU Kerne, $RAM GB"
   echo "- Regionen: $(wc -l < regionen.tsv), fertig $(grep -c '^ok' regionen.log || true), fehlgeschlagen: $(grep '^FEHLT2 ' regionen.log | cut -d' ' -f2 | tr '\n' ' ')"
@@ -223,7 +225,7 @@ if [ "$MODUS" = voll ] && grep -q "PRUEFUNG OK" pruefung.txt; then
 import json
 w = json.load(open('welt-alt.json')); p = json.load(open('paket.pmtiles.json')); z = json.load(open('zp/zellen-index.json'))
 reg = [g for g in w.get('regionen', []) if g.get('name') != 'welt']
-reg.append({"name": "welt", "paket": "$ZIEL/paket.pmtiles", "gebiet": [[[[-180,-85.06],[180,-85.06],[180,85.06],[-180,85.06],[-180,-85.06]]]],
+reg.append({"name": "welt", "paket": "$ZIEL/$PN", "wegeAb": $WEGE_AB, "wege": "$ZIEL/wege.pmtiles", "gebiet": [[[[-180,-85.06],[180,-85.06],[180,85.06],[-180,85.06],[-180,-85.06]]]],
             "bounds": [-180,-85.06,180,85.06], "minzoomEigen": 0, "huelle": p["huelle"], "kacheln": p["kacheln"], "bytes": p["bytes"],
             "zellen": "$ZIEL/", "cell": z["cell"], "pack": z["pack"], "osm": "planet $DS"})
 vl = w.get('vector_layers') or p['vector_layers']

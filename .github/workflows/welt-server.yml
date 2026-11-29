@@ -35,6 +35,10 @@ on:
         description: "Anzahl Reliefserver (je 16 geteilte Kerne)"
         type: string
         default: "2"
+      wege_ab:
+        description: "Wege erst ab diesem Zoom im Kartenpaket (11 = Zoom 10 ohne Wege, kleinere Kacheln; 10 = wie im ersten Weltlauf)"
+        type: string
+        default: "11"
       weiter_von:
         description: "Nach Abbruch: Stand des abgebrochenen Laufs (z. B. 2026-11-28-1317). Fertige Teile (Grundkarte, Wege, Kartenstücke) werden übernommen, nur der Rest neu gerechnet. Leer = alles neu"
         type: string
@@ -101,8 +105,8 @@ jobs:
             for i in $(seq 1 60); do ssh $O root@$IP true 2>/dev/null && break; sleep 5; done
             scp $O repo.tgz root@$IP:/root/ && ssh $O root@$IP "tar -xzf /root/repo.tgz -C /root && rm /root/repo.tgz"
             PT=""   # Planetiler-Zwischendaten auf die Zusatzplatte (lokale Platte zu klein für die Welt, Lauf 26.11.)
-            printf 'MODUS=%s\nS=%s\nAUFGABE=%s\nRELIEF_SERVER=%s\nSERVER_ID=%s\nVOLUME_ID=%s\nPT_TMP=%s\nRELIEF=%s\nRELIEF_Z16=%s\nWEITER=%s\nHCLOUD_TOKEN=%s\nRCLONE_CONFIG_R2_ACCESS_KEY_ID=%s\nRCLONE_CONFIG_R2_SECRET_ACCESS_KEY=%s\n' \
-              "$M" "$S" "$auf" "$rs" "$ID" "$VID" "$PT" "${{ inputs.relief }}" "${{ inputs.relief_z16 }}" "$W" "$HCLOUD_TOKEN" "$R2K" "$R2S" | ssh $O root@$IP "umask 077; cat > /root/welt.env"
+            printf 'MODUS=%s\nS=%s\nAUFGABE=%s\nRELIEF_SERVER=%s\nSERVER_ID=%s\nVOLUME_ID=%s\nPT_TMP=%s\nRELIEF=%s\nRELIEF_Z16=%s\nWEITER=%s\nWEGE_AB=%s\nHCLOUD_TOKEN=%s\nRCLONE_CONFIG_R2_ACCESS_KEY_ID=%s\nRCLONE_CONFIG_R2_SECRET_ACCESS_KEY=%s\n' \
+              "$M" "$S" "$auf" "$rs" "$ID" "$VID" "$PT" "${{ inputs.relief }}" "${{ inputs.relief_z16 }}" "$W" "${{ inputs.wege_ab }}" "$HCLOUD_TOKEN" "$R2K" "$R2S" | ssh $O root@$IP "umask 077; cat > /root/welt.env"
             scp $O karte/welt/loeschen.sh root@$IP:/root/loeschen.sh
             ssh $O root@$IP "chmod 700 /root/loeschen.sh && systemd-run --unit=welt-wachhund --on-active=${H}h /root/loeschen.sh && \
               systemd-run --unit=welt bash -c 'bash /root/gipfelbuch/karte/welt/welt.sh > /root/welt.log 2>&1'"
