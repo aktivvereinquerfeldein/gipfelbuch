@@ -1,0 +1,49 @@
+# qfe-active – alte Welt-Stände in R2 löschen (Speicher sparen). Behalten wird alles, was karte/welt/aktuell.json nennt (Pakete, Kartenstücke,
+# Relief-Pfad) und der Relief-Stand, den der Worker nutzt (WELT_RELIEF in cf-worker/src/karte.js), dazu aktuell.json und die Protokolle (lauf/).
+# Erst mit probe=ja ansehen, was gelöscht würde.
+name: Welt R2 Aufräumen
+
+on:
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: "ja = nur anzeigen, nein = wirklich löschen"
+        type: choice
+        options: [ja, nein]
+        default: ja
+
+jobs:
+  aufraeumen:
+    runs-on: ubuntu-latest
+    env:
+      RCLONE_CONFIG_R2_TYPE: s3
+      RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+      RCLONE_CONFIG_R2_ENDPOINT: https://fbcade196ec6ad17a597c7ae5d75b31b.r2.cloudflarestorage.com
+      RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aufräumen
+        run: |
+          curl -fsSL -o r.zip https://downloads.rclone.org/rclone-current-linux-amd64.zip && unzip -q r.zip && sudo install rclone-*/rclone /usr/local/bin/
+          B=qfeaktivfotos
+          rclone copyto r2:$B/karte/welt/aktuell.json akt.json
+          REL=$(grep -oE 'WELT_RELIEF = "karte/welt/[^/]+/' cf-worker/src/karte.js | grep -oE '[0-9]{4}-[0-9-]+' )
+          BEHALTEN=$(python3 -c "
+          import json,re; a=json.load(open('akt.json')); s=set()
+          for g in a.get('regionen',[]):
+              for k in ('paket','zellen'):
+                  m=re.match(r'karte/welt/([^/]+)/', g.get(k) or '')
+                  if m: s.add(m.group(1))
+          m=re.match(r'karte/welt/([^/]+)/', a.get('relief') or '');
+          if m: s.add(m.group(1))
+          print(' '.join(sorted(s)))") 
+          BEHALTEN="$BEHALTEN $REL"; echo "Behalten: $BEHALTEN"
+          [ -n "$REL" ] && [ "$(echo $BEHALTEN | wc -w)" -ge 2 ] || { echo "Behalten-Liste unvollständig – nichts gelöscht"; exit 1; }
+          for d in $(rclone lsf r2:$B/karte/welt/ --dirs-only | tr -d /); do
+            case " $BEHALTEN lauf " in *" $d "*) echo "behalte $d"; continue;; esac
+            echo "lösche karte/welt/$d/: $(rclone size r2:$B/karte/welt/$d/ --json | python3 -c 'import json,sys;j=json.load(sys.stdin);print(j["count"],"Dateien",round(j["bytes"]/1e9,1),"GB")')"
+            [ "${{ inputs.probe }}" = nein ] && rclone purge r2:$B/karte/welt/$d/ || true
+          done
+          rclone size r2:$B/karte/welt/
