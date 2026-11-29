@@ -67,7 +67,8 @@ const mg = G.meta(), mw = W ? W.meta() : {};
 const vl = [...(mg.vector_layers || []), ...(mw.vector_layers || []),
   { id: "lcf_landcover", minzoom: 10, maxzoom: 12, fields: { class: "String", subclass: "String" } },
   { id: "wcf_water", minzoom: 9, maxzoom: 10, fields: { class: "String" } },
-  { id: "wnc_water_name", minzoom: 13, maxzoom: 14, fields: { name: "String", gbw: "Number", gbh: "Number" } }];
+  { id: "wnc_water_name", minzoom: 13, maxzoom: 14, fields: { name: "String", gbw: "Number", gbh: "Number" } },
+  ...(process.env.PAKET_PUNKTE ? [{ id: "r", minzoom: 8, maxzoom: 14, fields: { k: "String", name: "String" } }] : [])];
 const metaB = zlib.gzipSync(Buffer.from(JSON.stringify({ ...mg, name: "qfe-active Kartenpaket Welt", description: "Grundkarte + Wege + eingebackene Ebenen (lcf, wcf, wnc)", vector_layers: vl })));
 const H = Buffer.alloc(127); H.write("PMTiles", 0, "latin1"); H[7] = 3;
 const w64 = (o, v) => { H.writeUInt32LE(v % 4294967296, o); H.writeUInt32LE(Math.floor(v / 4294967296), o + 4); };

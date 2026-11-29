@@ -40,6 +40,8 @@ function grab(start) {
 const teile = ["function pbfLesen(", "function pbfVarint(", "function pbfFeld(", "function pbfPacked(", "function mvtEbene(", "const lcfWert=",
   "async function entpacken(", "async function mvtAusKindern(", "function mvtMerge(", "async function wncKachel("].map(grab);
 const G = new PmLeser(GRUND), W = WEGE && WEGE !== "-" ? new PmLeser(WEGE) : null;
+// v2135: Kartenstücke (Ebene „r“: Hütten, Täler, Wegweiser …, karte/welt/punkte.mjs) mit ins Paket
+const P = process.env.PAKET_PUNKTE ? new PmLeser(process.env.PAKET_PUNKTE) : null;
 // Gebietsprüfung genau wie im Worker (kachelImGebiet, 5×5 Punkte)
 const A = AKT ? JSON.parse(fs.readFileSync(AKT, "utf8")) : null;
 const inRing = (x, y, r) => { let ins = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const xi = r[i][0], yi = r[i][1], xj = r[j][0], yj = r[j][1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) ins = !ins; } return ins; };
@@ -130,6 +132,7 @@ for (const id of IDS) {
   const [z, x, y] = idZuZxy(id);
   if (!innen(z, x, y)) zahl0.grenze++;
   const st = [roh(basis(z, x, y))];
+  if (P && z >= 8) { const q = P.kachel(z, x, y); if (q) { st.push(roh(q)); zahl.punkte = (zahl.punkte || 0) + 1; } }
   if (W && z >= Math.max(10, W_AB)) { const w = W.kachel(z, x, y); if (w) { st.push(roh(w)); zahl.wege++; } }
   if (z >= 10 && z <= 12) { const b = umbenennen(await mvtAusKindern(z, x, y, abort, (zz, xx, yy) => ctx.lcfHole(zz, xx, yy), "landcover", /^(grass|farmland|wood|rock|sand)$/), "lcf_landcover"); if (b.length) { st.push(b); zahl.lcf++; } }
   if (z >= 9 && z <= 10) { const hole = (zz, xx, yy) => zz >= 11 ? ctx.lcfHole(zz, xx, yy) : mvtAusKindern(zz, xx, yy, abort, hole, "water", null);

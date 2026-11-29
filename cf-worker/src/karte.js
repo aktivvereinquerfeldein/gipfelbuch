@@ -253,7 +253,7 @@ export async function karte(req, env, ctx, p) {
   // Stand in karte/welt/aktuell.json {stand, regionen:[{name, paket, gebiet, minzoomEigen}], vector_layers}. Bestehende Wege bleiben unverändert.
   if (p === "/karte/welt/status" || p === "/karte/welt/tiles.json") {
     const w = await zusatzAktuell(env, "welt");
-    if (p === "/karte/welt/status") return new Response(JSON.stringify(w && w.regionen ? { ok: true, stand: w.stand, regionen: w.regionen.map(r => r.name) } : { ok: false }),
+    if (p === "/karte/welt/status") return new Response(JSON.stringify(w && w.regionen ? { ok: true, stand: w.stand, regionen: w.regionen.map(r => r.name), punkte: !!(w.regionen.find(r => r.name === "welt") || {}).punkte } : { ok: false }),
       { headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "public, max-age=300" } });
     const base = url.origin + "/karte/welt/tiles/{z}/{x}/{y}.pbf?w=" + encodeURIComponent(w?.stand || "ofm");
     return new Response(JSON.stringify({

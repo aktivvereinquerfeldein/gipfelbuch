@@ -758,7 +758,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2134</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2135</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1699,7 +1699,9 @@ function liftEinfuegen(L){ const i=L.findIndex(l=>l.id==="bf-lift-goods"); if(i<
 function wegeQuelle(){ return {type:"vector",tiles:[GB_ORIGIN+"/karte/wege/{z}/{x}/{y}.pbf?v="+encodeURIComponent(KS.v||"")],minzoom:10,maxzoom:14,attribution:'Wege: © OpenStreetMap'}; }
 let KSAB=(()=>{ try{ const j=JSON.parse(localStorage.getItem("gipfelbuch.ksab")||"null"); return j&&j.version===KS.v?j:null; }catch(e){ return null; } })();
 // Zelle liegt im Gebiet der Wege-Vektorkacheln → nicht einzeln laden
-function vekDa(id){ if(!KSW||!KSAB) return false; const [k,ix,iy]=id.split(":"); if(!VEK.has(k)) return false; if(WELT_AN()) return true; /* v2129: Welt – Wege überall aus der Paket-Kachel */ const size=KSAB.cell&&KSAB.cell[k]; const r=size&&KSAB.zellen&&KSAB.zellen[String(size)]&&KSAB.zellen[String(size)][iy]; return !!r&&r.some(([v,b])=>+ix>=v&&+ix<=b); }
+function vekDa(id){ const [k,ix,iy]=id.split(":");
+  if(WELT_P&&WELT_AN()&&PUNKT_Z.has(k)&&map.getLayer("bf-hut-v")){ if(k!=="hut") return true; /* Hütten im bisherigen Gebiet weiter mit Öffnungszeiten */ if(!KSAB) return false; const size=KSAB&&KSAB.cell&&KSAB.cell.hut; const r=size&&KSAB.zellen&&KSAB.zellen[String(size)]&&KSAB.zellen[String(size)][iy]; return !(!!r&&r.some(([v,b])=>+ix>=v&&+ix<=b)); }
+  if(!KSW||!KSAB) return false; if(!VEK.has(k)) return false; if(WELT_AN()) return true; /* v2129: Welt – Wege überall aus der Paket-Kachel */ const size=KSAB.cell&&KSAB.cell[k]; const r=size&&KSAB.zellen&&KSAB.zellen[String(size)]&&KSAB.zellen[String(size)][iy]; return !!r&&r.some(([v,b])=>+ix>=v&&+ix<=b); }
 // v2000: Wanderwege, Pfade, Forstwege, Klettersteige und MTB-Routen kommen eine halbe Zoomstufe früher verblasst (11,5) und sind bei Zoom 12 voll da
 const WEG_EIN=new Set(["rt-track-case","rt-track","rt-track-tick","rt-t23","rt-t3","rt-t1","rt-alpine","rt-alpine56","rt-via","rt-hike-path","rt-hike-t23","rt-hike-t3","rt-hike-t4","rt-hike","rt-mtb"]);
 // v2001: auch Ebenen mit fester Deckkraft (rote Wanderrouten 0,9) blenden mit ein
@@ -1720,7 +1722,13 @@ for(const l of style.layers){ if(/^rt-track(-case|-tick)?$/.test(l.id)) l.paint[
 { const BREIT=/^(bf-(minor|minor-o|tertiary|service)(-case)?|rt-(track|lg|svc)(-case|-tick)?)$/, F=1.25;
   const skal=e=>{ if(!Array.isArray(e)||e[0]!=="interpolate") return e; const r=e.slice(); for(let i=4;i<r.length;i+=2) if(typeof r[i]==="number") r[i]=+(r[i]*F).toFixed(2); return r; };
   for(const l of style.layers) if(BREIT.test(l.id)&&l.paint&&l.paint["line-width"]) l.paint={...l.paint,"line-width":skal(l.paint["line-width"])}; }
-const VKANDIDAT=new Set(vekKopien(style.layers).map(c=>c.nach)); // Ebenen, die eine Vektor-Kopie bekommen (können)
+// v2135: Welt – Kartenstücke (Hütten, Alpen, Täler, Gebirge, Flurnamen, Wegweiser, Waldnamen, Sportplätze) kommen mit der Karte in derselben
+// Kachel (Ebene „r“ des Weltpakets, gleiche Objekte wie aus den Zellen, gleiche Darstellung über Kopien „-v“ der Ebenen). Hütten in Österreich und
+// Südtirol (geprüfte Öffnungszeiten) und Parkplätze lädt die App weiter einzeln. Eingeschaltet erst, wenn der Server das Paket mit Ebene „r“ meldet.
+const PUNKT_K=new Set(["valley","range","area","guide","hut","alp","forest","spt"]), PUNKT_Z=new Set(["valley","range","area","guide","hut","forest","spt"]);
+let WELT_P=(()=>{ try{ return WELT&&localStorage.getItem("gipfelbuch.weltp")==="1"; }catch(e){ return false; } })();
+function punktKopien(layers){ const out=[]; for(const l of layers){ if(l.source!=="routes") continue; const a=kArten(l.filter); if(a&&a.length&&a.every(k=>PUNKT_K.has(k))) out.push({nach:l.id,l:{...l,id:l.id+"-v",source:"ofm","source-layer":"r"}}); } return out; }
+const VKANDIDAT=new Set([...vekKopien(style.layers),...(WELT?punktKopien(style.layers):[])].map(c=>c.nach)); // Ebenen, die eine Vektor-Kopie bekommen (können)
 if(KS.ok&&KS.wege&&KS.v&&KSAB){ KSW=true; style.sources.wege=wegeQuelle(); style.state={hikeOn:{default:true}};
   const kop=vekKopien(style.layers), L=[]; for(const l of style.layers){ L.push(l); const c=kop.find(x=>x.nach===l.id); if(c){ L.push(c.l); VLAYERS.add(l.id); } } style.layers=liftEinfuegen(L); }
 // v2128: Welt-Modus – Ebenen der Wege-Kacheln und der Gerät-Umbauten lesen aus der einen Paket-Kachel (Quelle ofm), gleiche Daten, gleiche Darstellung.
@@ -1738,7 +1746,16 @@ function weltZ10(l){ return WELT_AN()&&l.source==="wege"&&(l.minzoom??0)<11?{...
 if(WELT_AN()){ delete style.sources.lcf; delete style.sources.wcf; delete style.sources.wege; style.sources.wnc={...style.sources.wnc,minzoom:15}; style.sources.weltwege=WELTWEGE;
   // v2133: das alte grobe Relief (nur Vorarlberg/Tirol, dort liegt überall das feine) im Weltmodus nie laden – waren ca. 100 leere Anfragen je Zoomvorgang
   for(const l of style.layers) if(l.source==="relief") l.maxzoom=10.76;
-  const L=[]; for(const l of style.layers){ L.push(weltEbene(l)); const c=weltZ10(l); if(c) L.push(c); if(l.source==="wnc"){ L.push({...l,id:l.id+"-v",minzoom:15}); VLAYERS.add(l.id); } } style.layers=L; }
+  const PK=WELT_P?new Map(punktKopien(style.layers).map(c=>[c.nach,c.l])):new Map();
+  const L=[]; for(const l of style.layers){ L.push(weltEbene(l)); const c=weltZ10(l); if(c) L.push(c); if(l.source==="wnc"){ L.push({...l,id:l.id+"-v",minzoom:15}); VLAYERS.add(l.id); }
+    if(PK.has(l.id)){ L.push(PK.get(l.id)); VLAYERS.add(l.id); } } style.layers=L; }
+// v2135: Server fragen, ob das Weltpaket die Kartenstücke enthält; dann merken (gilt ab sofort und beim nächsten Start)
+if(WELT) ksReady.then(ok=>{ if(!ok) return; ksFetch("/karte/welt/status",5000).then(r=>r.ok?r.json():null).then(j=>{ const p=!!(j&&j.punkte);
+  try{ localStorage.setItem("gipfelbuch.weltp",p?"1":"0"); }catch(e){}
+  if(p&&!WELT_P){ WELT_P=true; const go=()=>{ try{ if(!WELT_AN()) return; const ls=map.getStyle().layers;
+      for(const c of punktKopien(ls)){ if(map.getLayer(c.l.id)) continue; const i=ls.findIndex(l=>l.id===c.nach); map.addLayer(c.l,ls[i+1]?.id); VLAYERS.add(c.nach); }
+      refreshRoutes(); }catch(e){ console.warn("Kartenstücke im Paket",e); } }; if(map.isStyleLoaded()) go(); else map.once("load",go); }
+  if(!p&&WELT_P){ WELT_P=false; } }).catch(()=>{}); });
 const lastView=(()=>{ try{ return JSON.parse(localStorage.getItem("gipfelbuch.view")||"null"); }catch(e){ return null; } })();
 const map = new maplibregl.Map({ container:"map", style, center:lastView?.c||[9.76,47.17], zoom:lastView?.z??12, maxZoom:18, maxPitch:75, attributionControl:{compact:true}, maxTileCacheSize:1500, refreshExpiredTiles:false, fadeDuration:150, pixelRatio:Math.min(2,devicePixelRatio||1) }); // v2027: höchstens doppelte Pixeldichte (iPhone hat dreifache: 44 % weniger Pixel je Bild, Zoomen flüssiger)
 // v2057: Handy – Infofenster (Gipfel, Hütte, Ort …) immer ganz sichtbar: freien Platz suchen und die Karte so weit verschieben,

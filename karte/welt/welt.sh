@@ -27,6 +27,7 @@ export RCLONE_CONFIG_R2_TYPE=s3 RCLONE_CONFIG_R2_PROVIDER=Cloudflare RCLONE_CONF
 WEITER=${WEITER:-}; DS=${WEITER:-$S}
 # v2130: Wege erst ab Zoom WEGE_AB ins Paket (11 = Zoom 10 ohne Wege, kleinere Kacheln); eigener Dateiname, damit das laufende Paket bleibt
 WEGE_AB=${WEGE_AB:-10}; PN=paket.pmtiles; [ "$WEGE_AB" -gt 10 ] && PN=paket-w$WEGE_AB.pmtiles; export PAKET_W_AB=$WEGE_AB
+[ "${PUNKTE:-nein}" = ja ] && PN=${PN%.pmtiles}-r.pmtiles   # v2135: Paket mit Kartenstücken eigener Name
 BUCKET=qfeaktivfotos; ZIEL="karte/welt/$DS/welt"; [ "$MODUS" = probe ] && ZIEL="karte/welt/$DS-probe/welt"
 CPU=$(nproc); RAM=$(free -g | awk '/Mem:/{print $2}')
 PLANETILER=0.9.1
@@ -166,6 +167,17 @@ rclone copy zp "r2:$BUCKET/$ZIEL/" --transfers 16 --s3-chunk-size 64M &
 HOCH3=$!
 fi   # Ende Regionen, Wege, Kartenstücke
 
+# ---------- 6b. Kartenstücke als Vektor-Ebene „r“ fürs Paket (v2135, PUNKTE=ja) ----------
+if [ "${PUNKTE:-nein}" = ja ]; then
+  schritt "Kartenstücke als Ebene ins Paket (Hütten, Täler, Wegweiser …)"
+  rclone copyto "r2:$BUCKET/karte/aktuell.json" at-aktuell.json 2>/dev/null || echo '{}' > at-aktuell.json
+  node --max-old-space-size=$(( RAM * 1024 / 2 )) $K/welt/punkte.mjs $K/../index.html zp punkte.geojsonl at-aktuell.json
+  tippecanoe -o punkte.pmtiles -l r -Z8 -z14 -r1 --no-feature-limit --no-tile-size-limit --force -q -P punkte.geojsonl
+  rm -f punkte.geojsonl; ls -la punkte.pmtiles
+  rclone copyto punkte.pmtiles "r2:$BUCKET/$ZIEL/punkte.pmtiles" --s3-chunk-size 64M
+  export PAKET_PUNKTE=$ARBEIT/punkte.pmtiles
+fi
+
 # ---------- 7. Kartenpaket Welt (viele Stücke gleichzeitig) ----------
 schritt "Kartenpaket Welt"
 (cd $K && npm i --no-save --silent pmtiles 2>/dev/null || true)
@@ -225,7 +237,7 @@ if [ "$MODUS" = voll ] && grep -q "PRUEFUNG OK" pruefung.txt; then
 import json
 w = json.load(open('welt-alt.json')); p = json.load(open('paket.pmtiles.json')); z = json.load(open('zp/zellen-index.json'))
 reg = [g for g in w.get('regionen', []) if g.get('name') != 'welt']
-reg.append({"name": "welt", "paket": "$ZIEL/$PN", "wegeAb": $WEGE_AB, "wege": "$ZIEL/wege.pmtiles", "gebiet": [[[[-180,-85.06],[180,-85.06],[180,85.06],[-180,85.06],[-180,-85.06]]]],
+reg.append({"name": "welt", "paket": "$ZIEL/$PN", "wegeAb": $WEGE_AB, "punkte": "${PUNKTE:-nein}" == "ja", "wege": "$ZIEL/wege.pmtiles", "gebiet": [[[[-180,-85.06],[180,-85.06],[180,85.06],[-180,85.06],[-180,-85.06]]]],
             "bounds": [-180,-85.06,180,85.06], "minzoomEigen": 0, "huelle": p["huelle"], "kacheln": p["kacheln"], "bytes": p["bytes"],
             "zellen": "$ZIEL/", "cell": z["cell"], "pack": z["pack"], "osm": "planet $DS"})
 vl = w.get('vector_layers') or p['vector_layers']
