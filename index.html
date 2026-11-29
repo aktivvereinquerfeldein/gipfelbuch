@@ -1422,7 +1422,7 @@ function labelOrder(L){
 }
 // Gebiet der eigenen Gipfel-Daten (1°-Felder aus gipfel/index.json); die OpenMapTiles-Gipfel gelten nur außerhalb
 let GB_OUT=true;
-const RELIEF_BOUNDS=[9.45,46.35,13.4,47.75]; const RELIEF1M_BOUNDS=WELT_AN()?[-180,-85,180,85]:[5.9,45.8,17.2,50.6]; /* v2129: Testmodus Welt – feines Relief weltweit (Gebirge mit offenen Laserdaten) */ /* v2035: ganz Österreich; v2036: dazu Schweiz, bayerische Alpen, Südtirol */ /* Gebiet der fertigen Reliefbilder (Ablauf „Relief“) */ const GIPFEL={felder:new Set(),geladen:new Map(),stand:"",bereit:false};
+const RELIEF_BOUNDS=[9.45,46.35,13.4,47.75]; const RELIEF1M_BOUNDS=WELT?[-180,-85,180,85]:[5.9,45.8,17.2,50.6]; /* v2129: Testmodus Welt – feines Relief weltweit (Gebirge mit offenen Laserdaten) */ /* v2035: ganz Österreich; v2036: dazu Schweiz, bayerische Alpen, Südtirol */ /* Gebiet der fertigen Reliefbilder (Ablauf „Relief“) */ const GIPFEL={felder:new Set(),geladen:new Map(),stand:"",bereit:false};
 // v2003: je Fenster (10,5–11, 11,5–12, 12,5–13) eine Kopie, die die Flächen der nächsten Zoomstufe langsam einblendet
 // v2007: Wald bei weitem Zoom (bis 10) eine Spur dunkler für mehr Kontrast, ab 11 wie bisher
 const FELS_FARBE="#ebeae7"; // v2019: noch etwas heller, Zusatzschicht aus, Relief 0,85 // v2015: Fels neutral hellgrau, Relief-Zusatzschicht 0,6 – abgeglichen (v2014: fast weiß, zu weiß) (Kopien bf-relief-x / bf-relief1m-x)
@@ -1633,9 +1633,9 @@ const style = {
     landwelt:{type:"raster",tiles:[GB_ORIGIN+"/karte/landwelt/{z}/{x}/{y}.webp?v=2"],tileSize:256,maxzoom:6,attribution:"Landbedeckung: ESA WorldCover 2021 (CC BY 4.0)"},
     land:{type:"raster",tiles:[GB_ORIGIN+"/karte/land/{z}/{x}/{y}.webp?v=5"],tileSize:256,minzoom:4,maxzoom:8,bounds:[-12,35,42,67],attribution:"Landbedeckung: ESA WorldCover 2021 (CC BY 4.0)"},
     // v2008: Reliefbilder für weiten Zoom (ein Datensatz: Welt 0–4, Europa 5–8, Alpenraum 9–11) – keine Kanten an Gebietsgrenzen
-    reliefw:{type:"raster",tiles:[GB_ORIGIN+(WELT_AN()?"/karte/welt":"/karte")+"/reliefw/{z}/{x}/{y}.webp?v=6"],tileSize:128,maxzoom:12,attribution:"Relief: qfe-active aus Mapzen/AWS Terrain Tiles"},
+    reliefw:{type:"raster",tiles:[GB_ORIGIN+(WELT?"/karte/welt":"/karte")+"/reliefw/{z}/{x}/{y}.webp?v=6"],tileSize:128,maxzoom:12,attribution:"Relief: qfe-active aus Mapzen/AWS Terrain Tiles"},
     relief:{type:"raster",tiles:[GB_ORIGIN+"/karte/relief/{z}/{x}/{y}.webp?b=5"],tileSize:256,minzoom:12,maxzoom:14,bounds:RELIEF_BOUNDS,attribution:"Relief: qfe-active aus Mapzen/AWS Terrain Tiles"},
-    relief1m:{type:"raster",tiles:[GB_ORIGIN+(WELT_AN()?"/karte/welt":"/karte")+"/relief1m/{z}/{x}/{y}.webp?v=6"],tileSize:256,minzoom:12,maxzoom:16, /* v2034: Zoom 16 aus dem vollen 1-m-Modell, Kanten nachgeschärft */ bounds:RELIEF1M_BOUNDS,attribution:"Relief: qfe-active aus BEV ALS DTM 1m (CC BY 4.0), swisstopo swissALTI3D, LDBV Bayern DGM1 (CC BY 4.0), Provinz Bozen DTM (CC0), LGL Baden-Württemberg DGM1 (dl-de/by-2-0)"+(WELT_AN()?", weltweit Mapterhorn (offene Laserscan-Modelle der Länder, Quellen siehe mapterhorn.com)":"")},
+    relief1m:{type:"raster",tiles:[GB_ORIGIN+(WELT?"/karte/welt":"/karte")+"/relief1m/{z}/{x}/{y}.webp?v=6"],tileSize:256,minzoom:12,maxzoom:16, /* v2034: Zoom 16 aus dem vollen 1-m-Modell, Kanten nachgeschärft */ bounds:RELIEF1M_BOUNDS,attribution:"Relief: qfe-active aus BEV ALS DTM 1m (CC BY 4.0), swisstopo swissALTI3D, LDBV Bayern DGM1 (CC BY 4.0), Provinz Bozen DTM (CC0), LGL Baden-Württemberg DGM1 (dl-de/by-2-0)"+(WELT?", weltweit Mapterhorn (offene Laserscan-Modelle der Länder, Quellen siehe mapterhorn.com)":"")},
   },
   layers:[
     {id:"bf-bg",type:"background",paint:{"background-color":"#f1f4ea"}},
