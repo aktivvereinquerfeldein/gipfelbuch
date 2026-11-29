@@ -30,6 +30,18 @@ async function zusatzAktuell(env, name) {
   mem[k] = a; mem[k + "T"] = Date.now();
   return a;
 }
+// v2129: Welt-Relief (Ablauf „Welt Server“, Stand 2026-11-26-2058): Liste der Teile (teile/teil wie karte/relief1m/aktuell.json) und reliefw.
+// Pfad steht in karte/welt/aktuell.json unter relief, sonst der erste Weltlauf.
+const WELT_RELIEF = "karte/welt/2026-11-26-2058/relief1m/";
+async function weltRelief(env) {
+  if (mem.wrel !== undefined && Date.now() - mem.wrelT < 300000) return mem.wrel;
+  let r = null;
+  try {
+    const w = await zusatzAktuell(env, "welt"); const pfad = (w && w.relief) || WELT_RELIEF;
+    const o = await env.FOTOS.get(pfad + "aktuell.json"); if (o) { r = await o.json(); r.reliefw = pfad + "reliefw.pmtiles"; }
+  } catch (e) { return mem.wrel ?? null; }
+  mem.wrel = r; mem.wrelT = Date.now(); return r;
+}
 async function aktuell(env) {
   if (mem.akt && Date.now() - mem.aktT < 300000) return mem.akt;
   let a = null;
@@ -281,6 +293,30 @@ export async function karte(req, env, ctx, p) {
     });
   }
 
+  // v2129: Welt (Testmodus ?welt=1) – Kartenstücke der ganzen Welt. Im bisherigen Gebiet (Österreich + Südtirol) genau wie /karte/zellen
+  // (mit Hütten-Öffnungszeiten), sonst aus den Paketdateien der Region „welt“ (karte/welt/<Stand>/welt/zellen-<ebene>.pmtiles, je Zelle
+  // eine Kachel: z = pack.z, x = ix + pack.ox, y = iy + pack.oy, Inhalt wie bisher gzip-JSON im Overpass-Format).
+  m = p.match(/^\/karte\/welt\/zellen\/([a-z0-9]{2,8})\/(-?\d{1,5})_(-?\d{1,5})\.json$/);
+  if (m) {
+    const [, k, ix, iy] = m; const a = await aktuell(env);
+    if (a && a.cell && a.cell[k] && zelleAbgedeckt(a, a.cell[k], +ix, +iy)) p = `/karte/zellen/${k}/${ix}_${iy}.json`;
+    else {
+      const w = await zusatzAktuell(env, "welt"); const r = w && w.regionen ? w.regionen.find(g => g.name === "welt" && g.zellen && g.pack) : null;
+      const h = new Headers(CORS); h.set("Content-Type", "application/json; charset=utf-8"); h.set("Cache-Control", "public, max-age=86400");
+      if (!r) return new Response("Welt fehlt", { status: 404, headers: CORS });
+      const pk = r.pack[k];
+      if (!pk) { h.set("X-Quelle", "welt-leer"); return new Response('{"version":0.6,"elements":[]}', { headers: h }); }
+      return edgeCache(req, ctx, `weltzellen/${w.stand}/${k}/${ix}_${iy}`, async () => {
+        h.set("X-Quelle", "welt");
+        try {
+          const t = await pmTile(env, `${r.zellen}zellen-${k}.pmtiles`, pk.z, +ix + pk.ox, +iy + pk.oy);
+          if (!t) return new Response('{"version":0.6,"elements":[]}', { headers: h });
+          h.set("X-Gz", "1"); return new Response(t.data, { headers: h });
+        } catch (e) { return new Response("Fehler", { status: 503, headers: CORS }); }
+      });
+    }
+  }
+
   m = p.match(/^\/karte\/zellen\/([a-z0-9]{2,8})\/(-?\d{1,5})_(-?\d{1,5})\.json$/);
   if (m) {
     const [, k, ix, iy] = m; const a = await aktuell(env);
@@ -365,6 +401,35 @@ export async function karte(req, env, ctx, p) {
         const h = new Headers(CORS); h.set("Cache-Control", MAXAGE_TILE);
         if (!t) return new Response(null, { status: 204, headers: h });
         h.set("Content-Type", "image/webp"); h.set("X-Quelle", "eigen");
+        return new Response(t.data, { headers: h });
+      } catch (e) { return new Response("Fehler", { status: 503, headers: CORS }); }
+    });
+  }
+
+  // v2129: Welt (Testmodus ?welt=1) – Relief. Feines Relief: bisheriges (BEV, swisstopo …) hat Vorrang, sonst das Welt-Relief aus den offenen
+  // Laserscan-Modellen der Länder (Mapterhorn, Ablauf „Welt Server“). Relief weit: bisheriges zuerst, sonst Welt (Zoom 0–12).
+  m = p.match(/^\/karte\/welt\/(relief1m|reliefw)\/(\d{1,2})\/(\d{1,6})\/(\d{1,6})\.webp$/);
+  if (m) {
+    const art = m[1], z = +m[2], x = +m[3], y = +m[4];
+    if (x >= 2 ** z || y >= 2 ** z || (art === "relief1m" && (z < 12 || z > 16)) || (art === "reliefw" && z > 12)) return new Response(null, { status: 204, headers: CORS });
+    const wr = await weltRelief(env);
+    const f = await zusatzAktuell(env, art);
+    const k = 2 ** Math.max(0, z - 12), blk = `${Math.floor(x / k)}_${Math.floor(y / k)}`;
+    return edgeCache(req, ctx, `welt${art}/${f?.stand || "-"}${f?.feinStand || ""}/${wr?.stand || "-"}/${z}/${x}/${y}`, async () => {
+      const h = new Headers(CORS); h.set("Cache-Control", MAXAGE_TILE);
+      try {
+        let t = null, q = "eigen";
+        if (art === "relief1m") {
+          let pf = f && f.teile && f.teil ? (f.teil[blk] !== undefined ? f.teile[f.teil[blk]] : null) : null;
+          if (!pf && wr && wr.teil && wr.teil[blk] !== undefined) { pf = wr.teile[wr.teil[blk]]; q = "welt"; }
+          if (pf) t = await pmTile(env, pf, z, x, y);
+        } else {
+          if (f && f.fein && z >= 9) { try { t = await pmTile(env, f.fein, z, x, y); } catch (e) { t = null; } }
+          if (!t && f && f.pfad) t = await pmTile(env, f.pfad, z, x, y);
+          if (!t && wr && wr.reliefw) { t = await pmTile(env, wr.reliefw, z, x, y); q = "welt"; }
+        }
+        if (!t) return new Response(null, { status: 204, headers: h });
+        h.set("Content-Type", "image/webp"); h.set("X-Quelle", q);
         return new Response(t.data, { headers: h });
       } catch (e) { return new Response("Fehler", { status: 503, headers: CORS }); }
     });

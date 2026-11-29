@@ -758,7 +758,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2128</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2129</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1422,7 +1422,7 @@ function labelOrder(L){
 }
 // Gebiet der eigenen Gipfel-Daten (1°-Felder aus gipfel/index.json); die OpenMapTiles-Gipfel gelten nur außerhalb
 let GB_OUT=true;
-const RELIEF_BOUNDS=[9.45,46.35,13.4,47.75]; const RELIEF1M_BOUNDS=[5.9,45.8,17.2,50.6]; /* v2035: ganz Österreich; v2036: dazu Schweiz, bayerische Alpen, Südtirol */ /* Gebiet der fertigen Reliefbilder (Ablauf „Relief“) */ const GIPFEL={felder:new Set(),geladen:new Map(),stand:"",bereit:false};
+const RELIEF_BOUNDS=[9.45,46.35,13.4,47.75]; const RELIEF1M_BOUNDS=WELT_AN()?[-180,-85,180,85]:[5.9,45.8,17.2,50.6]; /* v2129: Testmodus Welt – feines Relief weltweit (Gebirge mit offenen Laserdaten) */ /* v2035: ganz Österreich; v2036: dazu Schweiz, bayerische Alpen, Südtirol */ /* Gebiet der fertigen Reliefbilder (Ablauf „Relief“) */ const GIPFEL={felder:new Set(),geladen:new Map(),stand:"",bereit:false};
 // v2003: je Fenster (10,5–11, 11,5–12, 12,5–13) eine Kopie, die die Flächen der nächsten Zoomstufe langsam einblendet
 // v2007: Wald bei weitem Zoom (bis 10) eine Spur dunkler für mehr Kontrast, ab 11 wie bisher
 const FELS_FARBE="#ebeae7"; // v2019: noch etwas heller, Zusatzschicht aus, Relief 0,85 // v2015: Fels neutral hellgrau, Relief-Zusatzschicht 0,6 – abgeglichen (v2014: fast weiß, zu weiß) (Kopien bf-relief-x / bf-relief1m-x)
@@ -1633,9 +1633,9 @@ const style = {
     landwelt:{type:"raster",tiles:[GB_ORIGIN+"/karte/landwelt/{z}/{x}/{y}.webp?v=2"],tileSize:256,maxzoom:6,attribution:"Landbedeckung: ESA WorldCover 2021 (CC BY 4.0)"},
     land:{type:"raster",tiles:[GB_ORIGIN+"/karte/land/{z}/{x}/{y}.webp?v=5"],tileSize:256,minzoom:4,maxzoom:8,bounds:[-12,35,42,67],attribution:"Landbedeckung: ESA WorldCover 2021 (CC BY 4.0)"},
     // v2008: Reliefbilder für weiten Zoom (ein Datensatz: Welt 0–4, Europa 5–8, Alpenraum 9–11) – keine Kanten an Gebietsgrenzen
-    reliefw:{type:"raster",tiles:[GB_ORIGIN+"/karte/reliefw/{z}/{x}/{y}.webp?v=6"],tileSize:128,maxzoom:12,attribution:"Relief: qfe-active aus Mapzen/AWS Terrain Tiles"},
+    reliefw:{type:"raster",tiles:[GB_ORIGIN+(WELT_AN()?"/karte/welt":"/karte")+"/reliefw/{z}/{x}/{y}.webp?v=6"],tileSize:128,maxzoom:12,attribution:"Relief: qfe-active aus Mapzen/AWS Terrain Tiles"},
     relief:{type:"raster",tiles:[GB_ORIGIN+"/karte/relief/{z}/{x}/{y}.webp?b=5"],tileSize:256,minzoom:12,maxzoom:14,bounds:RELIEF_BOUNDS,attribution:"Relief: qfe-active aus Mapzen/AWS Terrain Tiles"},
-    relief1m:{type:"raster",tiles:[GB_ORIGIN+"/karte/relief1m/{z}/{x}/{y}.webp?v=6"],tileSize:256,minzoom:12,maxzoom:16, /* v2034: Zoom 16 aus dem vollen 1-m-Modell, Kanten nachgeschärft */ bounds:RELIEF1M_BOUNDS,attribution:"Relief: qfe-active aus BEV ALS DTM 1m (CC BY 4.0), swisstopo swissALTI3D, LDBV Bayern DGM1 (CC BY 4.0), Provinz Bozen DTM (CC0), LGL Baden-Württemberg DGM1 (dl-de/by-2-0)"},
+    relief1m:{type:"raster",tiles:[GB_ORIGIN+(WELT_AN()?"/karte/welt":"/karte")+"/relief1m/{z}/{x}/{y}.webp?v=6"],tileSize:256,minzoom:12,maxzoom:16, /* v2034: Zoom 16 aus dem vollen 1-m-Modell, Kanten nachgeschärft */ bounds:RELIEF1M_BOUNDS,attribution:"Relief: qfe-active aus BEV ALS DTM 1m (CC BY 4.0), swisstopo swissALTI3D, LDBV Bayern DGM1 (CC BY 4.0), Provinz Bozen DTM (CC0), LGL Baden-Württemberg DGM1 (dl-de/by-2-0)"+(WELT_AN()?", weltweit Mapterhorn (offene Laserscan-Modelle der Länder, Quellen siehe mapterhorn.com)":"")},
   },
   layers:[
     {id:"bf-bg",type:"background",paint:{"background-color":"#f1f4ea"}},
@@ -1699,7 +1699,7 @@ function liftEinfuegen(L){ const i=L.findIndex(l=>l.id==="bf-lift-goods"); if(i<
 function wegeQuelle(){ return {type:"vector",tiles:[GB_ORIGIN+"/karte/wege/{z}/{x}/{y}.pbf?v="+encodeURIComponent(KS.v||"")],minzoom:10,maxzoom:14,attribution:'Wege: © OpenStreetMap'}; }
 let KSAB=(()=>{ try{ const j=JSON.parse(localStorage.getItem("gipfelbuch.ksab")||"null"); return j&&j.version===KS.v?j:null; }catch(e){ return null; } })();
 // Zelle liegt im Gebiet der Wege-Vektorkacheln → nicht einzeln laden
-function vekDa(id){ if(!KSW||!KSAB) return false; const [k,ix,iy]=id.split(":"); if(!VEK.has(k)) return false; const size=KSAB.cell&&KSAB.cell[k]; const r=size&&KSAB.zellen&&KSAB.zellen[String(size)]&&KSAB.zellen[String(size)][iy]; return !!r&&r.some(([v,b])=>+ix>=v&&+ix<=b); }
+function vekDa(id){ if(!KSW||!KSAB) return false; const [k,ix,iy]=id.split(":"); if(!VEK.has(k)) return false; if(WELT_AN()) return true; /* v2129: Welt – Wege überall aus der Paket-Kachel */ const size=KSAB.cell&&KSAB.cell[k]; const r=size&&KSAB.zellen&&KSAB.zellen[String(size)]&&KSAB.zellen[String(size)][iy]; return !!r&&r.some(([v,b])=>+ix>=v&&+ix<=b); }
 // v2000: Wanderwege, Pfade, Forstwege, Klettersteige und MTB-Routen kommen eine halbe Zoomstufe früher verblasst (11,5) und sind bei Zoom 12 voll da
 const WEG_EIN=new Set(["rt-track-case","rt-track","rt-track-tick","rt-t23","rt-t3","rt-t1","rt-alpine","rt-alpine56","rt-via","rt-hike-path","rt-hike-t23","rt-hike-t3","rt-hike-t4","rt-hike","rt-mtb"]);
 // v2001: auch Ebenen mit fester Deckkraft (rote Wanderrouten 0,9) blenden mit ein
@@ -2349,7 +2349,7 @@ function ovSlot(){ if(RT.ovA<2){ RT.ovA++; return Promise.resolve(); } return ne
 function ovFree(){ const n=RT.ovW.shift(); if(n) n(); else RT.ovA--; }
 // Zelle vom eigenen Kartenserver (gleiches Format wie Overpass); null = nicht vorhanden → wie bisher Overpass
 async function ksZelle(id){ if(!KS.ok) return null; const [k,ix,iy]=id.split(":");
-  try{ const r=await ksFetch(`/karte/zellen/${k}/${ix}_${iy}.json${(k==="hut"||k==="pka")&&KS.gb?"?gb="+encodeURIComponent(KS.gb):""}`,8000); if(!r.ok) return null; const j=await r.json(); return j&&Array.isArray(j.elements)?j:null; }catch(e){ return null; } }
+  try{ const r=await ksFetch(`${WELT_AN()?"/karte/welt/zellen":"/karte/zellen"}/${k}/${ix}_${iy}.json${(k==="hut"||k==="pka")&&KS.gb?"?gb="+encodeURIComponent(KS.gb):""}`,8000); if(!r.ok) return null; const j=await r.json(); return j&&Array.isArray(j.elements)?j:null; }catch(e){ return null; } }
 async function loadCell(id){
   const k=id.split(":")[0]; RT.pending.add(id); RT.active++; updStat(); let aktiv=true;
   try{
@@ -2670,7 +2670,7 @@ async function ksNahe(key,pts,tol){
   const C=.1, kx=111320*Math.cos(pts[0].lat*Math.PI/180), ky=110540, pad=.0003;
   const ids=new Set(); pts.forEach(p=>{ for(const dx of [-pad,pad]) for(const dy of [-pad,pad]) ids.add(Math.floor((p.lng+dx)/C)+"_"+Math.floor((p.lat+dy)/C)); });
   if(ids.size>60) return null;
-  let cells; try{ cells=await Promise.all([...ids].map(async id=>{ const r=await ksFetch(`/karte/zellen/${key}/${id}.json`,8000); if(!r.ok) throw new Error(r.status); return (await r.json()).elements||[]; })); }catch(e){ return null; }
+  let cells; try{ cells=await Promise.all([...ids].map(async id=>{ const r=await ksFetch(`${WELT_AN()?"/karte/welt/zellen":"/karte/zellen"}/${key}/${id}.json`,8000); if(!r.ok) throw new Error(r.status); return (await r.json()).elements||[]; })); }catch(e){ return null; }
   const R=pts.map(p=>[p.lng*kx,p.lat*ky]);
   const segDist=(p,a,b)=>{ const dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy; let t=L2?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L2:0; t=Math.max(0,Math.min(1,t)); return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy); };
   const cross=(a,b,c,d)=>{ const o=(p,q,r)=>Math.sign((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0])); return o(a,b,c)!==o(a,b,d)&&o(c,d,a)!==o(c,d,b); };
