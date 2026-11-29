@@ -758,7 +758,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2131</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2132</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -2022,7 +2022,7 @@ function reliefUmschalten(){
     const hillAn=an&&z0>=g-.2; // v2030: Geländemodell schon etwas früher laden (unsichtbar), damit beim schnellen Reinzoomen sofort ein grober Schatten da ist statt gar keinem // v2028: Schatten (Geländemodell, ca. 1,3 MB je Ansicht) erst laden, wenn er sichtbar wird // v2020: weiche Live-Schatten überall (wie weiter draußen), feine Reliefbilder nur noch 0,35 für Details – keine Kante an der Reliefgrenze                                  // live Schatten nur außerhalb der feinen Bilder und erst danach
     const z=[an,gb,drin,g,hillAn,hat1m].join(); if(z===RELIEF_ZUST) return; RELIEF_ZUST=z;
     map.setLayoutProperty("hill","visibility",(gb?hillAn:an)?"visible":"none");
-    map.setPaintProperty("hill","hillshade-exaggeration", !gb?0.3:WELT?(hat1m?["interpolate",["linear"],["zoom"],11.5,0,12.2,.85,12.5,.6,13,.3]:["interpolate",["linear"],["zoom"],11.5,0,12.3,.85]):(g>=10?["interpolate",["linear"],["zoom"],g+.3,0,g+1.1,.85,Math.max(11.5,g+1.15),.85,12.5,.3]:["interpolate",["linear"],["zoom"],g+.3,0,g+1.1,.85]));
+    map.setPaintProperty("hill","hillshade-exaggeration", !gb?0.3:WELT?(hat1m?["interpolate",["linear"],["zoom"],11.5,0,12,.45,12.5,.3]:["interpolate",["linear"],["zoom"],11.5,0,12.3,.85]):(g>=10?["interpolate",["linear"],["zoom"],g+.3,0,g+1.1,.85,Math.max(11.5,g+1.15),.85,12.5,.3]:["interpolate",["linear"],["zoom"],g+.3,0,g+1.1,.85]));
     if(map.getLayer("bf-reliefw")){ map.setLayoutProperty("bf-reliefw","visibility",an&&gb?"visible":"none"); RW_G=g; RW_NOT=null; reliefLuecke(); /* v2028: Ausblenden beginnt mit dem Schatten (g+.3); v2030: Deckkraft setzt reliefLuecke */ }
     for(const id of ["bf-relief","bf-relief1m"]) if(map.getLayer(id)){ map.setLayoutProperty(id,"visibility",an&&gb?"visible":"none"); map.setPaintProperty(id,"raster-opacity",RELIEF_OP); }
     if(map.getLayer("bf-wood-ueber")) map.setLayoutProperty("bf-wood-ueber","visibility",gb?"visible":"none");
@@ -2044,7 +2044,9 @@ function reliefLuecke(){
     if(not&&!RW_SEIT) RW_SEIT=performance.now(); if(!not) RW_SEIT=0;
     if(not&&performance.now()-RW_SEIT>6000) not=false; // v2033: Ersatz höchstens 6 s – bleibt nie hängen (wäre sonst ein weicher Schleier über dem kantigen Relief)
     if(not===RW_NOT) return; RW_NOT=not;
-    map.setPaintProperty("bf-reliefw","raster-opacity",not?["interpolate",["linear"],["zoom"],g-.8,1,g+.3,.78,g+1.1,.6]:["interpolate",["linear"],["zoom"],g-.8,1,g+.3,.78,g+1.1,0]);
+    // v2132: Welt – weites Relief bis 11 voll, bei 11,7 noch 0,78, bei 12,1 weg (vorher bis 12,5: mit feinem Relief und Schatten zusammen war die Schattenseite bei 12–12,5 zu dunkel)
+    map.setPaintProperty("bf-reliefw","raster-opacity",WELT&&g>=11?(not?["interpolate",["linear"],["zoom"],11,1,11.7,.78,12.1,.6]:["interpolate",["linear"],["zoom"],11,1,11.7,.78,12.1,0])
+      :not?["interpolate",["linear"],["zoom"],g-.8,1,g+.3,.78,g+1.1,.6]:["interpolate",["linear"],["zoom"],g-.8,1,g+.3,.78,g+1.1,0]);
   }catch(e){} }
 const reliefLueckeBald=()=>{ if(RW_T) return; RW_T=setTimeout(()=>{ RW_T=0; reliefLuecke(); },100); };
 map.on("sourcedata",reliefLueckeBald); map.on("zoom",reliefLueckeBald); map.on("idle",reliefLuecke); setInterval(()=>{ if(RW_NOT) reliefLuecke(); },2000);
