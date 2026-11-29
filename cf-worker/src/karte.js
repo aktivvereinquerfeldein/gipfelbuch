@@ -117,6 +117,16 @@ async function r2range(env, key, offset, length) {
   if (!o) throw new Error("fehlt: " + key);
   return new Uint8Array(await o.arrayBuffer());
 }
+// v2134: Kopf und Inhaltsverzeichnisse der PMTiles-Dateien im Netz-Zwischenspeicher (je Cloudflare-Standort) merken. Vorher las jeder neue
+// Worker beim ersten Abruf einer Kachel 2–3 Mal nacheinander aus R2 (Kopf, Verzeichnis, Kachel) – ca. 0,5–0,8 s. Dateipfade enthalten den Stand,
+// ändern sich also nie unter demselben Namen.
+async function r2rangeGemerkt(env, key, offset, length) {
+  const ck = new Request(`https://pm.gipfelbuch/${encodeURIComponent(key)}/${offset}-${length}`);
+  try { const hit = await caches.default.match(ck); if (hit) return new Uint8Array(await hit.arrayBuffer()); } catch (e) {}
+  const d = await r2range(env, key, offset, length);
+  try { await caches.default.put(ck, new Response(d, { headers: { "Cache-Control": "public, max-age=2592000" } })); } catch (e) {}
+  return d;
+}
 function parseDir(u8) {
   const st = { p: 0 }; const n = readVarint(u8, st);
   const ids = new Array(n), run = new Array(n), len = new Array(n), off = new Array(n);
@@ -130,13 +140,13 @@ async function pmOpen(env, key) {
   let p = mem.pm.get(key);
   if (p) return p;
   p = (async () => {
-    const h = await r2range(env, key, 0, 16384);
+    const h = await r2rangeGemerkt(env, key, 0, 16384);
     const dv = new DataView(h.buffer, h.byteOffset, h.byteLength);
     if (String.fromCharCode(...h.slice(0, 7)) !== "PMTiles" || h[7] !== 3) throw new Error("kein PMTiles v3");
     const H = { rootOff: u64(dv, 8), rootLen: u64(dv, 16), metaOff: u64(dv, 24), metaLen: u64(dv, 32), leafOff: u64(dv, 40), leafLen: u64(dv, 48),
       dataOff: u64(dv, 56), dataLen: u64(dv, 64), internalComp: h[97], tileComp: h[98], tileType: h[99], minz: h[100], maxz: h[101] };
     let root = h.slice(H.rootOff, H.rootOff + H.rootLen);
-    if (H.rootOff + H.rootLen > h.length) root = await r2range(env, key, H.rootOff, H.rootLen);
+    if (H.rootOff + H.rootLen > h.length) root = await r2rangeGemerkt(env, key, H.rootOff, H.rootLen);
     H.root = parseDir(H.internalComp === 2 ? await gunzip(root) : root);
     H.leaves = new Map();
     return H;
@@ -164,7 +174,7 @@ async function pmTile(env, key, z, x, y) {
     const lk = dir.off[i];
     let leaf = H.leaves.get(lk);
     if (!leaf) {
-      let raw = await r2range(env, key, H.leafOff + dir.off[i], dir.len[i]);
+      let raw = await r2rangeGemerkt(env, key, H.leafOff + dir.off[i], dir.len[i]);
       leaf = parseDir(H.internalComp === 2 ? await gunzip(raw) : raw);
       if (H.leaves.size > 64) H.leaves.delete(H.leaves.keys().next().value);
       H.leaves.set(lk, leaf);
