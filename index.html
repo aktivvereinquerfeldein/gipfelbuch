@@ -758,7 +758,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2132</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2133</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1736,6 +1736,8 @@ function weltEbene(l){ if(!WELT_AN()) return l; const s=l.source;
 const WELTWEGE={type:"vector",tiles:[GB_ORIGIN+"/karte/welt/wege/{z}/{x}/{y}.pbf"],minzoom:10,maxzoom:10};
 function weltZ10(l){ return WELT_AN()&&l.source==="wege"&&(l.minzoom??0)<11?{...l,id:l.id+"-z10",source:"weltwege",maxzoom:11}:null; }
 if(WELT_AN()){ delete style.sources.lcf; delete style.sources.wcf; delete style.sources.wege; style.sources.wnc={...style.sources.wnc,minzoom:15}; style.sources.weltwege=WELTWEGE;
+  // v2133: das alte grobe Relief (nur Vorarlberg/Tirol, dort liegt überall das feine) im Weltmodus nie laden – waren ca. 100 leere Anfragen je Zoomvorgang
+  for(const l of style.layers) if(l.source==="relief") l.maxzoom=10.76;
   const L=[]; for(const l of style.layers){ L.push(weltEbene(l)); const c=weltZ10(l); if(c) L.push(c); if(l.source==="wnc"){ L.push({...l,id:l.id+"-v",minzoom:15}); VLAYERS.add(l.id); } } style.layers=L; }
 const lastView=(()=>{ try{ return JSON.parse(localStorage.getItem("gipfelbuch.view")||"null"); }catch(e){ return null; } })();
 const map = new maplibregl.Map({ container:"map", style, center:lastView?.c||[9.76,47.17], zoom:lastView?.z??12, maxZoom:18, maxPitch:75, attributionControl:{compact:true}, maxTileCacheSize:1500, refreshExpiredTiles:false, fadeDuration:150, pixelRatio:Math.min(2,devicePixelRatio||1) }); // v2027: höchstens doppelte Pixeldichte (iPhone hat dreifache: 44 % weniger Pixel je Bild, Zoomen flüssiger)
