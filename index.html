@@ -758,7 +758,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2136</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2137</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1700,7 +1700,7 @@ function wegeQuelle(){ return {type:"vector",tiles:[GB_ORIGIN+"/karte/wege/{z}/{
 let KSAB=(()=>{ try{ const j=JSON.parse(localStorage.getItem("gipfelbuch.ksab")||"null"); return j&&j.version===KS.v?j:null; }catch(e){ return null; } })();
 // Zelle liegt im Gebiet der Wege-Vektorkacheln → nicht einzeln laden
 function vekDa(id){ const [k,ix,iy]=id.split(":");
-  if(WELT_P&&WELT_AN()&&PUNKT_Z.has(k)&&map.getLayer("bf-hut-v")){ if(k!=="hut") return true; /* Hütten im bisherigen Gebiet weiter mit Öffnungszeiten */ if(!KSAB) return false; const size=KSAB&&KSAB.cell&&KSAB.cell.hut; const r=size&&KSAB.zellen&&KSAB.zellen[String(size)]&&KSAB.zellen[String(size)][iy]; return !(!!r&&r.some(([v,b])=>+ix>=v&&+ix<=b)); }
+  if(WELT_P&&WELT_AN()&&PUNKT_Z.has(k)&&map.getLayer("bf-hut-v")){ if(!KSAB) return false; return !alpenNah(k,+ix,+iy); } /* v2137: im bisherigen Gebiet alles einzeln (Hütten mit Öffnungszeiten, Wegweiser, Sportplätze …), vorher fehlten dort Wegweiser */
   if(!KSW||!KSAB) return false; if(!VEK.has(k)) return false; if(WELT_AN()) return true; /* v2129: Welt – Wege überall aus der Paket-Kachel */ const size=KSAB.cell&&KSAB.cell[k]; const r=size&&KSAB.zellen&&KSAB.zellen[String(size)]&&KSAB.zellen[String(size)][iy]; return !!r&&r.some(([v,b])=>+ix>=v&&+ix<=b); }
 // v2000: Wanderwege, Pfade, Forstwege, Klettersteige und MTB-Routen kommen eine halbe Zoomstufe früher verblasst (11,5) und sind bei Zoom 12 voll da
 const WEG_EIN=new Set(["rt-track-case","rt-track","rt-track-tick","rt-t23","rt-t3","rt-t1","rt-alpine","rt-alpine56","rt-via","rt-hike-path","rt-hike-t23","rt-hike-t3","rt-hike-t4","rt-hike","rt-mtb"]);
@@ -1725,7 +1725,12 @@ for(const l of style.layers){ if(/^rt-track(-case|-tick)?$/.test(l.id)) l.paint[
 // v2135: Welt – Kartenstücke (Hütten, Alpen, Täler, Gebirge, Flurnamen, Wegweiser, Waldnamen, Sportplätze) kommen mit der Karte in derselben
 // Kachel (Ebene „r“ des Weltpakets, gleiche Objekte wie aus den Zellen, gleiche Darstellung über Kopien „-v“ der Ebenen). Hütten in Österreich und
 // Südtirol (geprüfte Öffnungszeiten) und Parkplätze lädt die App weiter einzeln. Eingeschaltet erst, wenn der Server das Paket mit Ebene „r“ meldet.
-const PUNKT_K=new Set(["valley","range","area","guide","hut","alp","forest","spt"]), PUNKT_Z=new Set(["valley","range","area","guide","hut","forest","spt"]);
+// v2137: Täler wieder einzeln (ganze Linien – im Paket an den Kachelrändern zerschnitten, die Namen hatten keinen Platz mehr)
+const PUNKT_K=new Set(["range","area","guide","hut","alp","forest","spt"]), PUNKT_Z=new Set(["range","area","guide","hut","forest","spt"]);
+// v2137: Zelle reicht ins bisherige Gebiet (Österreich, Südtirol)? Dort kommen die Kacheln aus dem Alpenpaket ohne Ebene „r“ → einzeln laden (Rand 0,1°)
+function alpenNah(k,ix,iy){ const f=KSAB&&KSAB.zellen&&KSAB.zellen["0.05"], c=CELL[k]; if(!f||!c) return true; const q=.05, m=2;
+  const x0=Math.floor(ix*c/q+1e-6)-m, x1=Math.ceil((ix+1)*c/q-1e-6)-1+m, y0=Math.floor(iy*c/q+1e-6)-m, y1=Math.ceil((iy+1)*c/q-1e-6)-1+m;
+  for(let y=y0;y<=y1;y++){ const r=f[y]; if(r&&r.some(([v,b])=>b>=x0&&v<=x1)) return true; } return false; }
 let WELT_P=(()=>{ try{ return WELT&&localStorage.getItem("gipfelbuch.weltp")==="1"; }catch(e){ return false; } })();
 function punktKopien(layers){ const out=[]; for(const l of layers){ if(l.source!=="routes") continue; const a=kArten(l.filter); if(a&&a.length&&a.every(k=>PUNKT_K.has(k))) out.push({nach:l.id,l:{...l,id:l.id+"-v",source:"ofm","source-layer":"r"}}); } return out; }
 const VKANDIDAT=new Set([...vekKopien(style.layers),...(WELT?punktKopien(style.layers):[])].map(c=>c.nach)); // Ebenen, die eine Vektor-Kopie bekommen (können)
@@ -2029,6 +2034,12 @@ let RELIEF_ZUST="";
 // übernehmen die feinen Reliefbilder (Gebiet RELIEF_BOUNDS) bzw. die live gerechneten Schatten
 // v2010: Bilder werden halb so groß gezeigt (tileSize 128) – schärfer und kantiger; Zoom 12 nur im Kerngebiet RW_KERN
 const RW_ALPEN=[3.3,42.8,19.2,49.2], RW_EUROPA=[-11.5,35.5,41.5,66.5], RW_KERN=[8.4,46.2,13.6,47.95];
+// v2137: Hat der Zoom-12-Block in der Bildmitte feines Relief? (gleiche Adresse wie die Reliefkachel, kommt also aus dem Zwischenspeicher)
+const FEIN=new Map();
+function feinHier(){ const c=map.getCenter(), n=4096, x=Math.floor((c.lng+180)/360*n), y=Math.floor((1-Math.asinh(Math.tan(c.lat*Math.PI/180))/Math.PI)/2*n), k=x+"_"+y;
+  if(FEIN.has(k)) return FEIN.get(k)===true;
+  FEIN.set(k,null); fetch(GB_ORIGIN+"/karte/welt/relief1m/12/"+x+"/"+y+".webp?v=6").then(r=>{ FEIN.set(k,r.status===200); if(r.status===200) reliefUmschalten(); }).catch(()=>FEIN.delete(k));
+  return false; }
 function reliefUmschalten(){
   try{ const an=$("#l-hill")?$("#l-hill").checked:true; const gb=map.getLayer("bf-relief")&&map.getLayoutProperty("bf-landuse","visibility")!=="none";
     const c=map.getCenter(), z0=map.getZoom(), B=RELIEF_BOUNDS, in_=(b,m)=>c.lng>b[0]+m&&c.lng<b[2]-m&&c.lat>b[1]+m&&c.lat<b[3]-m;
@@ -2036,12 +2047,14 @@ function reliefUmschalten(){
     let g=in_(RW_KERN,.05)?10.3:in_(RW_ALPEN,0)?9.4:in_(RW_EUROPA,0)?6.4:3.4;
     // v2131: Welt – die kantigen Reliefbilder „weit“ gibt es überall bis Zoom 11 (Gebirge bis 12): sie tragen bis 11,7 und blenden bis 12,5 aus,
     // genau dann ist das feine Relief voll da. Vorher kam dazwischen (10,5–12) nur der weiche Live-Schatten (Marcel: „verblasst“).
-    const tm1=map.style&&map.style.tileManagers, hat1m=!!(WELT&&tm1&&tm1.relief1m&&(()=>{ try{ return tm1.relief1m.getRenderableIds().length>0; }catch(e){ return false; } })());
-    if(WELT) g=11.4;            // bis hierher Reliefbilder „weit“ (Daten: Alpen bis 11, Europa bis 8, Welt bis 5)
+    // v2137: wo es feines Relief gibt (Block in der Bildmitte), Übergänge genau wie in Vorarlberg (vorher lagen bis Zoom 12 weites und feines Relief
+    // übereinander: Schattenseiten und Wald dunkler als in der normalen Karte); nur ohne feines Relief trägt das weite bis 11,7 (gegen „verblasst“)
+    const hat1m=!!(WELT&&feinHier());
+    if(WELT) g=hat1m?Math.max(g,10.3):11.4;
     const hillAn=an&&z0>=g-.2; // v2030: Geländemodell schon etwas früher laden (unsichtbar), damit beim schnellen Reinzoomen sofort ein grober Schatten da ist statt gar keinem // v2028: Schatten (Geländemodell, ca. 1,3 MB je Ansicht) erst laden, wenn er sichtbar wird // v2020: weiche Live-Schatten überall (wie weiter draußen), feine Reliefbilder nur noch 0,35 für Details – keine Kante an der Reliefgrenze                                  // live Schatten nur außerhalb der feinen Bilder und erst danach
     const z=[an,gb,drin,g,hillAn,hat1m].join(); if(z===RELIEF_ZUST) return; RELIEF_ZUST=z;
     map.setLayoutProperty("hill","visibility",(gb?hillAn:an)?"visible":"none");
-    map.setPaintProperty("hill","hillshade-exaggeration", !gb?0.3:WELT?(hat1m?["interpolate",["linear"],["zoom"],11.5,0,12,.45,12.5,.3]:["interpolate",["linear"],["zoom"],11.5,0,12.3,.85]):(g>=10?["interpolate",["linear"],["zoom"],g+.3,0,g+1.1,.85,Math.max(11.5,g+1.15),.85,12.5,.3]:["interpolate",["linear"],["zoom"],g+.3,0,g+1.1,.85]));
+    map.setPaintProperty("hill","hillshade-exaggeration", !gb?0.3:WELT&&!hat1m?["interpolate",["linear"],["zoom"],11.5,0,12.3,.85]:(g>=10?["interpolate",["linear"],["zoom"],g+.3,0,g+1.1,.85,Math.max(11.5,g+1.15),.85,12.5,.3]:["interpolate",["linear"],["zoom"],g+.3,0,g+1.1,.85]));
     if(map.getLayer("bf-reliefw")){ map.setLayoutProperty("bf-reliefw","visibility",an&&gb?"visible":"none"); RW_G=g; RW_NOT=null; reliefLuecke(); /* v2028: Ausblenden beginnt mit dem Schatten (g+.3); v2030: Deckkraft setzt reliefLuecke */ }
     for(const id of ["bf-relief","bf-relief1m"]) if(map.getLayer(id)){ map.setLayoutProperty(id,"visibility",an&&gb?"visible":"none"); map.setPaintProperty(id,"raster-opacity",RELIEF_OP); }
     if(map.getLayer("bf-wood-ueber")) map.setLayoutProperty("bf-wood-ueber","visibility",gb?"visible":"none");
