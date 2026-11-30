@@ -758,7 +758,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2140</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2141</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1344,26 +1344,7 @@ maplibregl.addProtocol("lcf", async (params, abort) => {
   await lcfBereit;
   return {data:await mvtAusKindern(z,x,y,abort,(zz,xx,yy)=>lcfHole(zz,xx,yy,abort),"landcover",/^(grass|farmland|wood|rock|sand)$/)};
 });
-/* v2139: Welt – Relief und Schatten erst zeigen, wenn an der Stelle auch die Karte (Grün, Straßen) da ist. Vorher kam beim Verschieben
-   zuerst nur das graue Relief, dann die Karte (Marcel: „dass es immer kurz bevor es fertig geladen hat so dunkel aufleuchtet“).
-   Die Bilder werden sofort geladen (keine Verzögerung), nur das Zeigen wartet auf die Kartenkachel – höchstens 8 s (falls die Karte gar nicht kommt). */
-const LEER_PNG=Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg=="),c=>c.charCodeAt(0)).buffer;
-function vekDaFuer(z,x,y){ // gerade gezeichnete Kartenkacheln, die sich mit der Reliefkachel überschneiden
-  let tm; try{ tm=map.style.tileManagers.ofm; }catch(e){ return true; } if(!tm) return true;
-  const zmin=Math.min(14,Math.floor(map.getZoom()))-1;   // grobe Ersatzkacheln (bei Zoom 11 z. B. Zoom 5) zählen nicht – sie sind dort fast leer
-  for(const id of tm.getRenderableIds()){ const t=tm.getTileByID(id); if(!t||!t.tileID||t.tileID.canonical.z<zmin) continue; const c=t.tileID.canonical, d=z-c.z;
-    if(d>=0?((x>>d)===c.x&&(y>>d)===c.y):((c.x>>-d)===x&&(c.y>>-d)===y)) return true; }
-  return false; }
-maplibregl.addProtocol("vw", async (params, abort) => {
-  const u="https://"+params.url.slice(5), m=u.match(/\/(\d+)\/(\d+)\/(\d+)\.(?:webp|png)/);
-  const antw=fetch(u,{signal:abort.signal});
-  if(m){ const t0=performance.now(); while(!vekDaFuer(+m[1],+m[2],+m[3])&&performance.now()-t0<8000&&!abort.signal.aborted) await new Promise(r=>setTimeout(r,80)); if(window.__vwlog) __vwlog.push([u.split("/").slice(-4,-1).join("/")+"/"+m[3],Math.round(performance.now()-t0),Math.round(t0)]); }
-  const r=await antw;
-  if(r.status===204) return {data:LEER_PNG};
-  if(!r.ok) throw new Error("Relief "+r.status);
-  return {data:await r.arrayBuffer(),cacheControl:r.headers.get("Cache-Control"),expires:r.headers.get("Expires")};
-});
-const VW=u=>WELT?u.replace(/^https:\/\//,"vw://"):u;
+const VW=u=>u; // v2141: Warten auf die Kartenkachel (v2139) wieder entfernt – Marcel: der Bereich blieb dabei hell stehen; Relief kommt wieder sofort
 /* Hangneigung aus dem Geländemodell berechnen (30° / 35° / 40° / 45°) */
 maplibregl.addProtocol("slope", async (params, abort) => {
   const [z,x,y]=params.url.replace("slope://","").split("/").map(Number);
@@ -1655,7 +1636,7 @@ const style = {
     land:{type:"raster",tiles:[GB_ORIGIN+"/karte/land/{z}/{x}/{y}.webp?v=5"],tileSize:256,minzoom:4,maxzoom:8,bounds:[-12,35,42,67],attribution:"Landbedeckung: ESA WorldCover 2021 (CC BY 4.0)"},
     // v2008: Reliefbilder für weiten Zoom (ein Datensatz: Welt 0–4, Europa 5–8, Alpenraum 9–11) – keine Kanten an Gebietsgrenzen
     reliefw:{type:"raster",tiles:[VW(GB_ORIGIN+(WELT?"/karte/welt":"/karte")+"/reliefw/{z}/{x}/{y}.webp?v=6")],tileSize:128,maxzoom:12,attribution:"Relief: qfe-active aus Mapzen/AWS Terrain Tiles"},
-    relief:{type:"raster",tiles:[GB_ORIGIN+"/karte/relief/{z}/{x}/{y}.webp?b=5"],tileSize:256,minzoom:12,maxzoom:14,bounds:RELIEF_BOUNDS,attribution:"Relief: qfe-active aus Mapzen/AWS Terrain Tiles"},
+    relief:{type:"raster",tiles:[GB_ORIGIN+"/karte/relief/{z}/{x}/{y}.webp?b=5"],tileSize:256,minzoom:12,maxzoom:14,bounds:WELT?[0,0,1e-4,1e-4]:RELIEF_BOUNDS, /* v2141: Welt – altes Relief nie anfragen (lieferte dort ca. 25 leere Antworten je Schwenk) */attribution:"Relief: qfe-active aus Mapzen/AWS Terrain Tiles"},
     relief1m:{type:"raster",tiles:[VW(GB_ORIGIN+(WELT?"/karte/welt":"/karte")+"/relief1m/{z}/{x}/{y}.webp?v=6"+RELIEF_PROBE)],tileSize:256,minzoom:12,maxzoom:16, /* v2034: Zoom 16 aus dem vollen 1-m-Modell, Kanten nachgeschärft */ bounds:RELIEF1M_BOUNDS,attribution:"Relief: qfe-active aus BEV ALS DTM 1m (CC BY 4.0), swisstopo swissALTI3D, LDBV Bayern DGM1 (CC BY 4.0), Provinz Bozen DTM (CC0), LGL Baden-Württemberg DGM1 (dl-de/by-2-0)"+(WELT?", weltweit Mapterhorn (offene Laserscan-Modelle der Länder, Quellen siehe mapterhorn.com)":"")},
   },
   layers:[
@@ -1782,6 +1763,21 @@ if(WELT) ksReady.then(ok=>{ if(!ok) return; ksFetch("/karte/welt/status",5000).t
       for(const c of punktKopien(ls)){ if(map.getLayer(c.l.id)) continue; const i=ls.findIndex(l=>l.id===c.nach); map.addLayer(c.l,ls[i+1]?.id); VLAYERS.add(c.nach); }
       refreshRoutes(); }catch(e){ console.warn("Kartenstücke im Paket",e); } }; if(map.isStyleLoaded()) go(); else map.once("load",go); }
   if(!p&&WELT_P){ WELT_P=false; } }).catch(()=>{}); });
+// v2141: Wege-Ebenen nach Quelle ordnen. Vorher lagen die Wege aus den Wege-Kacheln (-v) und die einzeln geladenen (routes) abwechselnd
+// übereinander (rt-track, rt-track-v, rt-lg, rt-lg-v …): bei jedem Quellenwechsel zeichnet die Grafikkarte eine Schablone über den ganzen Bildschirm
+// neu – rund 40-mal je Bild. Beide Quellen zeigen getrennte Gebiete, das Kartenbild bleibt gleich; Verschieben/Zoomen gemessen doppelt so flüssig.
+const QO_LAUF=l=>l.type==="line"&&(l.source==="routes"||/-v(-z10)?$/.test(l.id));
+function quellenOrdnen(L){ const out=[]; let lauf=[];
+  const inLauf=QO_LAUF, rang=l=>/-z10$/.test(l.id)?2:/-v$/.test(l.id)?1:0;
+  const ab=()=>{ if(lauf.length) out.push(...lauf.map((l,i)=>[l,i]).sort((x,y)=>rang(x[0])-rang(y[0])||x[1]-y[1]).map(x=>x[0])); lauf=[]; };
+  for(const l of L){ if(inLauf(l)) lauf.push(l); else { ab(); out.push(l); } } ab(); return out; }
+// v2141: die feinen Wald-/Wiesen-/Felsflächen (lcf) gesammelt über die groben legen statt abwechselnd (je Wechsel eine Schablone über den ganzen Bildschirm)
+function lcfOrdnen(L){ const ist=l=>l.type==="fill"&&(l.source==="lcf"||l["source-layer"]==="lcf_landcover"), tint=l=>/tint/.test(l.id);
+  const flach=L.filter(l=>ist(l)&&!tint(l)), ti=L.filter(l=>ist(l)&&tint(l)); if(!flach.length) return L;
+  const R=L.filter(l=>!ist(l)); const i=R.findIndex(l=>l.id==="bf-ice"); if(i<0) return L; R.splice(i,0,...flach);
+  const j=R.findIndex(l=>l.id==="bf-reliefw"); if(j<0) return L; R.splice(j,0,...ti); return R; }
+style.layers=quellenOrdnen(lcfOrdnen(style.layers));
+function quellenOrdnenLive(){ try{ const soll=quellenOrdnen(map.getStyle().layers); for(let i=soll.length-2;i>=0;i--) if(QO_LAUF(soll[i])) map.moveLayer(soll[i].id,soll[i+1].id); }catch(e){} } // nach nachträglich eingefügten Wege-Ebenen
 const lastView=(()=>{ try{ return JSON.parse(localStorage.getItem("gipfelbuch.view")||"null"); }catch(e){ return null; } })();
 const map = new maplibregl.Map({ container:"map", style, center:lastView?.c||[9.76,47.17], zoom:lastView?.z??12, maxZoom:18, maxPitch:75, attributionControl:{compact:true}, maxTileCacheSize:1500, refreshExpiredTiles:false, fadeDuration:150, pixelRatio:Math.min(2,devicePixelRatio||1) }); // v2027: höchstens doppelte Pixeldichte (iPhone hat dreifache: 44 % weniger Pixel je Bild, Zoomen flüssiger)
 // v2057: Handy – Infofenster (Gipfel, Hütte, Ort …) immer ganz sichtbar: freien Platz suchen und die Karte so weit verschieben,
@@ -1818,7 +1814,7 @@ async function wegeEinschalten(){ if(KSW||!KS.ok||!KS.wege) return;
   try{ const r=await ksFetch("/karte/abdeckung.json",8000); if(!r.ok) return; KSAB=await r.json(); localStorage.setItem("gipfelbuch.ksab",JSON.stringify(KSAB)); }catch(e){ return; }
   const go=()=>{ if(KSW||map.getSource("wege")) return; try{ if(!WELT_AN()) map.addSource("wege",wegeQuelle()); else if(!map.getSource("weltwege")) map.addSource("weltwege",WELTWEGE); map.setGlobalStateProperty("hikeOn",!!$("#l-hike")?.checked);
       const dazu=(l,vor)=>{ map.addLayer(weltEbene(l),vor); const c=weltZ10(l); if(c) map.addLayer(c,vor); };
-      const ls=map.getStyle().layers; for(const c of vekKopien(ls)){ const i=ls.findIndex(l=>l.id===c.nach); dazu(c.l,ls[i+1]?.id); VLAYERS.add(c.nach); }
+      const ls=map.getStyle().layers; for(const c of vekKopien(ls)){ let i=ls.findIndex(l=>l.id===c.nach)+1; while(ls[i]&&ls[i].type==="line"&&ls[i].source==="routes") i++; dazu(c.l,ls[i]?.id); VLAYERS.add(c.nach); } quellenOrdnenLive(); // v2141: Kopien gesammelt hinter die Wege-Ebenen (quellenOrdnen)
       { const j=ls.findIndex(l=>l.id==="bf-lift-goods"); if(j>=0){ for(const l of liftEbenen()) dazu(l,ls[j+1]?.id); LIFT_OFM.forEach(id=>map.getLayer(id)&&map.setPaintProperty(id,"line-opacity",0)); }
         const k=map.getStyle().layers.findIndex(l=>l.id==="bf-lift-label"); if(k>=0&&!map.getLayer("bf-lift-label-w")){ map.addLayer(weltEbene(LIFT_LABEL_W),map.getStyle().layers[k+1]?.id); map.setLayoutProperty("bf-lift-label","visibility","none"); } }
       KSW=true; refreshRoutes(); }catch(e){ console.warn("Wege-Vektorkacheln",e); } };
@@ -1961,6 +1957,23 @@ function addIcons(){
 
 function paintIcons(root=document){ root.querySelectorAll("canvas[data-icon]:not([data-done])").forEach(cv=>{ const img=map.getImage?.(cv.dataset.icon); if(!img) return; const im=img.data; const id=new ImageData(new Uint8ClampedArray(im.data),im.width,im.height); const t=document.createElement("canvas"); t.width=im.width; t.height=im.height; t.getContext("2d").putImageData(id,0,0); const g=cv.getContext("2d"); g.clearRect(0,0,cv.width,cv.height); const sc=Math.min(cv.width/im.width,cv.height/im.height); const w=im.width*sc,h=im.height*sc; g.drawImage(t,(cv.width-w)/2,(cv.height-h)/2,w,h); cv.dataset.done=1; }); }
 map.on("styleimagemissing", ()=>addIcons());
+// v2141: Leere Zusatzebenen (Route, Alternativen, Sperren, Gebiet, Navigation, Vorschläge …) nicht zeichnen. Jede kostet sonst je Bild eine
+// Schablone über den ganzen Bildschirm, auch wenn nichts darin liegt. Die gewünschte Sichtbarkeit der App bleibt gemerkt und gilt, sobald Daten da sind.
+const OVL_Q=new Set(["carry","routealt","route","restr","area","nb","nbr","me-acc","sugg"]), OVL_LEER=new Map(), OVL_SOLL=new Map();
+const ovlSetLayout=map.setLayoutProperty.bind(map), ovlGetLayout=map.getLayoutProperty.bind(map);
+const ovlEbenen=src=>{ try{ return map.getLayersOrder().map(id=>map.getLayer(id)).filter(l=>l&&l.source===src&&(l.type==="line"||l.type==="fill")); }catch(e){ return []; } };
+function ovlPruefen(src){ const leer=!!OVL_LEER.get(src);
+  for(const l of ovlEbenen(src)){ if(!OVL_SOLL.has(l.id)) OVL_SOLL.set(l.id,ovlGetLayout(l.id,"visibility")||"visible");
+    const v=leer?"none":OVL_SOLL.get(l.id); if((ovlGetLayout(l.id,"visibility")||"visible")!==v) ovlSetLayout(l.id,"visibility",v); } }
+map.setLayoutProperty=(id,k,v,...a)=>{ const l=k==="visibility"&&map.getLayer(id); if(l&&OVL_Q.has(l.source)&&(l.type==="line"||l.type==="fill")){ OVL_SOLL.set(id,v||"visible"); return ovlSetLayout(id,k,OVL_LEER.get(l.source)?"none":v,...a); } return ovlSetLayout(id,k,v,...a); };
+map.getLayoutProperty=(id,k)=>k==="visibility"&&OVL_SOLL.has(id)?OVL_SOLL.get(id):ovlGetLayout(id,k);
+{ const sd=maplibregl.GeoJSONSource.prototype.setData;
+  maplibregl.GeoJSONSource.prototype.setData=function(d,...a){ const r=sd.call(this,d,...a);
+    try{ if(this.map===map&&OVL_Q.has(this.id)){ const leer=!!d&&typeof d==="object"&&d.type==="FeatureCollection"&&Array.isArray(d.features)&&d.features.length===0;
+      if(leer!==!!OVL_LEER.get(this.id)){ OVL_LEER.set(this.id,leer); ovlPruefen(this.id); } } }catch(e){}
+    return r; }; }
+map.once("idle",()=>{ for(const q of OVL_Q){ try{ const s=map.getSource(q); const d=s&&s._data; const leer=!d||(d.type==="FeatureCollection"&&Array.isArray(d.features)&&d.features.length===0)||(d.geojson&&d.geojson.features&&d.geojson.features.length===0);
+  if(!OVL_LEER.has(q)) OVL_LEER.set(q,leer); ovlPruefen(q); }catch(e){} } });
 map.on("load", () => {
   addIcons();
   map.addSource("carry",{type:"geojson",data:fc([])});
@@ -2050,6 +2063,7 @@ const RELIEF_12=.6;
 // v2005: kein Abdimmen mehr vor Zoom 12 (machte die Karte bei 11,5–12 hell und flach); die Wiesen blenden seit v2003 selbst weich ein
 // v2023: ab Zoom 12,5 das 1-m-Relief wieder kräftig (kantig), dafür weiche Schatten und Wald-Nachdunklung zurückgenommen – Farbe gemessen unverändert
 const RELIEF_OP=["interpolate",["linear"],["zoom"],10.75,0,11.1,.35,11.5,.35,12,.575,12.1,.597,12.2,.613,12.3,.637,12.4,.673,12.49,.708,12.5,.8]; // v2031: bis 12,5 etwas schwächer – die Zoom-12-Reliefbilder sind dunkler als die ab 12,5, die Karte wurde dort erst dunkler und sprang dann hell // v2028: erst ab 10,75 laden und einblenden (vorher wurden bei 10,5 unsichtbare Zoom-12-Bilder geladen, ca. 0,5 MB je Ansicht) // v2027: Übergang auf „kantig“ über eine ganze Stufe (11,5–12,5) statt einer halben – kein Farbsprung beim Zoomen
+const RELIEF_OP_SCHARF=["interpolate",["linear"],["zoom"],10.75,0,11.1,.6,11.6,.75,12.5,.8]; // v2141: wo der Schatten früh ausblendet (Kerngebiet, Welt mit feinem Relief) trägt das feine Relief schon ab 11 – vorher war die Karte bei 11,5–12,5 weich/verschwommen (Marcel, Piz Pisoc), Helligkeit gemessen gleich
 let RELIEF_ZUST="";
 // v2008: Gebiete der Reliefbilder für weiten Zoom (Ablauf „Relief weit“): bis zu dieser Zoomstufe tragen sie allein, danach
 // übernehmen die feinen Reliefbilder (Gebiet RELIEF_BOUNDS) bzw. die live gerechneten Schatten
@@ -2075,9 +2089,9 @@ function reliefUmschalten(){
     const hillAn=an&&z0>=g-.2; // v2030: Geländemodell schon etwas früher laden (unsichtbar), damit beim schnellen Reinzoomen sofort ein grober Schatten da ist statt gar keinem // v2028: Schatten (Geländemodell, ca. 1,3 MB je Ansicht) erst laden, wenn er sichtbar wird // v2020: weiche Live-Schatten überall (wie weiter draußen), feine Reliefbilder nur noch 0,35 für Details – keine Kante an der Reliefgrenze                                  // live Schatten nur außerhalb der feinen Bilder und erst danach
     const z=[an,gb,drin,g,hillAn,hat1m].join(); if(z===RELIEF_ZUST) return; RELIEF_ZUST=z;
     map.setLayoutProperty("hill","visibility",(gb?hillAn:an)?"visible":"none");
-    map.setPaintProperty("hill","hillshade-exaggeration", !gb?0.3:WELT&&!hat1m?["interpolate",["linear"],["zoom"],11.5,0,12.3,.85]:(g>=10?["interpolate",["linear"],["zoom"],g+.3,0,g+1.1,.85,Math.max(11.5,g+1.15),.85,12.5,.3]:["interpolate",["linear"],["zoom"],g+.3,0,g+1.1,.85]));
+    map.setPaintProperty("hill","hillshade-exaggeration", !gb?0.3:WELT&&!hat1m?["interpolate",["linear"],["zoom"],11.5,0,12.3,.85]:(g>=10?["interpolate",["linear"],["zoom"],g+.3,0,g+1.1,.45,12,.35,12.5,.3] /* v2141: weicher Live-Schatten schwächer, feines Relief trägt (vorher .85 bis 11,5 – verschwommen) */:["interpolate",["linear"],["zoom"],g+.3,0,g+1.1,.85]));
     if(map.getLayer("bf-reliefw")){ map.setLayoutProperty("bf-reliefw","visibility",an&&gb?"visible":"none"); RW_G=g; RW_NOT=null; reliefLuecke(); /* v2028: Ausblenden beginnt mit dem Schatten (g+.3); v2030: Deckkraft setzt reliefLuecke */ }
-    for(const id of ["bf-relief","bf-relief1m"]) if(map.getLayer(id)){ map.setLayoutProperty(id,"visibility",an&&gb?"visible":"none"); map.setPaintProperty(id,"raster-opacity",RELIEF_OP); }
+    for(const id of ["bf-relief","bf-relief1m"]) if(map.getLayer(id)){ map.setLayoutProperty(id,"visibility",an&&gb?"visible":"none"); map.setPaintProperty(id,"raster-opacity",g>=10?RELIEF_OP_SCHARF:RELIEF_OP); }
     if(map.getLayer("bf-wood-ueber")) map.setLayoutProperty("bf-wood-ueber","visibility",gb?"visible":"none");
     for(const id of ["bf-relief-x","bf-relief1m-x"]) if(map.getLayer(id)) map.setLayoutProperty(id,"visibility","none"); // v2031: Deckkraft ist überall 0 – nur Rechenarbeit, nie sichtbar
   }catch(e){}
