@@ -758,7 +758,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2137</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2139</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1344,6 +1344,26 @@ maplibregl.addProtocol("lcf", async (params, abort) => {
   await lcfBereit;
   return {data:await mvtAusKindern(z,x,y,abort,(zz,xx,yy)=>lcfHole(zz,xx,yy,abort),"landcover",/^(grass|farmland|wood|rock|sand)$/)};
 });
+/* v2139: Welt – Relief und Schatten erst zeigen, wenn an der Stelle auch die Karte (Grün, Straßen) da ist. Vorher kam beim Verschieben
+   zuerst nur das graue Relief, dann die Karte (Marcel: „dass es immer kurz bevor es fertig geladen hat so dunkel aufleuchtet“).
+   Die Bilder werden sofort geladen (keine Verzögerung), nur das Zeigen wartet auf die Kartenkachel – höchstens 8 s (falls die Karte gar nicht kommt). */
+const LEER_PNG=Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="),c=>c.charCodeAt(0)).buffer;
+function vekDaFuer(z,x,y){ // gerade gezeichnete Kartenkacheln, die sich mit der Reliefkachel überschneiden
+  let tm; try{ tm=map.style.tileManagers.ofm; }catch(e){ return true; } if(!tm) return true;
+  const zmin=Math.min(14,Math.floor(map.getZoom()))-1;   // grobe Ersatzkacheln (bei Zoom 11 z. B. Zoom 5) zählen nicht – sie sind dort fast leer
+  for(const id of tm.getRenderableIds()){ const t=tm.getTileByID(id); if(!t||!t.tileID||t.tileID.canonical.z<zmin) continue; const c=t.tileID.canonical, d=z-c.z;
+    if(d>=0?((x>>d)===c.x&&(y>>d)===c.y):((c.x>>-d)===x&&(c.y>>-d)===y)) return true; }
+  return false; }
+maplibregl.addProtocol("vw", async (params, abort) => {
+  const u="https://"+params.url.slice(5), m=u.match(/\/(\d+)\/(\d+)\/(\d+)\.(?:webp|png)/);
+  const antw=fetch(u,{signal:abort.signal});
+  if(m){ const t0=performance.now(); while(!vekDaFuer(+m[1],+m[2],+m[3])&&performance.now()-t0<8000&&!abort.signal.aborted) await new Promise(r=>setTimeout(r,80)); if(window.__vwlog) __vwlog.push([u.split("/").slice(-4,-1).join("/")+"/"+m[3],Math.round(performance.now()-t0),Math.round(t0)]); }
+  const r=await antw;
+  if(r.status===204) return {data:LEER_PNG};
+  if(!r.ok) throw new Error("Relief "+r.status);
+  return {data:await r.arrayBuffer(),cacheControl:r.headers.get("Cache-Control"),expires:r.headers.get("Expires")};
+});
+const VW=u=>WELT?u.replace(/^https:\/\//,"vw://"):u;
 /* Hangneigung aus dem Geländemodell berechnen (30° / 35° / 40° / 45°) */
 maplibregl.addProtocol("slope", async (params, abort) => {
   const [z,x,y]=params.url.replace("slope://","").split("/").map(Number);
@@ -1422,6 +1442,7 @@ function labelOrder(L){
 }
 // Gebiet der eigenen Gipfel-Daten (1°-Felder aus gipfel/index.json); die OpenMapTiles-Gipfel gelten nur außerhalb
 let GB_OUT=true;
+const RELIEF_PROBE=(()=>{ try{ const p=new URLSearchParams(location.search).get("reliefprobe")||""; return WELT&&/^\d{4}-\d{2}-\d{2}-\d{4}$/.test(p)?"&probe="+p:""; }catch(e){ return ""; } })(); // v2138: Probe des feinen Reliefs ansehen (?welt=1&reliefprobe=<Stand>)
 const RELIEF_BOUNDS=[9.45,46.35,13.4,47.75]; const RELIEF1M_BOUNDS=WELT?[-180,-85,180,85]:[5.9,45.8,17.2,50.6]; /* v2129: Testmodus Welt – feines Relief weltweit (Gebirge mit offenen Laserdaten) */ /* v2035: ganz Österreich; v2036: dazu Schweiz, bayerische Alpen, Südtirol */ /* Gebiet der fertigen Reliefbilder (Ablauf „Relief“) */ const GIPFEL={felder:new Set(),geladen:new Map(),stand:"",bereit:false};
 // v2003: je Fenster (10,5–11, 11,5–12, 12,5–13) eine Kopie, die die Flächen der nächsten Zoomstufe langsam einblendet
 // v2007: Wald bei weitem Zoom (bis 10) eine Spur dunkler für mehr Kontrast, ab 11 wie bisher
@@ -1620,7 +1641,7 @@ const style = {
   sources:{
     ofm:{type:"vector",url:ofmUrl(),attribution:'Karte: <a href="https://openfreemap.org">OpenFreeMap</a>, Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'},
     base:{type:"raster",tileSize:256,...BASES.otm},
-    dem:{type:"raster-dem",tiles:[DEM_HOST+"{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:12, /* v2027: Schatten nur bis Stufe 12 – darüber springt er sonst bei 12,5 und 13,5 sichtbar heller (Reliefbilder tragen dort die Details) */attribution:"Gelände: Mapzen/AWS Terrain Tiles"},
+    dem:{type:"raster-dem",tiles:[VW(DEM_HOST+"{z}/{x}/{y}.png")],encoding:"terrarium",tileSize:256,maxzoom:12, /* v2027: Schatten nur bis Stufe 12 – darüber springt er sonst bei 12,5 und 13,5 sichtbar heller (Reliefbilder tragen dort die Details) */attribution:"Gelände: Mapzen/AWS Terrain Tiles"},
     dem3d:{type:"raster-dem",tiles:[DEM_HOST+"{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:13},
     slope:{type:"raster",tiles:["slope://{z}/{x}/{y}"],tileSize:256,minzoom:11,maxzoom:14},
     ...(demSrc?{contours:{type:"vector",tiles:["gbhl://{z}/{x}/{y}"],maxzoom:15}}:{}),
@@ -1633,9 +1654,9 @@ const style = {
     landwelt:{type:"raster",tiles:[GB_ORIGIN+"/karte/landwelt/{z}/{x}/{y}.webp?v=2"],tileSize:256,maxzoom:6,attribution:"Landbedeckung: ESA WorldCover 2021 (CC BY 4.0)"},
     land:{type:"raster",tiles:[GB_ORIGIN+"/karte/land/{z}/{x}/{y}.webp?v=5"],tileSize:256,minzoom:4,maxzoom:8,bounds:[-12,35,42,67],attribution:"Landbedeckung: ESA WorldCover 2021 (CC BY 4.0)"},
     // v2008: Reliefbilder für weiten Zoom (ein Datensatz: Welt 0–4, Europa 5–8, Alpenraum 9–11) – keine Kanten an Gebietsgrenzen
-    reliefw:{type:"raster",tiles:[GB_ORIGIN+(WELT?"/karte/welt":"/karte")+"/reliefw/{z}/{x}/{y}.webp?v=6"],tileSize:128,maxzoom:12,attribution:"Relief: qfe-active aus Mapzen/AWS Terrain Tiles"},
+    reliefw:{type:"raster",tiles:[VW(GB_ORIGIN+(WELT?"/karte/welt":"/karte")+"/reliefw/{z}/{x}/{y}.webp?v=6")],tileSize:128,maxzoom:12,attribution:"Relief: qfe-active aus Mapzen/AWS Terrain Tiles"},
     relief:{type:"raster",tiles:[GB_ORIGIN+"/karte/relief/{z}/{x}/{y}.webp?b=5"],tileSize:256,minzoom:12,maxzoom:14,bounds:RELIEF_BOUNDS,attribution:"Relief: qfe-active aus Mapzen/AWS Terrain Tiles"},
-    relief1m:{type:"raster",tiles:[GB_ORIGIN+(WELT?"/karte/welt":"/karte")+"/relief1m/{z}/{x}/{y}.webp?v=6"],tileSize:256,minzoom:12,maxzoom:16, /* v2034: Zoom 16 aus dem vollen 1-m-Modell, Kanten nachgeschärft */ bounds:RELIEF1M_BOUNDS,attribution:"Relief: qfe-active aus BEV ALS DTM 1m (CC BY 4.0), swisstopo swissALTI3D, LDBV Bayern DGM1 (CC BY 4.0), Provinz Bozen DTM (CC0), LGL Baden-Württemberg DGM1 (dl-de/by-2-0)"+(WELT?", weltweit Mapterhorn (offene Laserscan-Modelle der Länder, Quellen siehe mapterhorn.com)":"")},
+    relief1m:{type:"raster",tiles:[VW(GB_ORIGIN+(WELT?"/karte/welt":"/karte")+"/relief1m/{z}/{x}/{y}.webp?v=6"+RELIEF_PROBE)],tileSize:256,minzoom:12,maxzoom:16, /* v2034: Zoom 16 aus dem vollen 1-m-Modell, Kanten nachgeschärft */ bounds:RELIEF1M_BOUNDS,attribution:"Relief: qfe-active aus BEV ALS DTM 1m (CC BY 4.0), swisstopo swissALTI3D, LDBV Bayern DGM1 (CC BY 4.0), Provinz Bozen DTM (CC0), LGL Baden-Württemberg DGM1 (dl-de/by-2-0)"+(WELT?", weltweit Mapterhorn (offene Laserscan-Modelle der Länder, Quellen siehe mapterhorn.com)":"")},
   },
   layers:[
     {id:"bf-bg",type:"background",paint:{"background-color":"#f1f4ea"}},
@@ -2038,7 +2059,7 @@ const RW_ALPEN=[3.3,42.8,19.2,49.2], RW_EUROPA=[-11.5,35.5,41.5,66.5], RW_KERN=[
 const FEIN=new Map();
 function feinHier(){ const c=map.getCenter(), n=4096, x=Math.floor((c.lng+180)/360*n), y=Math.floor((1-Math.asinh(Math.tan(c.lat*Math.PI/180))/Math.PI)/2*n), k=x+"_"+y;
   if(FEIN.has(k)) return FEIN.get(k)===true;
-  FEIN.set(k,null); fetch(GB_ORIGIN+"/karte/welt/relief1m/12/"+x+"/"+y+".webp?v=6").then(r=>{ FEIN.set(k,r.status===200); if(r.status===200) reliefUmschalten(); }).catch(()=>FEIN.delete(k));
+  FEIN.set(k,null); fetch(GB_ORIGIN+"/karte/welt/relief1m/12/"+x+"/"+y+".webp?v=6"+RELIEF_PROBE).then(r=>{ FEIN.set(k,r.status===200); if(r.status===200) reliefUmschalten(); }).catch(()=>FEIN.delete(k));
   return false; }
 function reliefUmschalten(){
   try{ const an=$("#l-hill")?$("#l-hill").checked:true; const gb=map.getLayer("bf-relief")&&map.getLayoutProperty("bf-landuse","visibility")!=="none";

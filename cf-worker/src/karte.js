@@ -441,10 +441,13 @@ export async function karte(req, env, ctx, p) {
   if (m) {
     const art = m[1], z = +m[2], x = +m[3], y = +m[4];
     if (x >= 2 ** z || y >= 2 ** z || (art === "relief1m" && (z < 12 || z > 16)) || (art === "reliefw" && z > 12)) return new Response(null, { status: 204, headers: CORS });
-    const wr = await weltRelief(env);
+    // v2138: ?probe=<Stand> zeigt das feine Relief einer Probe (karte/welt/<Stand>-probe/relief1m/) – nur zum Ansehen, sonst unverändert
+    const pr = art === "relief1m" ? (url.searchParams.get("probe") || "") : "";
+    let wr = await weltRelief(env);
+    if (/^\d{4}-\d{2}-\d{2}-\d{4}$/.test(pr)) { try { const o = await env.FOTOS.get(`karte/welt/${pr}-probe/relief1m/aktuell.json`); if (o) wr = await o.json(); } catch (e) {} }
     const f = await zusatzAktuell(env, art);
     const k = 2 ** Math.max(0, z - 12), blk = `${Math.floor(x / k)}_${Math.floor(y / k)}`;
-    return edgeCache(req, ctx, `welt${art}/${f?.stand || "-"}${f?.feinStand || ""}/${wr?.stand || "-"}/${z}/${x}/${y}`, async () => {
+    return edgeCache(req, ctx, `welt${art}/${f?.stand || "-"}${f?.feinStand || ""}/${wr?.stand || "-"}${pr ? "p" : ""}/${z}/${x}/${y}`, async () => {
       const h = new Headers(CORS); h.set("Cache-Control", MAXAGE_TILE);
       try {
         let t = null, q = "eigen";
