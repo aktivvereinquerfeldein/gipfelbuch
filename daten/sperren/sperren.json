@@ -882,6 +882,20 @@
   "vorl": false
  },
  {
+  "bis": "2027-04-30",
+  "g": "Sturmschäden",
+  "id": "dtp-s:dbbe7fa3-fcce-4185-9da6-25d2fc8279bf",
+  "ll": [
+   46.61159,
+   6.513346
+  ],
+  "n": "Cossonay - Penthalaz",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Waadt",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
   "bis": "2026-12-22",
   "g": "Sonstiges",
   "id": "dtp-s:24ca4dad-e57f-4a89-a730-2e989ae3da07",
@@ -2698,6 +2712,20 @@
   "n": "Anniviers-Zinal III",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Wallis",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sturmschäden",
+  "id": "dtp-s:76ae0345-8048-4bb3-a668-a052c31c822d",
+  "ll": [
+   46.697365,
+   6.449146
+  ],
+  "n": "Chemin du Nozon",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Waadt",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -5180,7 +5208,7 @@
   "vorl": true
  },
  {
-  "bis": "2026-12-06",
+  "bis": "2026-12-30",
   "g": "Sonstiges",
   "id": "dtp-s:c8a1989f-b122-4c47-a373-9c99132a53e7",
   "ll": [
@@ -9520,20 +9548,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-06",
-  "g": "Sonstiges",
-  "id": "dtp-s:b4c09205-440e-4098-a9cc-4bdb0a7fb340",
-  "ll": [
-   46.487187,
-   11.588245
-  ],
-  "n": "Wegsperre ins Tschamintal",
-  "q": "Seiser Alm",
-  "r": "Südtirol",
-  "v": "Betretungsverbot",
-  "vorl": true
- },
- {
   "bis": "2026-12-09",
   "g": "Sonstiges",
   "id": "dtp-s:62d732ae-d821-4cec-b476-c6c9372ef117",
@@ -9544,6 +9558,20 @@
   "n": "Klause Umleitung",
   "q": "TVB Südsteiermark",
   "r": "Steiermark",
+  "v": "Betretungsverbot",
+  "vorl": true
+ },
+ {
+  "bis": "2026-12-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:b4c09205-440e-4098-a9cc-4bdb0a7fb340",
+  "ll": [
+   46.487187,
+   11.588245
+  ],
+  "n": "Wegsperre ins Tschamintal",
+  "q": "Seiser Alm",
+  "r": "Südtirol",
   "v": "Betretungsverbot",
   "vorl": true
  },
@@ -12264,7 +12292,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-06",
+  "bis": "2026-12-30",
   "g": "Sonstiges",
   "id": "dtp-s:5f6fff40-09d8-4a9c-8037-78ba7b23c1de",
   "ll": [
@@ -13031,20 +13059,6 @@
   "q": "SchweizMobil / Kantonale Fachstelle",
   "r": "Zürich",
   "v": "Fahrverbot Rad",
-  "vorl": false
- },
- {
-  "bis": "2026-11-29",
-  "g": "Sonstiges",
-  "id": "dtp-s:35058979-c34d-4c10-8b08-f6ea009b57e5",
-  "ll": [
-   47.508586,
-   12.325448
-  ],
-  "n": "Sperre Weg Nr. 6 / Going",
-  "q": "TVB Wilder Kaiser",
-  "r": "Tirol",
-  "v": "Betretungsverbot",
   "vorl": false
  },
  {
@@ -15358,20 +15372,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-11-29",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:f96e9c94-2213-48ed-82a2-b2d5794e521d",
-  "ll": [
-   46.808788,
-   7.553014
-  ],
-  "n": "Kirchdorf",
-  "q": "SchweizMobil / Kantonale Fachstelle",
-  "r": "Bern",
-  "v": "Fahrverbot Rad",
-  "vorl": false
- },
- {
   "bis": "2026-12-11",
   "g": "Sonstiges",
   "id": "dtp-s:c1caa511-661c-40cd-91d8-fd91de228058",
@@ -16391,20 +16391,6 @@
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Wallis",
   "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-11-29",
-  "g": "Sensible Zeiten",
-  "id": "dtp-s:95dfe781-5f42-4f36-b28c-1681ce7149f2",
-  "ll": [
-   47.574004,
-   11.070885
-  ],
-  "n": "Sensible Zeiten",
-  "q": "Naturpark Ammergauer Alpen",
-  "r": null,
-  "v": "Hinweis: Betretungsverbot",
   "vorl": false
  },
  {
