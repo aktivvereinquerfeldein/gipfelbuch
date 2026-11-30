@@ -758,7 +758,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2139</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2140</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1347,7 +1347,7 @@ maplibregl.addProtocol("lcf", async (params, abort) => {
 /* v2139: Welt – Relief und Schatten erst zeigen, wenn an der Stelle auch die Karte (Grün, Straßen) da ist. Vorher kam beim Verschieben
    zuerst nur das graue Relief, dann die Karte (Marcel: „dass es immer kurz bevor es fertig geladen hat so dunkel aufleuchtet“).
    Die Bilder werden sofort geladen (keine Verzögerung), nur das Zeigen wartet auf die Kartenkachel – höchstens 8 s (falls die Karte gar nicht kommt). */
-const LEER_PNG=Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="),c=>c.charCodeAt(0)).buffer;
+const LEER_PNG=Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg=="),c=>c.charCodeAt(0)).buffer;
 function vekDaFuer(z,x,y){ // gerade gezeichnete Kartenkacheln, die sich mit der Reliefkachel überschneiden
   let tm; try{ tm=map.style.tileManagers.ofm; }catch(e){ return true; } if(!tm) return true;
   const zmin=Math.min(14,Math.floor(map.getZoom()))-1;   // grobe Ersatzkacheln (bei Zoom 11 z. B. Zoom 5) zählen nicht – sie sind dort fast leer
