@@ -8,6 +8,14 @@ on:
         description: "Stand, z. B. 2026-11-26-2040 (leer = neuester)"
         type: string
         default: ""
+      datei:
+        description: "Optional: nur diese Datei(en) aus R2 lesen (Pfad im Eimer, z. B. karte/welt/<Stand>/relief1m/aktuell.json; Ordner mit / am Ende = Liste)"
+        type: string
+        default: ""
+      muster:
+        description: "Optional: nur Zeilen mit diesem Suchmuster (grep -E) ausgeben"
+        type: string
+        default: ""
 
 jobs:
   bericht:
@@ -23,7 +31,12 @@ jobs:
       - name: Bericht
         run: |
           curl -fsSL -o r.zip https://downloads.rclone.org/rclone-current-linux-amd64.zip && unzip -q r.zip && sudo install rclone-*/rclone /usr/local/bin/
-          B=qfeaktivfotos; S="${{ inputs.stand }}"
+          B=qfeaktivfotos; S="${{ inputs.stand }}"; D="${{ inputs.datei }}"; M="${{ inputs.muster }}"
+          if [ -n "$D" ]; then
+            case "$D" in */) rclone lsl "r2:$B/$D" | { [ -n "$M" ] && grep -E "$M" || cat; } | head -300;;
+              *) rclone cat "r2:$B/$D" | { [ -n "$M" ] && tr ',' '\n' | grep -E "$M" || head -c 20000; } | head -300;; esac
+            exit 0
+          fi
           [ -n "$S" ] || S=$(rclone lsf r2:$B/karte/welt/lauf/ | grep schritte | sort | tail -1 | grep -oE '^[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{4}')
           echo "Stand $S"
           for f in $(rclone lsf r2:$B/karte/welt/lauf/ | grep "^$S"); do echo "===== $f"; rclone cat r2:$B/karte/welt/lauf/$f | tail -40; done
