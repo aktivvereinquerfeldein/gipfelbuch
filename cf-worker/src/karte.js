@@ -249,6 +249,9 @@ export async function karte(req, env, ctx, p) {
     });
   }
 
+  // v2136: Ebene „r“ (Kartenstücke im Paket) in die Ebenenliste, wenn die Region welt sie hat – sonst meldet die Karte „Source layer r does not exist“
+  const weltEbenen = w => { const vl = (w && w.vector_layers) || []; const pk = w && w.regionen && w.regionen.some(g => g.punkte);
+    return pk && !vl.some(l => l.id === "r") ? [...vl, { id: "r", minzoom: 8, maxzoom: 14, fields: { k: "String", name: "String" } }] : vl; };
   // Welt in Regionen (Phase 1, v2128): EIN Kartenpaket je Region (Grundkarte + Wege + eingebackene Ebenen lcf/wcf/wnc in einer Kachel).
   // Stand in karte/welt/aktuell.json {stand, regionen:[{name, paket, gebiet, minzoomEigen}], vector_layers}. Bestehende Wege bleiben unverändert.
   if (p === "/karte/welt/status" || p === "/karte/welt/tiles.json") {
@@ -258,7 +261,7 @@ export async function karte(req, env, ctx, p) {
     const base = url.origin + "/karte/welt/tiles/{z}/{x}/{y}.pbf?w=" + encodeURIComponent(w?.stand || "ofm");
     return new Response(JSON.stringify({
       tilejson: "3.0.0", name: "qfe-active Welt", version: w?.stand || "ofm", scheme: "xyz", tiles: [base], minzoom: 0, maxzoom: 14,
-      bounds: [-180, -85.0511, 180, 85.0511], vector_layers: w?.vector_layers || [],
+      bounds: [-180, -85.0511, 180, 85.0511], vector_layers: weltEbenen(w),
       attribution: '<a href="https://openmaptiles.org/" target="_blank">© OpenMapTiles</a> Daten © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>',
     }), { headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "public, max-age=300" } });
   }

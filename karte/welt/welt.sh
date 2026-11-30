@@ -240,7 +240,7 @@ reg = [g for g in w.get('regionen', []) if g.get('name') != 'welt']
 reg.append({"name": "welt", "paket": "$ZIEL/$PN", "wegeAb": $WEGE_AB, "punkte": "${PUNKTE:-nein}" == "ja", "wege": "$ZIEL/wege.pmtiles", "gebiet": [[[[-180,-85.06],[180,-85.06],[180,85.06],[-180,85.06],[-180,-85.06]]]],
             "bounds": [-180,-85.06,180,85.06], "minzoomEigen": 0, "huelle": p["huelle"], "kacheln": p["kacheln"], "bytes": p["bytes"],
             "zellen": "$ZIEL/", "cell": z["cell"], "pack": z["pack"], "osm": "planet $DS"})
-vl = w.get('vector_layers') or p['vector_layers']
+vl = w.get('vector_layers') or []; ids = {l['id'] for l in vl}; vl = vl + [l for l in p['vector_layers'] if l['id'] not in ids]   # neue Ebenen (z. B. r) ergänzen, sonst meldet die Karte „Source layer r does not exist“
 json.dump({"stand": "$S", "erzeugt": "$S", "regionen": reg, "vector_layers": vl}, open('welt-neu.json', 'w'), ensure_ascii=False)
 EOF
   rclone copyto welt-neu.json "r2:$BUCKET/karte/welt/aktuell.json"
