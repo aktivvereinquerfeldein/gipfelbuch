@@ -324,6 +324,9 @@ def _mh_leser(url):
     return r
 _mh_leser.daten = {}
 
+GLAETTEN = os.environ.get("RELIEF_GLAETTEN", "1") == "1"
+_mh_roh = {}   # gröbere Kacheln merken (je Block gebraucht von bis zu 16 feinen Kacheln)
+GROB_BIS, FEIN_AB = 0.12, 0.20   # Meter: Mehr-Detail gegenüber Stufe z-2 (Andorra 0,08–0,17, Laserdaten meist über 0,2)
 def quelle_mh(w, s, e, n):
     """Höhen aus Mapterhorn für das Rechteck (EPSG:3857). Zoom 16, wo vorhanden, sonst 15 (doppelt so grob, wird vergrößert)."""
     from rasterio.transform import from_origin
@@ -337,23 +340,63 @@ def quelle_mh(w, s, e, n):
     size = 2 * R / 2 ** z
     tx0, tx1 = int((w + R) // size), int((e + R) // size); ty0, ty1 = int((R - n) // size), int((R - s) // size)
     mos = np.full(((ty1 - ty0 + 1) * 512, (tx1 - tx0 + 1) * 512), np.nan, np.float32)
-    def lesen(t):
-        tx, ty = t; g = D.get(f"6-{tx >> (z - 6)}-{ty >> (z - 6)}.pmtiles")
-        if not g or g["max_zoom"] < z: return t, None
+    # v2138: Mapterhorn füllt Stufe 15/16 außerhalb der Laserdaten (z. B. Andorra neben Frankreich) mit hochgerechneten groben Daten –
+    # das gab Treppen („verpixelt“). Je Viertelkachel wird verglichen, wie viel Detail die Kachel gegenüber Stufe z-2 bringt:
+    # unter GROB_BIS Meter (Standardabweichung) = grob → dort weich geglättet (Radius 4 Bildpunkte bei Zoom 15), ab FEIN_AB Meter unverändert.
+    # Fehlt die Kachel ganz (nur gröbere Stufen da), wird aus Stufe z-1 … 13 weich vergrößert statt den Block leer zu lassen.
+    def roh(zz, x, y):
+        k = (zz, x, y)
+        if k not in _mh_roh:
+            if len(_mh_roh) > 400: _mh_roh.clear()
+            _mh_roh[k] = roh0(zz, x, y)
+        return _mh_roh[k]
+    def roh0(zz, x, y):
+        g = D.get(f"6-{x >> (zz - 6)}-{y >> (zz - 6)}.pmtiles")
+        if not g or g["max_zoom"] < zz or g.get("min_zoom", 0) > zz: return None
         try:
-            b = _mh_leser(g["url"]).get(z, tx, ty)
+            b = _mh_leser(g["url"]).get(zz, x, y)
         except Exception as ex:
-            print("  MH-Fehler", z, tx, ty, ex, flush=True); return t, None
-        if not b: return t, None
+            print("  MH-Fehler", zz, x, y, ex, flush=True); return None
+        if not b: return None
         im = np.asarray(Image.open(io.BytesIO(b)).convert("RGB"), np.float32)
-        return t, im[..., 0] * 256 + im[..., 1] + im[..., 2] / 256 - 32768
-    da = False
+        a = im[..., 0] * 256 + im[..., 1] + im[..., 2] / 256 - 32768; a[(a < -500) | (a > 9000)] = np.nan
+        return a
+    def gross(zz, tx, ty):   # Ausschnitt der Kachel (tx,ty) von Stufe z aus Stufe zz < z, weich auf 512 px vergrößert
+        k = 2 ** (z - zz); p = roh(zz, tx // k, ty // k)
+        if p is None: return None
+        w = 512 // k; c = p[(ty % k) * w:(ty % k + 1) * w, (tx % k) * w:(tx % k + 1) * w]
+        if np.isnan(c).any(): c = np.where(np.isnan(c), np.nanmean(c) if not np.isnan(c).all() else 0, c)
+        return np.asarray(Image.fromarray(c.astype(np.float32)).resize((512, 512), Image.BICUBIC), np.float32)
+    def lesen(t):
+        tx, ty = t; a = roh(z, tx, ty); gw = np.zeros((4, 4), np.float32)
+        if a is None:
+            for zz in range(z - 1, 12, -1):
+                a = gross(zz, tx, ty)
+                if a is not None: return t, a, np.ones((4, 4), np.float32)
+            return t, None, None
+        if GLAETTEN:
+            v = gross(z - 2, tx, ty)
+            if v is not None:
+                d = a - v
+                for j in range(4):
+                    for i in range(4):
+                        q = d[j * 128:(j + 1) * 128, i * 128:(i + 1) * 128]
+                        if np.isnan(q).all(): continue
+                        gw[j, i] = np.clip((FEIN_AB - float(np.nanstd(q))) / (FEIN_AB - GROB_BIS), 0, 1)
+        return t, a, gw
+    da = False; W = np.zeros(((ty1 - ty0 + 1) * 4, (tx1 - tx0 + 1) * 4), np.float32)
     with ThreadPoolExecutor(LADER * 2) as tp:
-        for (tx, ty), a in tp.map(lesen, [(x, y) for y in range(ty0, ty1 + 1) for x in range(tx0, tx1 + 1)]):
+        for (tx, ty), a, gw in tp.map(lesen, [(x, y) for y in range(ty0, ty1 + 1) for x in range(tx0, tx1 + 1)]):
             if a is None: continue
-            a[(a < -500) | (a > 9000)] = np.nan
             mos[(ty - ty0) * 512:(ty - ty0 + 1) * 512, (tx - tx0) * 512:(tx - tx0 + 1) * 512] = a; da = True
+            W[(ty - ty0) * 4:(ty - ty0 + 1) * 4, (tx - tx0) * 4:(tx - tx0 + 1) * 4] = gw
     if not da: return None
+    if W.max() > 0:
+        rr = max(1, int(round(4 * 2 ** (z - 15))))
+        Wp = np.clip(np.asarray(Image.fromarray(W).resize((mos.shape[1], mos.shape[0]), Image.BILINEAR), np.float32), 0, 1)   # weicher Übergang grob ↔ fein (eine Viertelkachel)
+        leer = np.isnan(mos); f = np.where(leer, np.nanmean(mos), mos)
+        g = weich(f, rr); f -= g; f *= (1 - Wp); f += g; del g; mos = f; mos[leer] = np.nan
+        print(f"  geglättet (grobe Daten): {float((Wp > .5).mean()):.0%}", flush=True)
     return mos, from_origin(-R + tx0 * size, R - ty0 * size, size / 512, size / 512), "EPSG:3857"
 
 

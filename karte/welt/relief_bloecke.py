@@ -24,9 +24,9 @@ def hole(u, t=60):
     return None
 L = json.loads(hole("https://download.mapterhorn.com/download_urls.json"))["items"]
 fein = [i for i in L if i["name"].startswith("6-") and i["max_zoom"] >= 15 and i["size"] > 10000]
-if a.nur:
-    w, s, e, n = map(float, a.nur.split(","))
-    fein = [i for i in fein if not (i["max_lon"] < w or i["min_lon"] > e or i["max_lat"] < s or i["min_lat"] > n)]
+NUR = [tuple(map(float, r.split(","))) for r in a.nur.split(";") if r] if a.nur else []   # v2138: mehrere Rechtecke mit ; getrennt
+if NUR:
+    fein = [i for i in fein if any(not (i["max_lon"] < w or i["min_lon"] > e or i["max_lat"] < s or i["min_lat"] > n) for w, s, e, n in NUR)]
 ohne = set(json.load(open(a.ohne)).get("bloecke", [])) if a.ohne else set()
 z8 = [(int(i["name"].split("-")[1]) * 4 + dx, int(i["name"].split("-")[2].split(".")[0]) * 4 + dy) for i in fein for dx in range(4) for dy in range(4)]
 print(f"{len(fein)} Mapterhorn-Dateien mit feinen Daten, {len(z8)} Kacheln Zoom 8 prüfen", flush=True)
@@ -46,10 +46,9 @@ def pruefe(t):
 bl = set()
 with ThreadPoolExecutor(32) as tp:
     for r in tp.map(pruefe, z8): bl.update(r)
-if a.nur:   # nur Blöcke im Rechteck (Probe)
-    w, s, e, n = map(float, a.nur.split(","))
+if NUR:   # nur Blöcke in den Rechtecken (Probe)
     def mitte(b): x, y = map(int, b.split("_")); return (x + .5) / 4096 * 360 - 180, math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * (y + .5) / 4096))))
-    bl = {b for b in bl if w <= mitte(b)[0] <= e and s <= mitte(b)[1] <= n}
+    bl = {b for b in bl if any(w <= mitte(b)[0] <= e and s <= mitte(b)[1] <= n for w, s, e, n in NUR)}
 neu = sorted(bl - ohne)
 open(a.aus, "w").write("\n".join(neu) + "\n")
 print(f"{len(bl)} Gebirgsblöcke mit feinen Daten, davon {len(bl) - len(neu)} schon vorhanden, neu {len(neu)}")

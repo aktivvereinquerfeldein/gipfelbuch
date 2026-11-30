@@ -254,7 +254,7 @@ if [ "${RELIEF:-ja}" = ja ] && [ "$AUFGABE" != karte ]; then
   pip install -q --break-system-packages rasterio
   RZIEL="karte/welt/$S/relief1m"; [ "$MODUS" = probe ] && RZIEL="karte/welt/$S-probe/relief1m"
   Z16="${RELIEF_Z16:-ueberall}"; ALPEN="4.5,43.5,16.8,48.6"; [ "$Z16" = alpen ] && export RELIEF_Z16_GEBIET="$ALPEN"
-  NUR=""; [ "$MODUS" = probe ] && NUR="--nur 6.75,45.75,7.1,46.05"
+  NUR=""; [ "$MODUS" = probe ] && NUR="--nur 6.75,45.75,7.1,46.05;1.4,42.42,1.8,42.66"   # Mont Blanc (Laserdaten) + Andorra (grobe Daten, v2138)
   schritt "Feines Relief: Blöcke bestimmen (Zoom 16: $Z16, Server $RI von $RN)"
   rclone copyto "r2:$BUCKET/karte/relief1m/aktuell.json" r1m.json 2>/dev/null || echo '{}' > r1m.json
   python3 $K/welt/relief_bloecke.py bloecke-alle.txt --spanne 500 --usa-spanne 800 --ohne r1m.json $NUR

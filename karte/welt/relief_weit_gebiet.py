@@ -26,7 +26,8 @@ def pruefe(t):
     return t, float(h.max()), float(h.max() - max(h.min(), 0))
 K = [(x, y) for x in range(256) for y in range(256)]
 if a.nur:
-    w, s, e, n = map(float, a.nur.split(",")); K = [(x, y) for x, y in K if lon(x + 1) > w and lon(x) < e and lat(y + 1) < n and lat(y) > s]
+    NUR = [tuple(map(float, r.split(","))) for r in a.nur.split(";") if r]   # v2138: mehrere Rechtecke
+    K = [(x, y) for x, y in K if any(lon(x + 1) > w and lon(x) < e and lat(y + 1) < n and lat(y) > s for w, s, e, n in NUR)]
 land = []; berge = []
 with ThreadPoolExecutor(48) as tp:
     for (x, y), mx, sp in tp.map(pruefe, K):
