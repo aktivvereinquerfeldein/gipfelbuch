@@ -858,8 +858,8 @@
   "g": "Sonstiges",
   "id": "dtp-s:059408d0-75bc-4164-a502-732256b0b9f3",
   "ll": [
-   46.805429,
-   7.090546
+   46.805337,
+   7.090636
   ],
   "n": "Corminboeuf, les Versannes",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
@@ -1008,7 +1008,7 @@
   "vorl": true
  },
  {
-  "bis": "2026-12-04",
+  "bis": "2027-02-15",
   "g": "Sonstiges",
   "id": "dtp-s:34015f25-dba8-420f-8123-f738d6f2d801",
   "ll": [
@@ -1022,7 +1022,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-05",
+  "bis": "2027-06-30",
   "g": "Sonstiges",
   "id": "dtp-s:6232d8b5-c782-40d7-b730-4fa46eb2d8f9",
   "ll": [
@@ -1876,6 +1876,20 @@
   "vorl": false
  },
  {
+  "bis": "2026-12-06",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:d45339dc-ca53-4719-837c-124b479dbcdd",
+  "ll": [
+   47.119516,
+   7.257281
+  ],
+  "n": "WKW Brügg",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Bern",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
   "bis": "2026-12-31",
   "g": "Gefahrenstelle",
   "id": "dtp-s:20db61b3-660b-44ea-aaf0-b680fdd257f8",
@@ -2450,7 +2464,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-31",
+  "bis": "2027-12-31",
   "g": "Baumaßnahmen",
   "id": "dtp-s:1f1bdd9c-53ca-422f-95fb-a66dbcb4b402",
   "ll": [
@@ -3598,20 +3612,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-07",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:1c318c2b-e2ce-4b77-b12d-aec3b839cff1",
-  "ll": [
-   46.60811,
-   7.121534
-  ],
-  "n": "Gorges de la Jogne",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Freiburg",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-14",
   "g": "Baumaßnahmen",
   "id": "dtp-s:301cfff8-9df2-434d-8e66-7074d4a46bc5",
@@ -3636,6 +3636,20 @@
   "n": "Agra Bassa",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Tessin",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-11-22",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:1c318c2b-e2ce-4b77-b12d-aec3b839cff1",
+  "ll": [
+   46.60811,
+   7.121534
+  ],
+  "n": "Gorges de la Jogne",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Freiburg",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -4536,20 +4550,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-01",
-  "g": "Sonstiges",
-  "id": "dtp-s:1034795d-39f3-412f-811f-aca95898d9f1",
-  "ll": [
-   47.449714,
-   12.337579
-  ],
-  "n": "Baustelle Parkgarage Fleckalmbahn",
-  "q": "Kitzbüheler Alpen Management GmbH",
-  "r": "Tirol",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-14",
   "g": "Baumaßnahmen",
   "id": "dtp-s:21a37b17-5bc4-4dc0-b06c-b8f2db3d0f0a",
@@ -5433,6 +5433,20 @@
  },
  {
   "bis": "2027-03-31",
+  "g": "Sonstiges",
+  "id": "dtp-s:5800b906-1330-42c6-b641-db2c52e2b88c",
+  "ll": [
+   46.138143,
+   7.644067
+  ],
+  "n": "Anniviers - Sentier des Arolles",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Wallis",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-03-31",
   "g": "Gefahrenstelle",
   "id": "dtp-s:68e395e7-3b88-4d7f-b154-5e2aa4721a7b",
   "ll": [
@@ -5440,6 +5454,20 @@
    7.579647
   ],
   "n": "Anniviers - St-Luc - Fang II",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Wallis",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-03-31",
+  "g": "Sonstiges",
+  "id": "dtp-s:9b92f9cc-5ca8-4adf-8f8c-17712a8c7e28",
+  "ll": [
+   46.144562,
+   7.621858
+  ],
+  "n": "Anniviers - Zinal - Vernec",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Wallis",
   "v": "Betretungsverbot",
@@ -5530,12 +5558,12 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-31",
+  "bis": "2027-05-01",
   "g": "Baumaßnahmen",
   "id": "dtp-s:de109877-2b59-4bfa-b995-4de66c11fadd",
   "ll": [
-   46.069244,
-   6.980288
+   46.069222,
+   6.98034
   ],
   "n": "Trient: Sektor Tête Noire",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
@@ -5695,20 +5723,6 @@
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Luzern",
   "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-11",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:280efab6-57fe-42ca-b9df-de0e233d2da7",
-  "ll": [
-   47.393563,
-   8.514922
-  ],
-  "n": "Zürich, Hardturm",
-  "q": "SchweizMobil / Kantonale Fachstelle",
-  "r": "Zürich",
-  "v": "Fahrverbot Rad",
   "vorl": false
  },
  {
@@ -5964,7 +5978,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-01",
+  "bis": "2026-12-18",
   "g": "Baumaßnahmen",
   "id": "dtp-s:64a25d2b-7ed0-4664-bf53-3ff16ce3e774",
   "ll": [
@@ -6132,6 +6146,20 @@
   "vorl": false
  },
  {
+  "bis": "2027-04-30",
+  "g": "Beschädigter Weg",
+  "id": "dtp-s:769b127a-8fd3-4d03-a011-96b1b0919832",
+  "ll": [
+   46.129427,
+   8.981104
+  ],
+  "n": "Isone - Garzone",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Tessin",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
   "bis": "2027-06-30",
   "g": "Gefahrenstelle",
   "id": "dtp-s:245518fe-ce37-42e4-ae12-aeb046fad4b8",
@@ -6170,6 +6198,20 @@
   "n": "Zermatt: Hüttenweg Monterosa Hütte",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Wallis",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-08-31",
+  "g": "Gefahrenstelle",
+  "id": "dtp-s:b538d629-251d-42d6-a664-b600145d9e6e",
+  "ll": [
+   46.788481,
+   10.286344
+  ],
+  "n": "Senda dals Papagagls",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -9310,20 +9352,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-09",
-  "g": "Sonstiges",
-  "id": "dtp-s:62d732ae-d821-4cec-b476-c6c9372ef117",
-  "ll": [
-   46.812645,
-   15.194797
-  ],
-  "n": "Klause Umleitung",
-  "q": "TVB Südsteiermark",
-  "r": "Steiermark",
-  "v": "Betretungsverbot",
-  "vorl": true
- },
- {
   "bis": "2026-12-30",
   "g": "Sonstiges",
   "id": "dtp-s:b4c09205-440e-4098-a9cc-4bdb0a7fb340",
@@ -9350,6 +9378,20 @@
   "r": "Solothurn",
   "v": "Betretungsverbot",
   "vorl": false
+ },
+ {
+  "bis": "2027-01-02",
+  "g": "Sonstiges",
+  "id": "dtp-s:62d732ae-d821-4cec-b476-c6c9372ef117",
+  "ll": [
+   46.812645,
+   15.194797
+  ],
+  "n": "Klause Umleitung",
+  "q": "TVB Südsteiermark",
+  "r": "Steiermark",
+  "v": "Betretungsverbot",
+  "vorl": true
  },
  {
   "bis": "2027-04-30",
@@ -9646,6 +9688,20 @@
   "vorl": false
  },
  {
+  "bis": "2027-01-30",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:95d48913-dc5e-4914-af5e-c596d054421e",
+  "ll": [
+   47.195397,
+   8.547921
+  ],
+  "n": "Teilstück Richtung Höllgrotten",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Zug",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
   "bis": "2027-03-31",
   "g": "Baumaßnahmen",
   "id": "dtp-s:74fff3cb-86f9-48aa-bccf-cb5ff9cd7975",
@@ -9912,20 +9968,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-01",
-  "g": "Sonstiges",
-  "id": "dtp-s:b511bdc0-84c1-4c7f-aec3-6664df5274b7",
-  "ll": [
-   47.326984,
-   11.694553
-  ],
-  "n": "SRK: Forstarbeiten Hubertusweg",
-  "q": "TVB Silberregion Karwendel",
-  "r": "Tirol",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2027-06-30",
   "g": "Sturmschäden",
   "id": "dtp-s:7d9bce7a-d7fd-4871-b488-3e2b6279b4d2",
@@ -10011,6 +10053,20 @@
  },
  {
   "bis": "2026-12-11",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:53999760-1b0d-43f7-a7b0-ce73e6dcc9dd",
+  "ll": [
+   47.041166,
+   7.104646
+  ],
+  "n": "Erlach : Seewäldli-Vinelz",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Bern",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-11",
   "g": "Sonstiges",
   "id": "dtp-s:a41ac7c7-81c8-4a23-9c8b-319f6369b626",
   "ll": [
@@ -10022,6 +10078,20 @@
   "r": "Steiermark",
   "v": "Betretungsverbot",
   "vorl": true
+ },
+ {
+  "bis": "2026-12-11",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:d9661e2f-8c18-48ca-977a-917418c32187",
+  "ll": [
+   47.045541,
+   7.08659
+  ],
+  "n": "Cerlier : Schützenallmänd - Ziegelhof",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Bern",
+  "v": "Betretungsverbot",
+  "vorl": false
  },
  {
   "bis": "2026-12-12",
@@ -10304,6 +10374,20 @@
   "vorl": true
  },
  {
+  "bis": "2026-12-11",
+  "g": "Sturmschäden",
+  "id": "dtp-s:26f06f55-b877-4534-9572-4b23d6d23a5e",
+  "ll": [
+   47.14855,
+   7.185899
+  ],
+  "n": "Orvin: La Bragarde-Le Jorat",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Bern",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
   "bis": "2026-12-14",
   "g": "Sonstiges",
   "id": "dtp-s:abf16beb-b236-40c4-8d0d-43012dcc1d48",
@@ -10412,6 +10496,20 @@
   "n": "Rheinuferweg / Gebiet Augst",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Basel-Landschaft",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-18",
+  "g": "Sturmschäden",
+  "id": "dtp-s:c351eb55-3b8d-4e79-8619-9a2d3d496fdf",
+  "ll": [
+   47.274485,
+   7.324814
+  ],
+  "n": "Perrefitte - Schlucht von Perrefitte",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Bern",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -11522,34 +11620,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-21",
-  "g": "Sonstiges",
-  "id": "dtp-s:0bb62527-c117-42fb-91ad-03e8a88398f0",
-  "ll": [
-   46.818457,
-   9.110834
-  ],
-  "n": "Graubünden Bike, Untervaz – Küblis",
-  "q": "SchweizMobil / Kantonale Fachstelle",
-  "r": "Graubünden",
-  "v": "Fahrverbot Rad",
-  "vorl": true
- },
- {
-  "bis": "2026-12-21",
-  "g": "Sonstiges",
-  "id": "dtp-s:969cee12-dcbf-4c6b-a577-62d0cfc45648",
-  "ll": [
-   46.818457,
-   9.110834
-  ],
-  "n": "Graubünden Bike, Küblis – Langwies",
-  "q": "SchweizMobil / Kantonale Fachstelle",
-  "r": "Graubünden",
-  "v": "Fahrverbot Rad",
-  "vorl": true
- },
- {
   "bis": "2026-12-05",
   "g": "Holzeinschlag",
   "id": "dtp-s:d6938296-a4be-46d4-8153-61806fc28a88",
@@ -11858,20 +11928,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-01",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:b9e864ad-ff89-4cd1-8c06-8c7fbb857916",
-  "ll": [
-   46.965345,
-   7.561195
-  ],
-  "n": "Utzingen",
-  "q": "SchweizMobil / Kantonale Fachstelle",
-  "r": "Bern",
-  "v": "Fahrverbot Rad",
-  "vorl": false
- },
- {
   "bis": "2026-12-04",
   "g": "Holzeinschlag",
   "id": "dtp-s:181d0b28-268a-41f8-8a51-428c8dc0789b",
@@ -11882,34 +11938,6 @@
   "n": "Marmorera / La Motta - Staudamm",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Graubünden",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-04",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:2b5aea48-9635-43ef-b3a2-91f0ff4de953",
-  "ll": [
-   46.622714,
-   7.550347
-  ],
-  "n": "Diemtigtaler Talwanderweg II",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-04",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:562ecb4c-b4b7-4720-9591-065a44dc3ddf",
-  "ll": [
-   46.622799,
-   7.547704
-  ],
-  "n": "Diemtigtaler Talwanderweg I",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -11966,6 +11994,34 @@
   "n": "Linthal: Höchi - Gängliboden",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Glarus",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-24",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:2b5aea48-9635-43ef-b3a2-91f0ff4de953",
+  "ll": [
+   46.622714,
+   7.550347
+  ],
+  "n": "Diemtigtaler Talwanderweg II",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Bern",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-24",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:562ecb4c-b4b7-4720-9591-065a44dc3ddf",
+  "ll": [
+   46.622799,
+   7.547704
+  ],
+  "n": "Diemtigtaler Talwanderweg I",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Bern",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -12138,7 +12194,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-08",
+  "bis": "2027-01-01",
   "g": "Sonstiges",
   "id": "dtp-s:de553701-f4a2-44d0-9b42-4321aefcf487",
   "ll": [
@@ -12248,20 +12304,6 @@
   "r": "Jura",
   "v": "Betretungsverbot",
   "vorl": false
- },
- {
-  "bis": "2026-12-11",
-  "g": "Sonstiges",
-  "id": "dtp-s:bcb08db9-d9ae-4160-b613-676adf6eb3d7",
-  "ll": [
-   46.807736,
-   9.86478
-  ],
-  "n": "Äbiwald",
-  "q": "SchweizMobil / Kantonale Fachstelle",
-  "r": "Graubünden",
-  "v": "Fahrverbot Rad",
-  "vorl": true
  },
  {
   "bis": "2026-12-11",
@@ -12642,20 +12684,6 @@
   "vorl": false
  },
  {
-  "bis": "2027-02-26",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:4fc1df2e-1455-44e4-92a4-b860e8ba5f9f",
-  "ll": [
-   46.073143,
-   6.974933
-  ],
-  "n": "Trient: Tête Noire II",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Wallis",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2027-03-31",
   "g": "Holzeinschlag",
   "id": "dtp-s:12275e85-f122-43cd-9d21-f85b5b16af97",
@@ -12894,6 +12922,20 @@
   "vorl": false
  },
  {
+  "bis": "2026-12-11",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:b9cdd12a-1f54-4d8d-8659-80bba5509858",
+  "ll": [
+   47.29935,
+   9.367295
+  ],
+  "n": "Unteres Sönderli - Scheidegg",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Appenzell Innerrhoden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
   "bis": "2026-12-18",
   "g": "Baumaßnahmen",
   "id": "dtp-s:10542912-82fc-4b53-beb3-16b1c290114a",
@@ -13100,20 +13142,6 @@
   "n": "Val d'Illiez: Sektor Tour des dents du midi I",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Wallis",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-01",
-  "g": "Sonstiges",
-  "id": "dtp-s:5db80731-2edb-4a03-9c78-55181bf8b1dd",
-  "ll": [
-   47.49485,
-   11.69068
-  ],
-  "n": "Holzarbeiten am Weg zur Seekaralm",
-  "q": "Achensee Tourismus",
-  "r": "Tirol",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -13930,20 +13958,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-04",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:f63da46c-f2c3-49f6-b534-5b6a483715e8",
-  "ll": [
-   47.165634,
-   7.087556
-  ],
-  "n": "Courtelary : Métairie du Prince",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-05",
   "g": "Sonstiges",
   "id": "dtp-s:123ad27b-2416-4e5c-916e-40e7cb547fb7",
@@ -14254,6 +14268,20 @@
  {
   "bis": "2026-12-31",
   "g": "Holzeinschlag",
+  "id": "dtp-s:2e4df9c9-f6a8-4953-acdb-4f811df26224",
+  "ll": [
+   47.462399,
+   7.638158
+  ],
+  "n": "Hochwald-Dornach",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Solothurn",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-31",
+  "g": "Holzeinschlag",
   "id": "dtp-s:930cb437-5dd0-407b-8815-0d891d5bbbdf",
   "ll": [
    46.913606,
@@ -14376,6 +14404,20 @@
   "r": "Tirol",
   "v": "Betretungsverbot",
   "vorl": true
+ },
+ {
+  "bis": "2026-12-11",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:92e1fa33-3119-4c80-92df-bcc35cc88cef",
+  "ll": [
+   46.814754,
+   6.542416
+  ],
+  "n": "Voie Romaine - Château de Ste-Croix",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Waadt",
+  "v": "Betretungsverbot",
+  "vorl": false
  },
  {
   "bis": "2026-12-11",
@@ -15190,20 +15232,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-01",
-  "g": "Sonstiges",
-  "id": "dtp-s:8bf3c7b9-be9e-4c02-922b-da92e9683818",
-  "ll": [
-   47.158913,
-   11.829752
-  ],
-  "n": "Wasserfallweg-Abzweigung Leonhard-Stock Weg Nr. 26 + Weg Nr. 26a wegen Holzbringungsarbeiten gesperrt!",
-  "q": "Zillertal Tourismus GmbH (ZTG)",
-  "r": "Tirol",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-04",
   "g": "Holzeinschlag",
   "id": "dtp-s:34640f9b-2014-446c-8b99-ad0283d1d2cf",
@@ -15214,20 +15242,6 @@
   "n": "Les Faveires - Les Planches",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Waadt",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-14",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:636d6ba1-26d4-4610-8f03-a1c7fcbc81d4",
-  "ll": [
-   46.288131,
-   6.240346
-  ],
-  "n": "Chevrens",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Genf",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -15694,34 +15708,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-01",
-  "g": "Beschädigter Weg",
-  "id": "dtp-s:fbc96dd1-4345-4ea6-a4d5-82d30b0b8a6d",
-  "ll": [
-   46.753901,
-   7.988419
-  ],
-  "n": "Brienz - Oberried",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-09",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:96cda443-7120-4bdb-839e-06fbbcb9abce",
-  "ll": [
-   47.407588,
-   7.492307
-  ],
-  "n": "Birsholle, Laufen",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Basel-Landschaft",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-11",
   "g": "Baumaßnahmen",
   "id": "dtp-s:fad6d1c5-d6ba-4659-8571-892fe5d793da",
@@ -15732,6 +15718,20 @@
   "n": "Nendaz : Brücke über die Scie",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Wallis",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-18",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:96cda443-7120-4bdb-839e-06fbbcb9abce",
+  "ll": [
+   47.407712,
+   7.492503
+  ],
+  "n": "Birsholle, Laufen",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Basel-Landschaft",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -15934,6 +15934,20 @@
  {
   "bis": "2027-04-30",
   "g": "Sonstiges",
+  "id": "dtp-s:7d9b6d75-e71a-44ae-96ba-2ad6d9a888b4",
+  "ll": [
+   46.242507,
+   7.873251
+  ],
+  "n": "Stalden VS",
+  "q": "SchweizMobil / Kantonale Fachstelle",
+  "r": "Wallis",
+  "v": "Fahrverbot Rad",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
   "id": "dtp-s:8de77e1d-f7d3-4431-b67b-016cad736214",
   "ll": [
    47.337852,
@@ -16009,7 +16023,7 @@
    47.47234,
    7.623414
   ],
-  "n": "Dornach-Hochwald/Woll",
+  "n": "Dornach, Hochwald/Woll",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Solothurn",
   "v": "Betretungsverbot",
@@ -16027,6 +16041,20 @@
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Obwalden",
   "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-13",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:602e332c-ca3d-4f2c-a281-f7978fee43e1",
+  "ll": [
+   47.0162,
+   7.315791
+  ],
+  "n": "Ruchwil-Baggwilgraben",
+  "q": "SchweizMobil / Kantonale Fachstelle",
+  "r": "Bern",
+  "v": "Fahrverbot Rad",
   "vorl": false
  },
  {
@@ -16100,6 +16128,20 @@
   "vorl": false
  },
  {
+  "bis": "2027-02-28",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:ba7f49c0-da49-4b4a-b7f6-d972166c1729",
+  "ll": [
+   46.955727,
+   8.450235
+  ],
+  "n": "Hegelrüggen",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Nidwalden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
   "bis": "2027-03-31",
   "g": "Sonstiges",
   "id": "dtp-s:6d384433-393b-4cea-b00f-40ff2a1be150",
@@ -16128,6 +16170,34 @@
   "vorl": false
  },
  {
+  "bis": "2027-04-25",
+  "g": "Sturmschäden",
+  "id": "dtp-s:92301c5c-7360-4453-b0bd-7e933be4233d",
+  "ll": [
+   47.383393,
+   9.364746
+  ],
+  "n": "Klösterlisteg, Haslen - Teufen II",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Appenzell Innerrhoden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-25",
+  "g": "Sturmschäden",
+  "id": "dtp-s:9e0a5f48-dbb4-45aa-8b90-a04907f82ab3",
+  "ll": [
+   47.384449,
+   9.365617
+  ],
+  "n": "Klösterlisteg, Haslen - Teufen I",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Appenzell Innerrhoden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
   "bis": "2026-12-20",
   "g": "Holzeinschlag",
   "id": "dtp-s:289acd42-06f5-4b5d-a58d-acca909880cb",
@@ -16138,6 +16208,76 @@
   "n": "Holzerntearbeiten in der Viehleite",
   "q": "Nationalpark- und Forstverwaltung Sächsische Schweiz",
   "r": null,
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-31",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:39b02c5c-552f-4f56-91a2-3b9dddfa695c",
+  "ll": [
+   47.00202,
+   7.470821
+  ],
+  "n": "Zollikofen: Zollikofenwald",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Bern",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-01-17",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:27bbb291-340d-4c6e-9da4-99b52535c91a",
+  "ll": [
+   46.81513,
+   9.434274
+  ],
+  "n": "Domat/Ems – Zunas Sura / Sut",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-02-26",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:20971646-f9a6-4054-b947-e3f230eea349",
+  "ll": [
+   46.971507,
+   7.271476
+  ],
+  "n": "Mühleberg: Aareufer",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Bern",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-03-31",
+  "g": "Sonstiges",
+  "id": "dtp-s:08cb8054-f475-4ce5-bcd8-7b2040150b70",
+  "ll": [
+   46.169509,
+   6.874203
+  ],
+  "n": "Champéry : Galeries Defago",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Wallis",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-03-31",
+  "g": "Gefahrenstelle",
+  "id": "dtp-s:1b4c0a9b-a72f-4107-a747-82f483153288",
+  "ll": [
+   46.799237,
+   9.414294
+  ],
+  "n": "Polenweg Domat/Ems-Rothenbrunnen",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -16167,6 +16307,860 @@
   "q": "Deutscher Alpenverein e.V.",
   "r": null,
   "v": "Kletterverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:05b53748-b220-4bb8-b223-9c2355e68fa9",
+  "ll": [
+   46.659539,
+   10.233694
+  ],
+  "n": "Parc Naziunal Svizzer / Val dal Fuorn",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:08cf00c0-0e8f-46b0-b25c-f0146d672336",
+  "ll": [
+   46.660536,
+   10.150618
+  ],
+  "n": "Parc Naziunal Svizzer / Fuorcla Murter",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:0cd2415c-f16c-4ccf-9289-0e06da08ef56",
+  "ll": [
+   46.668538,
+   10.188871
+  ],
+  "n": "Parc Naziunal Svizzer / Champlönch",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:0ce829b7-6f4d-477e-8a43-2b2cdb32520c",
+  "ll": [
+   46.642326,
+   10.211756
+  ],
+  "n": "Parc Naziunal Svizzer / Munt la Schera",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:0dc428f5-d197-4d04-a16b-e19de5a885d1",
+  "ll": [
+   46.683101,
+   10.239698
+  ],
+  "n": "Parc Naziunal Svizzer / Fuorcla Val dal Botsch",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:13091614-3eda-4332-a6a0-8d983a3e124c",
+  "ll": [
+   46.600769,
+   10.059878
+  ],
+  "n": "Parc Naziunal Svizzer / Val Trupchun",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:14609723-b714-4bdf-8042-dbcb0094bf4a",
+  "ll": [
+   46.676018,
+   10.166766
+  ],
+  "n": "Parc Naziunal Svizzer / Champlönch",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:1639743d-b074-4774-85fb-02c679095fe6",
+  "ll": [
+   46.665683,
+   10.076481
+  ],
+  "n": "Parc Naziunal Svizzer / Val Tantermozza",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:16fe244a-5530-4fbb-9840-e43f917ded8b",
+  "ll": [
+   46.649079,
+   10.12191
+  ],
+  "n": "Parc Naziunal Svizzer / Val Cluozza",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:1716a4ee-86f0-4c00-8f74-208859bbfd25",
+  "ll": [
+   46.661128,
+   10.226436
+  ],
+  "n": "Parc Naziunal Svizzer / Val dal Fuorn",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:1ddb8d49-28d9-4573-8daa-e6c6a8c3f516",
+  "ll": [
+   46.664917,
+   10.096564
+  ],
+  "n": "Parc Naziunal Svizzer / Murtaröl",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:258d40a2-1f85-417e-9622-a0bc2b1381d7",
+  "ll": [
+   46.660365,
+   10.239964
+  ],
+  "n": "Parc Naziunal Svizzer / Stabelchod",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:2f726c5f-49a9-40ed-a3e0-dd258a60004b",
+  "ll": [
+   46.66687,
+   10.178951
+  ],
+  "n": "Parc Naziunal Svizzer / Champlönch",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:4368a86d-02e2-4399-b455-ec34d0fa1cba",
+  "ll": [
+   46.645363,
+   10.187138
+  ],
+  "n": "Parc Naziunal Svizzer / Alp la Schera",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:4e473c16-7917-4781-bb39-85142a1763bb",
+  "ll": [
+   46.663789,
+   10.208009
+  ],
+  "n": "Parc Naziunal Svizzer / Il Fuorn",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:4fd0e586-db6d-4fe5-84d2-16400244a6a5",
+  "ll": [
+   46.675088,
+   10.098513
+  ],
+  "n": "Parc Naziunal Svizzer / Murtaröl",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:52e4f03a-1f6b-475b-a48b-659a6e478d8b",
+  "ll": [
+   46.659883,
+   10.119099
+  ],
+  "n": "Parc Naziunal Svizzer / Val Cluozza",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:56d49e4f-c00d-4e27-829f-7425a01f1a3d",
+  "ll": [
+   46.604572,
+   10.054185
+  ],
+  "n": "Parc Naziunal Svizzer / Val Trupchun",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:5af5581c-5be6-4aab-86ca-3448882407c0",
+  "ll": [
+   46.670974,
+   10.16829
+  ],
+  "n": "Parc Naziunal Svizzer / Champlönch",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:5af9e276-e6ad-4587-a6a9-c7f8ded4486e",
+  "ll": [
+   46.586917,
+   10.088968
+  ],
+  "n": "Parc Naziunal Svizzer / Fuorcla Trupchun",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:5b3dfe85-38fb-49cf-b955-4d0fbd34c9c4",
+  "ll": [
+   46.681803,
+   10.10337
+  ],
+  "n": "Parc Naziunal Svizzer / Prasüra",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:6022ea7f-3586-4100-86c4-7663c8cbb5a6",
+  "ll": [
+   46.730082,
+   10.131469
+  ],
+  "n": "Parc Naziunal Svizzer / Macun",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:64d5ba29-6c07-455b-8458-f3fe34c3966a",
+  "ll": [
+   46.722193,
+   10.133439
+  ],
+  "n": "Parc Naziunal Svizzer / Macun",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:67f451ed-479a-4963-9c02-09272ac1126c",
+  "ll": [
+   46.717404,
+   10.289129
+  ],
+  "n": "Parc Naziunal Svizzer / Val Mingèr",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:692a4d34-cc3c-445d-afb5-3f0990bc6f54",
+  "ll": [
+   46.660626,
+   10.126525
+  ],
+  "n": "Parc Naziunal Svizzer / Fuorcla Murter",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:6934b7e3-19a7-4cf0-ab71-31c6812e20dd",
+  "ll": [
+   46.61336,
+   10.075483
+  ],
+  "n": "Parc Naziunal Svizzer / Val Müschauns",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:693e0341-a11c-4fdb-ba33-7fb4f3dce933",
+  "ll": [
+   46.660008,
+   10.197366
+  ],
+  "n": "Parc Naziunal Svizzer / Punt la Drossa",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:6cb84ba5-5810-437f-a017-f563403d18a0",
+  "ll": [
+   46.662763,
+   10.168626
+  ],
+  "n": "Parc Naziunal Svizzer / Margun Grimmels",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:6cdac3f9-e4ba-4422-8cc0-7c05111e3c25",
+  "ll": [
+   46.604608,
+   10.042945
+  ],
+  "n": "Parc Naziunal Svizzer / Val Trupchun",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:6d9b2adb-072b-440c-9161-84cecba510c9",
+  "ll": [
+   46.645108,
+   10.179067
+  ],
+  "n": "Parc Naziunal Svizzer / Val dal Spöl",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:7b26b1b7-3a22-464e-91be-9952a71c238f",
+  "ll": [
+   46.643906,
+   10.218977
+  ],
+  "n": "Parc Naziunal Svizzer / Munt la Schera",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:7bce025d-f56d-46be-b5b2-b6e0a23c3fbd",
+  "ll": [
+   46.653928,
+   10.252061
+  ],
+  "n": "Parc Naziunal Svizzer / Val dal Fuorn",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:7fbe0921-859c-4dac-8afe-c99e7b67c5d8",
+  "ll": [
+   46.597628,
+   10.074677
+  ],
+  "n": "Parc Naziunal Svizzer / Val Trupchun",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:80f89eb6-f710-4a6c-8ce2-3753e9c3ca46",
+  "ll": [
+   46.66173,
+   10.166107
+  ],
+  "n": "Parc Naziunal Svizzer / Plan Praspöl",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:85fb6d3c-6292-4e91-a465-88475983b424",
+  "ll": [
+   46.633495,
+   10.189504
+  ],
+  "n": "Parc Naziunal Svizzer / Val dal Spöl",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:91445b27-7693-4248-a66d-3f8b8320a4f1",
+  "ll": [
+   46.640741,
+   10.203382
+  ],
+  "n": "Parc Naziunal Svizzer / Munt la Schera",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:91e5e635-1c13-4cb3-8d5f-d729b091baa2",
+  "ll": [
+   46.665839,
+   10.169514
+  ],
+  "n": "Parc Naziunal Svizzer / Margun Grimmels",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:94de2cac-45e4-4298-9399-7247c04e33f7",
+  "ll": [
+   46.670209,
+   10.108998
+  ],
+  "n": "Parc Naziunal Svizzer / Chamanna Cluozza",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:98001c00-4109-4876-8b7b-d4fd46f7f9b4",
+  "ll": [
+   46.640124,
+   10.230698
+  ],
+  "n": "Parc Naziunal Svizzer / Munt la Schera",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:9aba5f20-c746-43bd-a6f1-9631e5c4fcd6",
+  "ll": [
+   46.604724,
+   10.050479
+  ],
+  "n": "Parc Naziunal Svizzer / Val Trupchun",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:9d7e3a08-2a88-49d4-a6cc-ebd2f7ad3d3d",
+  "ll": [
+   46.662404,
+   10.235282
+  ],
+  "n": "Parc Naziunal Svizzer / Stabelchod",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:a0343665-358d-4b94-985f-2dbbcee95592",
+  "ll": [
+   46.670784,
+   10.091984
+  ],
+  "n": "Parc Naziunal Svizzer / Murtaröl",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:a599f396-58f3-48ee-acd3-bfce1fb18011",
+  "ll": [
+   46.626251,
+   10.110384
+  ],
+  "n": "Parc Naziunal Svizzer / Val Sassa",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:a96a3372-0de8-4871-9bbb-3bc3cdc9d0cb",
+  "ll": [
+   46.601681,
+   10.063438
+  ],
+  "n": "Parc Naziunal Svizzer / Val Trupchun",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:ad6e4c76-d6df-423b-b502-a99c66b21c95",
+  "ll": [
+   46.667915,
+   10.197215
+  ],
+  "n": "Parc Naziunal Svizzer / Champlönch",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:b0997775-3294-49b5-a3e9-230e986bce2b",
+  "ll": [
+   46.669122,
+   10.164449
+  ],
+  "n": "Parc Naziunal Svizzer / Margun Grimmels",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:bd55b5a8-6968-44f1-aa49-c0fc158fa29b",
+  "ll": [
+   46.606452,
+   10.045993
+  ],
+  "n": "Parc Naziunal Svizzer / Val Trupchun",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:c40a69c6-3720-47e2-919e-278b8de66bf8",
+  "ll": [
+   46.682927,
+   10.104431
+  ],
+  "n": "Parc Naziunal Svizzer / Chamanna Cluozza",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:cb0632ae-b322-42f9-ae09-4d543d796386",
+  "ll": [
+   46.729109,
+   10.135871
+  ],
+  "n": "Parc Naziunal Svizzer / Macun",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:ce45a0c5-8f7a-4bd1-a1bb-ff1818b145e7",
+  "ll": [
+   46.707696,
+   10.261561
+  ],
+  "n": "Parc Naziunal Svizzer / Sur il Foss",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:d1c662a9-cf9a-40ec-a8c6-bd56f7bbc96e",
+  "ll": [
+   46.643507,
+   10.103792
+  ],
+  "n": "Parc Naziunal Svizzer / Piz Quattervals",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:d696265b-9a03-40aa-9930-8ee0e08aea6c",
+  "ll": [
+   46.638759,
+   10.217279
+  ],
+  "n": "Parc Naziunal Svizzer / Munt la Schera",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:dbcb6ba2-e338-47ea-9949-1f3342355490",
+  "ll": [
+   46.646832,
+   10.171096
+  ],
+  "n": "Parc Naziunal Svizzer / Val dal Spöl",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:e18861be-5884-4d9b-8248-14c0f155ed1b",
+  "ll": [
+   46.650914,
+   10.184479
+  ],
+  "n": "Parc Naziunal Svizzer / Charbunera",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:e3488460-c960-4fce-91fc-347b7ba727c7",
+  "ll": [
+   46.683137,
+   10.103685
+  ],
+  "n": "Parc Naziunal Svizzer / Murtaröl",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:e418bfe0-25ff-4098-87e0-1f67c2108f33",
+  "ll": [
+   46.662175,
+   10.217019
+  ],
+  "n": "Parc Naziunal Svizzer / Val dal Fuorn",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:eb8f4d01-251e-45a3-8c00-c7dacfd3c1e1",
+  "ll": [
+   46.672503,
+   10.242488
+  ],
+  "n": "Parc Naziunal Svizzer / Margunet",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:ec07f1b9-9fef-4a06-b4c0-940534e1e3c6",
+  "ll": [
+   46.669615,
+   10.230211
+  ],
+  "n": "Parc Naziunal Svizzer / Val dal Botsch",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:ec206933-93ed-4d8c-9c60-aeb050e7a38a",
+  "ll": [
+   46.676622,
+   10.177592
+  ],
+  "n": "Parc Naziunal Svizzer / Champlönch",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:fbbba394-c207-407a-bbc9-afb09cd7346b",
+  "ll": [
+   47.470837,
+   11.703063
+  ],
+  "n": "Wegsperre: Pertisau - Gaisalm - Achenkirch",
+  "q": "Achensee Tourismus",
+  "r": "Tirol",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:fc7099eb-0311-4ee2-b3c5-90c09995f1f3",
+  "ll": [
+   46.653701,
+   10.199594
+  ],
+  "n": "Parc Naziunal Svizzer / Alp la Schera",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
   "vorl": false
  },
  {
@@ -16212,6 +17206,34 @@
   "vorl": false
  },
  {
+  "bis": "2026-12-04",
+  "g": "Sturmschäden",
+  "id": "dtp-s:8d804737-1c17-462f-b20a-6ef258e00e3e",
+  "ll": [
+   49.095995,
+   13.225475
+  ],
+  "n": "Schwellsteig gesperrt",
+  "q": "Nationalpark Bayerischer Wald",
+  "r": null,
+  "v": "Betretungsverbot",
+  "vorl": true
+ },
+ {
+  "bis": "2026-12-23",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:53642cab-210f-40e8-a51e-e35251781004",
+  "ll": [
+   47.015103,
+   9.461477
+  ],
+  "n": "Vilters Targön",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "St. Gallen",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
   "bis": "2027-04-04",
   "g": "Sonstiges",
   "id": "dtp-s:57554c27-b1b4-43b4-8b4e-d24c59d0f2cd",
@@ -16226,6 +17248,34 @@
   "vorl": false
  },
  {
+  "bis": "2027-04-15",
+  "g": "Sonstiges",
+  "id": "dtp-s:53328940-132a-459c-8b28-740e21461418",
+  "ll": [
+   46.705149,
+   7.753135
+  ],
+  "n": "Grönstrasse",
+  "q": "SchweizMobil / Kantonale Fachstelle",
+  "r": "Bern",
+  "v": "Fahrverbot Rad",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-15",
+  "g": "Sonstiges",
+  "id": "dtp-s:f505ee20-9d82-4b65-a9e3-80473f0e72e7",
+  "ll": [
+   46.705149,
+   7.753135
+  ],
+  "n": "Grönstrasse",
+  "q": "SchweizMobil / Kantonale Fachstelle",
+  "r": "Bern",
+  "v": "Fahrverbot Rad",
+  "vorl": false
+ },
+ {
   "bis": "2027-04-23",
   "g": "Gefahrenstelle",
   "id": "dtp-s:59ca167e-cdab-45a4-8636-b1c9a1e12fb2",
@@ -16236,6 +17286,48 @@
   "n": "Beatenberg - Grön",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Bern",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-11",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:7c35fdba-0da2-442e-9ebf-c02a2a58664a",
+  "ll": [
+   47.091051,
+   8.27817
+  ],
+  "n": "Emmenbrücke Benziwil",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Luzern",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-02-12",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:d2dcad61-ea93-4820-83da-5a2f47cfd5c7",
+  "ll": [
+   46.882713,
+   9.856249
+  ],
+  "n": "Klosters/ Sunniberg - Badau",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Graubünden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-11-20",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:da053309-fd99-4758-ad76-26a5a41d317b",
+  "ll": [
+   46.303257,
+   7.864762
+  ],
+  "n": "Baltschieder: Rhonekorrektion",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Wallis",
   "v": "Betretungsverbot",
   "vorl": false
  },
