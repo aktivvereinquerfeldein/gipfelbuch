@@ -758,7 +758,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2142</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2143</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -2115,7 +2115,7 @@ function reliefLuecke(){
     if(not===RW_NOT) return; RW_NOT=not;
     // v2132: Welt – weites Relief bis 11 voll, bei 11,7 noch 0,78, bei 12,1 weg (vorher bis 12,5: mit feinem Relief und Schatten zusammen war die Schattenseite bei 12–12,5 zu dunkel)
     map.setPaintProperty("bf-reliefw","raster-opacity",WELT&&g>=11?(not?["interpolate",["linear"],["zoom"],11,1,11.7,.78,12.1,.6]:["interpolate",["linear"],["zoom"],11,1,11.7,.78,12.1,0])
-      :RW_SCHARF?(not?["interpolate",["linear"],["zoom"],g-.8,1,10.75,.78,11.3,.6]:["interpolate",["linear"],["zoom"],g-.8,1,10.75,.78,11.15,0]) /* v2142 */
+      :RW_SCHARF?(not?["interpolate",["linear"],["zoom"],g-.8,1,10.75,.78,11.3,.6,11.8,.6]:["interpolate",["linear"],["zoom"],g-.8,1,10.75,.78,10.92,.68,11.02,.3,11.15,0]) /* v2143: weites Relief bis 10,9 halten – vorher blendete es bei 10,8–10,9 schon aus, bevor das feine Relief da war: Felsen kurz hell, danach wieder dunkel (Marcel, Roßkopf). Gemessen Roßkopf/Ringelspitz/Engadin: Aufblitzen weg, sonst gleich */
       :not?["interpolate",["linear"],["zoom"],g-.8,1,g+.3,.78,g+1.1,.6]:["interpolate",["linear"],["zoom"],g-.8,1,g+.3,.78,g+1.1,0]);
   }catch(e){} }
 const reliefLueckeBald=()=>{ if(RW_T) return; RW_T=setTimeout(()=>{ RW_T=0; reliefLuecke(); },100); };
