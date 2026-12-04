@@ -758,7 +758,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2143</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2144</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1466,7 +1466,7 @@ function gbLayers(){
     {id:"bf-relief1m",type:"raster",source:"relief1m",minzoom:10.75,paint:{"raster-opacity":1,"raster-fade-duration":400}},
     {id:"bf-relief1m-x",type:"raster",source:"relief1m",minzoom:10.75,paint:{"raster-opacity":["interpolate",["linear"],["zoom"],10.5,0,11,0],"raster-fade-duration":150}},
     // v2022: Wald beim Reinzoomen gleich dunkel halten (ab 11 fallen die Reliefbilder weit weg, dadurch wurde der Wald heller)
-    {id:"bf-wood-ueber",type:"fill",source:"ofm","source-layer":"landcover",minzoom:10.6,filter:cls("wood"),paint:{"fill-color":"#5e7f4a","fill-opacity":["interpolate",["linear"],["zoom"],10.6,0,10.75,.09,10.9,.17,11.06,.23,11.4,.33,11.5,.35,12.5,.2]}}, // v2033: beginnt schon bei 10,6 zusammen mit dem Schatten – vorher erst ab 11, der Wald auf der Sonnenseite wurde bei 10,8–11,2 kurz blass (heller Schatten-Glanz ohne Ausgleich)
+    {id:"bf-wood-ueber",type:"fill",source:"ofm","source-layer":"landcover",minzoom:10.6,filter:cls("wood"),paint:{"fill-color":["interpolate",["linear"],["zoom"],10.7,"#5e7f4a",10.85,"#8dab7a",11.1,"#8dab7a",11.4,"#7a9866",12,"#7f9d6c",12.2,"#7f9d6c",12.6,"#5e7f4a"],"fill-opacity":["interpolate",["linear"],["zoom"],10.6,0,10.75,.09,10.9,.17,11.06,.23,11.4,.33,11.5,.35,12.5,.2]}}, // v2144: bei 10,8–12,5 hellerer Ausgleich – die Kantenverstärkung (v2142) machte den Wald dort dunkler (Marcel: „das grün ist dünkler geworden dort wo die forstwege kommen bis dort wo die seen kommen“), gemessen wieder wie v2141 (±4) // v2033: beginnt schon bei 10,6 zusammen mit dem Schatten – vorher erst ab 11, der Wald auf der Sonnenseite wurde bei 10,8–11,2 kurz blass (heller Schatten-Glanz ohne Ausgleich)
     {id:"slope",type:"raster",source:"slope",minzoom:11,layout:{visibility:"none"},paint:{"raster-opacity":.75}},
   ];
   if(demSrc) L.push(
