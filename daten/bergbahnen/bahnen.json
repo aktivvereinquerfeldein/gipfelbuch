@@ -33400,7 +33400,7 @@ null,
 "region": "Salzburg",
 "tags": {
 "aerialway": "chair_lift",
-"aerialway:bicycle": "yes",
+"aerialway:bicycle": "no",
 "aerialway:bubble": "yes",
 "aerialway:capacity": "2080",
 "aerialway:duration": "7:10",
@@ -38146,7 +38146,7 @@ null,
 "region": "Salzburg",
 "tags": {
 "aerialway": "gondola",
-"aerialway:bicycle": "yes",
+"aerialway:bicycle": "no",
 "aerialway:capacity": "2400",
 "aerialway:duration": "7:40",
 "aerialway:occupancy": "8",
@@ -89915,7 +89915,7 @@ null
 "region": "Tirol",
 "tags": {
 "aerialway": "chair_lift",
-"aerialway:bubble": "yes",
+"aerialway:bubble": "no",
 "aerialway:capacity": "2000",
 "aerialway:occupancy": "4",
 "name": "Höfener Almbahn"
@@ -92540,10 +92540,10 @@ null,
 "art": "gondelbahn",
 "aw": "gondola",
 "berg": {
-"ele": 2597,
-"lat": 47.077422,
-"lon": 11.670388,
-"name": "Gletscherbus 2",
+"ele": 2591,
+"lat": 47.077442,
+"lon": 11.670175,
+"name": "10er Tuxer Ferner",
 "op": null,
 "wd": null,
 "web": null
@@ -92560,13 +92560,13 @@ null,
 "id": 1458666414,
 "iso": "AT-7",
 "key": "w1458666414",
-"laenge": 2221,
+"laenge": 2222,
 "land": "AT",
 "mitte": [
-11.666838,
-47.08711
+11.666699,
+47.087148
 ],
-"name": "Tuxer Ferner",
+"name": "10er Tuxer Ferner",
 "region": "Tirol",
 "tags": {
 "aerialway": "gondola",
@@ -92575,13 +92575,13 @@ null,
 "aerialway:duration": "8.24",
 "aerialway:heating": "yes",
 "aerialway:occupancy": "10",
-"name": "Tuxer Ferner"
+"name": "10er Tuxer Ferner"
 },
 "tal": {
 "ele": 2030,
-"lat": 47.096798,
-"lon": 11.663288,
-"name": "Gletscherbus 2",
+"lat": 47.096855,
+"lon": 11.663223,
+"name": "10er Tuxer Ferner",
 "op": null,
 "wd": null,
 "web": null
@@ -97065,7 +97065,7 @@ null,
 "ele": 2599,
 "lat": 47.077396,
 "lon": 11.670891,
-"name": "Tuxer Ferner",
+"name": "4er Fernerhaus",
 "op": null,
 "wd": null,
 "web": null
@@ -97088,7 +97088,7 @@ null,
 11.667268,
 47.087198
 ],
-"name": "Fernerhaus",
+"name": "4er Fernerhaus",
 "region": "Tirol",
 "tags": {
 "aerialway": "gondola",
@@ -97099,13 +97099,13 @@ null,
 "aerialway:occupancy": "4",
 "aerialway:summer:access": "both",
 "description": "Ersatzanlage für Bauarbeiten/Ausfälle am Gletscherbus 2\nAbriss vsl. 2028",
-"name": "Fernerhaus"
+"name": "4er Fernerhaus"
 },
 "tal": {
 "ele": 2026,
 "lat": 47.096999,
 "lon": 11.663646,
-"name": "Tuxer Ferner",
+"name": "4er Fernerhaus",
 "op": null,
 "wd": null,
 "web": null
@@ -100898,11 +100898,11 @@ null,
 "id": 1445126933,
 "iso": "AT-8",
 "key": "w1445126933",
-"laenge": 1737,
+"laenge": 1736,
 "land": "AT",
 "mitte": [
-9.751581,
-47.140873
+9.751597,
+47.140857
 ],
 "name": "Loischkopfbahn",
 "region": "Vorarlberg",
@@ -100916,8 +100916,8 @@ null,
 },
 "tal": {
 "ele": 1171,
-"lat": 47.146158,
-"lon": 9.760034,
+"lat": 47.146127,
+"lon": 9.760067,
 "name": null,
 "op": null,
 "wd": null,
@@ -106947,6 +106947,7 @@ null,
 "region": "Vorarlberg",
 "tags": {
 "aerialway": "chair_lift",
+"aerialway:bicycle": "no",
 "aerialway:capacity": "1800",
 "aerialway:occupancy": "4",
 "name": "Breitenalpbahn"
@@ -107258,7 +107259,7 @@ null,
 "ele": 1238,
 "lat": 47.338608,
 "lon": 10.162243,
-"name": "Schlösslellift",
+"name": "Schlösslelift",
 "op": null,
 "wd": null,
 "web": null
@@ -107281,18 +107282,18 @@ null,
 10.164307,
 47.340336
 ],
-"name": "Schlösslellift",
+"name": "Schlösslelift",
 "region": "Vorarlberg",
 "tags": {
 "aerialway": "drag_lift",
-"name": "Schlösslellift",
+"name": "Schlösslelift",
 "ref": "43"
 },
 "tal": {
 "ele": 1132,
 "lat": 47.342065,
 "lon": 10.16637,
-"name": "Schlösslellift",
+"name": "Schlösslelift",
 "op": null,
 "wd": null,
 "web": null
@@ -108698,6 +108699,7 @@ null,
 "region": "Vorarlberg",
 "tags": {
 "aerialway": "chair_lift",
+"aerialway:bicycle": "no",
 "aerialway:capacity": "2600",
 "aerialway:occupancy": "6",
 "name": "Panoramabahn"
@@ -125010,7 +125012,7 @@ null
 "typ": "way"
 },
 {
-"anlage": "w24244656",
+"anlage": "w207876773",
 "art": "sessellift",
 "aw": "chair_lift",
 "berg": {
@@ -125259,7 +125261,7 @@ null
 "typ": "way"
 },
 {
-"anlage": "w24244656",
+"anlage": "w207876773",
 "art": "sessellift",
 "aw": "chair_lift",
 "berg": {
@@ -125309,7 +125311,7 @@ null
 "typ": "way"
 },
 {
-"anlage": "w24244656",
+"anlage": "w207876773",
 "art": "sessellift",
 "aw": "chair_lift",
 "berg": {
@@ -125353,56 +125355,6 @@ null
 "lon": 7.238865,
 "name": "Oldenegg (Cabane-des-Diabl.)",
 "op": "G3AG",
-"wd": null,
-"web": null
-},
-"typ": "way"
-},
-{
-"anlage": "w24244656",
-"art": "seilbahn",
-"aw": "cable_car",
-"berg": {
-"ele": 1922,
-"lat": 46.351809,
-"lon": 7.238058,
-"name": "Oldenegg",
-"op": "G3AG",
-"wd": null,
-"web": null
-},
-"bezirk": "Verwaltungskreis Obersimmental-Saanen",
-"gebiet": {
-"name": "Glacier 3000",
-"op": "Glacier 3000 AG",
-"wd": null,
-"web": "https://www.glacier3000.ch/"
-},
-"gemeinde": "Gsteig",
-"hq": "Kartendaten/Höhenmodell",
-"id": 24244917,
-"iso": "CH-BE",
-"key": "w24244917",
-"laenge": 1514,
-"land": "CH",
-"mitte": [
-7.236784,
-46.358561
-],
-"name": "Reusch - Oldenegg - Hors-service",
-"region": "Bern",
-"tags": {
-"aerialway": "cable_car",
-"aerialway:occupancy": "40",
-"name": "Reusch - Oldenegg - Hors-service",
-"ref": "4"
-},
-"tal": {
-"ele": 1362,
-"lat": 46.365313,
-"lon": 7.23551,
-"name": "Reusch",
-"op": null,
 "wd": null,
 "web": null
 },
@@ -134542,6 +134494,7 @@ null,
 "region": "Graubünden",
 "tags": {
 "aerialway": "platter",
+"disused": "yes",
 "name": "Aela"
 },
 "tal": {
@@ -141552,13 +141505,13 @@ null
 9.803836,
 46.747225
 ],
-"name": "Juonlimeder",
+"name": "Juonlimeder Trainer",
 "region": "Graubünden",
 "tags": {
 "aerialway": "t-bar",
 "aerialway:capacity": "100",
 "aerialway:duration": "3",
-"name": "Juonlimeder",
+"name": "Juonlimeder Trainer",
 "ref": "S"
 },
 "tal": {
@@ -156510,9 +156463,9 @@ null
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
-"ele": 1625,
-"lat": 47.026514,
-"lon": 8.517774,
+"ele": 1646,
+"lat": 47.026513,
+"lon": 8.517784,
 "name": null,
 "op": null,
 "wd": null,
@@ -156521,7 +156474,7 @@ null
 "bezirk": "Gersau",
 "gebiet": {
 "name": "Rigi-Scheidegg/Burggeist",
-"op": null,
+"op": "RigiPlus AG/Rigi Bahnen AG",
 "wd": null,
 "web": "https://www.rigi.ch/attraktionen/skifahren-rigi-scheideggburggeist-5268515d20"
 },
@@ -156530,22 +156483,25 @@ null
 "id": 329779820,
 "iso": "CH-SZ",
 "key": "w329779820",
-"laenge": 1070,
+"laenge": 1074,
 "land": "CH",
 "mitte": [
-8.520811,
-47.022171
+8.520831,
+47.022155
 ],
 "name": "Obermatt",
 "region": "Schwyz",
 "tags": {
 "aerialway": "t-bar",
-"name": "Obermatt"
+"aerialway:capacity": "6300",
+"aerialway:duration": "7:20",
+"name": "Obermatt",
+"operator": "RigiPlus AG/Rigi Bahnen AG"
 },
 "tal": {
-"ele": 1321,
-"lat": 47.017827,
-"lon": 8.523848,
+"ele": 1320,
+"lat": 47.017797,
+"lon": 8.523878,
 "name": null,
 "op": null,
 "wd": null,
@@ -156558,7 +156514,7 @@ null
 "art": "seilbahn",
 "aw": "cable_car",
 "berg": {
-"ele": 1561,
+"ele": 1549,
 "lat": 47.025237,
 "lon": 8.524859,
 "name": "Burggeist",
@@ -156569,7 +156525,7 @@ null
 "bezirk": "Gersau",
 "gebiet": {
 "name": "Rigi-Scheidegg/Burggeist",
-"op": null,
+"op": "RigiPlus AG/Rigi Bahnen AG",
 "wd": null,
 "web": "https://www.rigi.ch/attraktionen/skifahren-rigi-scheideggburggeist-5268515d20"
 },
@@ -156578,23 +156534,26 @@ null
 "id": 614302259,
 "iso": "CH-SZ",
 "key": "w614302259",
-"laenge": 1828,
+"laenge": 1826,
 "land": "CH",
 "mitte": [
-8.532829,
-47.019069
+8.53281,
+47.019072
 ],
 "name": "Oberschwend-Rigi Burggeist",
 "region": "Schwyz",
 "tags": {
 "aerialway": "cable_car",
+"aerialway:capacity": "100",
+"aerialway:duration": "8:30",
 "aerialway:occupancy": "8",
-"name": "Oberschwend-Rigi Burggeist"
+"name": "Oberschwend-Rigi Burggeist",
+"operator": "RigiPlus AG/Rigi Bahnen AG"
 },
 "tal": {
-"ele": 1012,
-"lat": 47.012901,
-"lon": 8.540798,
+"ele": 1013,
+"lat": 47.012907,
+"lon": 8.540761,
 "name": "Ober Gschwend",
 "op": "LORB",
 "wd": null,
@@ -157044,6 +157003,8 @@ null,
 "region": "Schwyz",
 "tags": {
 "aerialway": "t-bar",
+"aerialway:capacity": "1200",
+"aerialway:duration": "11:00",
 "name": "Ständli",
 "operator": "Rigi Bahnen AG",
 "website": "https://www.rigi.ch/attraktionen/skifahren-rigi-staffel-7728246ac5"
@@ -157060,7 +157021,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -157111,7 +157072,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -157162,7 +157123,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -157214,7 +157175,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -157266,7 +157227,61 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
+"art": "gondelbahn",
+"aw": "gondola",
+"berg": {
+"ele": 1567,
+"lat": 47.020869,
+"lon": 8.703234,
+"name": "Rotenflue (Mythenregion)",
+"op": "SRR",
+"wd": null,
+"web": null
+},
+"bezirk": "Schwyz",
+"gebiet": {
+"name": "Brunni-Holzegg-Rotenflue",
+"op": "Mythenregion AG",
+"wd": null,
+"web": "https://www.mythenregion.ch/winter/"
+},
+"gemeinde": "Schwyz",
+"hq": "Kartendaten/Höhenmodell",
+"id": 1583680393,
+"iso": "CH-SZ",
+"key": "w1583680393",
+"laenge": 1083,
+"land": "CH",
+"mitte": [
+8.696322,
+47.019633
+],
+"name": "Rotenfluebahn",
+"region": "Schwyz",
+"tags": {
+"aerialway": "gondola",
+"aerialway:capacity": "800",
+"aerialway:duration": "10",
+"aerialway:occupancy": "8",
+"name": "Rotenfluebahn",
+"operator": "Mythenregion AG",
+"website": "https://www.mythenregion.ch/winter/region/rotenflue/",
+"wikidata": "Q131516481"
+},
+"tal": {
+"ele": 1063,
+"lat": 47.018396,
+"lon": 8.68941,
+"name": "Rätigs",
+"op": "SRR",
+"wd": null,
+"web": null
+},
+"typ": "way"
+},
+{
+"anlage": "w286067653",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -157318,7 +157333,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -157370,7 +157385,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -157449,13 +157464,15 @@ null,
 "laenge": 195,
 "land": "CH",
 "mitte": [
-8.472011,
+8.472009,
 47.051085
 ],
 "name": "Trainer",
 "region": "Schwyz",
 "tags": {
 "aerialway": "platter",
+"aerialway:capacity": "650",
+"aerialway:duration": "1:50",
 "name": "Trainer",
 "operator": "Rigi Bahnen AG",
 "website": "https://www.rigi.ch/attraktionen/skifahren-rigi-staffel-7728246ac5"
@@ -157463,7 +157480,7 @@ null,
 "tal": {
 "ele": 1546,
 "lat": 47.050218,
-"lon": 8.472198,
+"lon": 8.472195,
 "name": null,
 "op": null,
 "wd": null,
@@ -157506,6 +157523,8 @@ null,
 "region": "Schwyz",
 "tags": {
 "aerialway": "t-bar",
+"aerialway:capacity": "1200",
+"aerialway:duration": "3:00",
 "name": "Rotstock",
 "operator": "Rigi Bahnen AG",
 "website": "https://www.rigi.ch/attraktionen/skifahren-rigi-staffel-7728246ac5"
@@ -157663,6 +157682,7 @@ null,
 "region": "Schwyz",
 "tags": {
 "aerialway": "chair_lift",
+"aerialway:bicycle": "summer",
 "aerialway:bubble": "no",
 "aerialway:capacity": "1500",
 "aerialway:heating": "no",
@@ -157837,14 +157857,14 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "seilbahn",
 "aw": "cable_car",
 "berg": {
 "ele": 1410,
 "lat": 47.028928,
 "lon": 8.698391,
-"name": null,
+"name": "Holzegg",
 "op": null,
 "wd": null,
 "web": null
@@ -157884,7 +157904,7 @@ null,
 "ele": 1105,
 "lat": 47.041961,
 "lon": 8.703068,
-"name": null,
+"name": "Brunni SZ (Talstation Holzegg)",
 "op": null,
 "wd": null,
 "web": null
@@ -157996,14 +158016,14 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "gondelbahn",
 "aw": "gondola",
 "berg": {
-"ele": 1567,
-"lat": 47.020869,
-"lon": 8.703234,
-"name": "Rotenflue (Mythenregion)",
+"ele": 1063,
+"lat": 47.018396,
+"lon": 8.68941,
+"name": "Rätigs",
 "op": "SRR",
 "wd": null,
 "web": null
@@ -158020,11 +158040,11 @@ null,
 "id": 286067653,
 "iso": "CH-SZ",
 "key": "w286067653",
-"laenge": 2657,
+"laenge": 1573,
 "land": "CH",
 "mitte": [
-8.686284,
-47.017839
+8.679372,
+47.016603
 ],
 "name": "Rotenfluebahn",
 "region": "Schwyz",
@@ -158057,7 +158077,7 @@ null,
 "ele": 1335,
 "lat": 47.03217,
 "lon": 8.789231,
-"name": "Bergststation Skilift Roggenstock",
+"name": null,
 "op": null,
 "wd": null,
 "web": null
@@ -158090,7 +158110,7 @@ null,
 "ele": 1088,
 "lat": 47.038497,
 "lon": 8.782677,
-"name": "Talstation Skilift Roggenstock",
+"name": null,
 "op": null,
 "wd": null,
 "web": null
@@ -158180,6 +158200,8 @@ null,
 "region": "Schwyz",
 "tags": {
 "aerialway": "t-bar",
+"aerialway:capacity": "1200",
+"aerialway:duration": "11:00",
 "name": "Ständli",
 "operator": "Rigi Bahnen AG",
 "website": "https://www.rigi.ch/attraktionen/skifahren-rigi-staffel-7728246ac5"
@@ -158444,7 +158466,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -158731,7 +158753,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -158882,7 +158904,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -158933,7 +158955,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -158984,7 +159006,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -159035,7 +159057,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -159087,7 +159109,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -159138,7 +159160,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -159189,7 +159211,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w161957217",
+"anlage": "w286067653",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -161683,8 +161705,8 @@ null,
 "aw": "t-bar",
 "berg": {
 "ele": 1630,
-"lat": 46.988492,
-"lon": 9.46501,
+"lat": 46.988501,
+"lon": 9.465003,
 "name": null,
 "op": null,
 "wd": null,
@@ -161702,11 +161724,11 @@ null,
 "id": 45891555,
 "iso": "CH-SG",
 "key": "w45891555",
-"laenge": 353,
+"laenge": 352,
 "land": "CH",
 "mitte": [
-9.466468,
-46.989726
+9.466465,
+46.989731
 ],
 "name": "Übungslift Prodboden",
 "region": "St. Gallen",
@@ -173237,7 +173259,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w24244656",
+"anlage": "w207876773",
 "art": "seilbahn",
 "aw": "cable_car",
 "berg": {
@@ -173286,7 +173308,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w24244656",
+"anlage": "w207876773",
 "art": "seilbahn",
 "aw": "cable_car",
 "berg": {
@@ -173826,7 +173848,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w24244656",
+"anlage": "w207876773",
 "art": "sessellift",
 "aw": "chair_lift",
 "berg": {
@@ -174341,7 +174363,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w24244656",
+"anlage": "w207876773",
 "art": "schlepplift",
 "aw": "drag_lift",
 "berg": {
@@ -174388,7 +174410,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w24244656",
+"anlage": "w207876773",
 "art": "schlepplift",
 "aw": "drag_lift",
 "berg": {
@@ -174435,7 +174457,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w24244656",
+"anlage": "w207876773",
 "art": "schlepplift",
 "aw": "drag_lift",
 "berg": {
@@ -174482,7 +174504,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w24244656",
+"anlage": "w207876773",
 "art": "schlepplift",
 "aw": "drag_lift",
 "berg": {
@@ -174529,7 +174551,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w24244656",
+"anlage": "w207876773",
 "art": "schlepplift",
 "aw": "drag_lift",
 "berg": {
@@ -174576,7 +174598,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w24244656",
+"anlage": "w207876773",
 "art": "schlepplift",
 "aw": "drag_lift",
 "berg": {
@@ -178901,7 +178923,7 @@ null
 "typ": "way"
 },
 {
-"anlage": "w24244656",
+"anlage": "w207876773",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -192024,7 +192046,7 @@ null
 "typ": "way"
 },
 {
-"anlage": "w24244656",
+"anlage": "w207876773",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -192073,7 +192095,7 @@ null
 "typ": "way"
 },
 {
-"anlage": "w24244656",
+"anlage": "w207876773",
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
@@ -201298,11 +201320,12 @@ null
 8.430097,
 47.474877
 ],
-"name": "Skilift Regensberg",
+"name": "Regensberg",
 "region": "Zürich",
 "tags": {
 "aerialway": "t-bar",
-"name": "Skilift Regensberg",
+"aerialway:capacity": "740",
+"name": "Regensberg",
 "operator": "Verein Skilift Regensberg",
 "website": "https://skilift-regensberg.ch/"
 },
@@ -206357,49 +206380,6 @@ null
 "typ": "way"
 },
 {
-"anlage": "w89868128",
-"art": "schlepplift",
-"aw": "t-bar",
-"berg": {
-"ele": 698,
-"lat": 48.696252,
-"lon": 9.903447,
-"name": null,
-"op": null,
-"wd": null,
-"web": null
-},
-"bezirk": "Landkreis Göppingen",
-"gebiet": null,
-"gemeinde": "Böhmenkirch",
-"hq": "Kartendaten/Höhenmodell",
-"id": 1457746254,
-"iso": "DE-BW",
-"key": "w1457746254",
-"laenge": 36,
-"land": "DE",
-"mitte": [
-9.903447,
-48.696252
-],
-"name": "",
-"region": "Baden-Württemberg",
-"tags": {
-"aerialway": "t-bar",
-"operator": "Fa. Ingrid Doerr Textil GmbH"
-},
-"tal": {
-"ele": 698,
-"lat": 48.696252,
-"lon": 9.903447,
-"name": null,
-"op": null,
-"wd": null,
-"web": null
-},
-"typ": "way"
-},
-{
 "anlage": "w196027905",
 "art": "schlepplift",
 "aw": "drag_lift",
@@ -206683,49 +206663,6 @@ null
 "op": "Fa. Ingrid Doerr Textil GmbH",
 "wd": null,
 "web": "https://www.skilifte-treffelhausen.de/"
-},
-"typ": "way"
-},
-{
-"anlage": "w89868128",
-"art": "schlepplift",
-"aw": "t-bar",
-"berg": {
-"ele": 643,
-"lat": 48.699666,
-"lon": 9.903028,
-"name": null,
-"op": "Fa. Ingrid Doerr Textil GmbH",
-"wd": null,
-"web": null
-},
-"bezirk": "Landkreis Göppingen",
-"gebiet": null,
-"gemeinde": "Böhmenkirch",
-"hq": "Kartendaten/Höhenmodell",
-"id": 89868127,
-"iso": "DE-BW",
-"key": "w89868127",
-"laenge": 30,
-"land": "DE",
-"mitte": [
-9.903028,
-48.699666
-],
-"name": "",
-"region": "Baden-Württemberg",
-"tags": {
-"aerialway": "t-bar",
-"operator": "Fa. Ingrid Doerr Textil GmbH"
-},
-"tal": {
-"ele": 643,
-"lat": 48.699666,
-"lon": 9.903028,
-"name": null,
-"op": "Fa. Ingrid Doerr Textil GmbH",
-"wd": null,
-"web": null
 },
 "typ": "way"
 },
@@ -207209,13 +207146,12 @@ null
 8.019514,
 47.852372
 ],
-"name": "Silberwiesen-Lift-II",
+"name": "Silberwiesen-Lift-I",
 "region": "Baden-Württemberg",
 "tags": {
 "aerialway": "t-bar",
 "aerialway:capacity": "1000",
-"aerialway:occupancy": "2",
-"name": "Silberwiesen-Lift-II",
+"name": "Silberwiesen-Lift-I",
 "ref": "H I"
 },
 "tal": {
@@ -207310,12 +207246,12 @@ null
 8.019427,
 47.852378
 ],
-"name": "Silberwiesen-Lift-I",
+"name": "Silberwiesen-Lift-II",
 "region": "Baden-Württemberg",
 "tags": {
 "aerialway": "t-bar",
 "aerialway:capacity": "1100",
-"name": "Silberwiesen-Lift-I",
+"name": "Silberwiesen-Lift-II",
 "ref": "H II"
 },
 "tal": {
@@ -216766,7 +216702,7 @@ null
 "laenge": 431,
 "land": "DE",
 "mitte": [
-11.513701,
+11.5137,
 47.745784
 ],
 "name": "Blomberg Blitz",
@@ -216779,8 +216715,8 @@ null
 },
 "tal": {
 "ele": 719,
-"lat": 47.747524,
-"lon": 11.514941,
+"lat": 47.747525,
+"lon": 11.514939,
 "name": null,
 "op": null,
 "wd": null,
@@ -221083,6 +221019,146 @@ null
 "typ": "way"
 },
 {
+"anlage": "w150432510",
+"art": "zahnradbahn",
+"aw": "narrow_gauge",
+"berg": {
+"ele": 2576,
+"lat": 47.413531,
+"lon": 10.980199,
+"name": null,
+"op": null,
+"wd": null,
+"web": null
+},
+"bezirk": "Landkreis Garmisch-Partenkirchen",
+"gebiet": {
+"name": "Gletscher-Skigebiet Zugspitze",
+"op": null,
+"wd": null,
+"web": "https://zugspitze.de/"
+},
+"gemeinde": "Grainau",
+"hq": "Kartendaten/Höhenmodell",
+"id": 172233,
+"iso": "DE-BY",
+"key": "r172233",
+"laenge": 7217,
+"land": "DE",
+"mitte": [
+11.001418,
+47.442639
+],
+"name": "Bayerische Zugspitzbahn",
+"region": "Bayern",
+"rel": [
+"Bayerische Zugspitzbahn",
+172233,
+"BZB",
+null,
+"Q644587"
+],
+"tags": {
+"name": "Bayerische Zugspitzbahn",
+"operator": "BZB",
+"rack": "riggenbach",
+"railway": "narrow_gauge",
+"ref": "9540",
+"usage": "tourism",
+"wikidata": "Q228521"
+},
+"tal": {
+"ele": 766,
+"lat": 47.471748,
+"lon": 11.022638,
+"name": null,
+"op": null,
+"wd": null,
+"web": null
+},
+"typ": "relation",
+"ways": [
+26186941,
+26186941,
+26186942,
+26186944,
+153954963,
+153954963,
+265964615,
+265964624,
+280607010,
+288041469,
+306537366,
+306537366,
+306537367,
+813560371,
+1584693489,
+1584693491,
+1584693512,
+1584693513,
+1584693529,
+1584693531,
+1584693540
+]
+},
+{
+"anlage": "w150432510",
+"art": "zahnradbahn",
+"aw": "narrow_gauge",
+"berg": {
+"ele": 766,
+"lat": 47.471748,
+"lon": 11.022638,
+"name": null,
+"op": null,
+"wd": null,
+"web": null
+},
+"bezirk": "Landkreis Garmisch-Partenkirchen",
+"gebiet": null,
+"gemeinde": "Grainau",
+"hq": "Kartendaten/Höhenmodell",
+"id": 3729659,
+"iso": "DE-BY",
+"key": "r3729659",
+"laenge": 111,
+"land": "DE",
+"mitte": [
+11.023369,
+47.471812
+],
+"name": "Zugspitzplatt => Garmisch-Partenkirchen",
+"region": "Bayern",
+"rel": [
+"RB 64: Zugspitzplatt => Garmisch-Partenkirchen",
+3729659,
+"BZB",
+null,
+null
+],
+"tags": {
+"name": "Bayerische Zugspitzbahn",
+"operator": "BZB",
+"rack": "riggenbach",
+"railway": "narrow_gauge",
+"ref": "9540",
+"usage": "branch"
+},
+"tal": {
+"ele": 759,
+"lat": 47.471877,
+"lon": 11.0241,
+"name": null,
+"op": null,
+"wd": null,
+"web": null
+},
+"typ": "relation",
+"ways": [
+232485618
+]
+},
+{
 "anlage": "w202429911",
 "art": "schlepplift",
 "aw": "t-bar",
@@ -222037,83 +222113,6 @@ null
 "web": null
 },
 "typ": "way"
-},
-{
-"anlage": "w150432510",
-"art": "zahnradbahn",
-"aw": "narrow_gauge",
-"berg": {
-"ele": 2576,
-"lat": 47.413531,
-"lon": 10.980199,
-"name": null,
-"op": null,
-"wd": null,
-"web": null
-},
-"bezirk": "Landkreis Garmisch-Partenkirchen",
-"gebiet": {
-"name": "Gletscher-Skigebiet Zugspitze",
-"op": null,
-"wd": null,
-"web": "https://zugspitze.de/"
-},
-"gemeinde": "Grainau",
-"hq": "Kartendaten/Höhenmodell",
-"id": 26186941,
-"iso": "DE-BY",
-"key": "w26186941",
-"laenge": 7302,
-"land": "DE",
-"mitte": [
-11.002696,
-47.442629
-],
-"name": "Bayerische Zugspitzbahn",
-"region": "Bayern",
-"rel": [
-"Bayerische Zugspitzbahn",
-172233,
-"BZB",
-null,
-"Q644587"
-],
-"tags": {
-"name": "Bayerische Zugspitzbahn",
-"operator": "BZB",
-"rack": "riggenbach",
-"railway": "narrow_gauge",
-"ref": "9540",
-"usage": "tourism",
-"wikidata": "Q228521"
-},
-"tal": {
-"ele": 751,
-"lat": 47.471728,
-"lon": 11.025192,
-"name": null,
-"op": null,
-"wd": null,
-"web": null
-},
-"typ": "way",
-"ways": [
-26186941,
-26186941,
-26186942,
-26186944,
-153954963,
-153954963,
-265964615,
-265964624,
-280607010,
-288041469,
-306537366,
-306537366,
-306537367,
-308706520,
-813560371
-]
 },
 {
 "anlage": "w26735591",
@@ -223382,64 +223381,6 @@ null,
 "web": null
 },
 "typ": "way"
-},
-{
-"anlage": "w150432510",
-"art": "zahnradbahn",
-"aw": "narrow_gauge",
-"berg": {
-"ele": 766,
-"lat": 47.47174,
-"lon": 11.022544,
-"name": null,
-"op": null,
-"wd": null,
-"web": null
-},
-"bezirk": "Landkreis Garmisch-Partenkirchen",
-"gebiet": null,
-"gemeinde": "Grainau",
-"hq": "Kartendaten/Höhenmodell",
-"id": 90045693,
-"iso": "DE-BY",
-"key": "w90045693",
-"laenge": 166,
-"land": "DE",
-"mitte": [
-11.023646,
-47.471787
-],
-"name": "Bayerische Zugspitzbahn",
-"region": "Bayern",
-"rel": [
-"Bayerische Zugspitzbahn",
-172233,
-"BZB",
-null,
-"Q644587"
-],
-"tags": {
-"name": "Bayerische Zugspitzbahn",
-"operator": "BZB",
-"rack": "riggenbach",
-"railway": "narrow_gauge",
-"ref": "9540",
-"usage": "branch",
-"wikidata": "Q644587"
-},
-"tal": {
-"ele": 756,
-"lat": 47.471835,
-"lon": 11.024749,
-"name": null,
-"op": null,
-"wd": null,
-"web": null
-},
-"typ": "way",
-"ways": [
-90045693
-]
 },
 {
 "anlage": "w916749573",
@@ -227908,6 +227849,102 @@ null,
 "typ": "way"
 },
 {
+"anlage": "w1469514891",
+"art": "schlepplift",
+"aw": "platter",
+"berg": {
+"ele": 1027,
+"lat": 47.709404,
+"lon": 10.194949,
+"name": null,
+"op": null,
+"wd": null,
+"web": null
+},
+"bezirk": "Landkreis Oberallgäu",
+"gebiet": {
+"name": "Schwärzenlifte Eschach",
+"op": null,
+"wd": null,
+"web": "https://www.schwaerzenlifte.de/"
+},
+"gemeinde": "Buchenberg",
+"hq": "Kartendaten/Höhenmodell",
+"id": 1469514889,
+"iso": "DE-BY",
+"key": "w1469514889",
+"laenge": 43,
+"land": "DE",
+"mitte": [
+10.195184,
+47.709513
+],
+"name": "Seillift II Kinderland 3",
+"region": "Bayern",
+"tags": {
+"aerialway": "platter",
+"name": "Seillift II Kinderland 3"
+},
+"tal": {
+"ele": 1010,
+"lat": 47.709622,
+"lon": 10.195419,
+"name": null,
+"op": null,
+"wd": null,
+"web": null
+},
+"typ": "way"
+},
+{
+"anlage": "w1469514891",
+"art": "schlepplift",
+"aw": "platter",
+"berg": {
+"ele": 1010,
+"lat": 47.708632,
+"lon": 10.197883,
+"name": null,
+"op": null,
+"wd": null,
+"web": null
+},
+"bezirk": "Landkreis Oberallgäu",
+"gebiet": {
+"name": "Schwärzenlifte Eschach",
+"op": null,
+"wd": null,
+"web": "https://www.schwaerzenlifte.de/"
+},
+"gemeinde": "Buchenberg",
+"hq": "Kartendaten/Höhenmodell",
+"id": 1469514891,
+"iso": "DE-BY",
+"key": "w1469514891",
+"laenge": 58,
+"land": "DE",
+"mitte": [
+10.198243,
+47.70854
+],
+"name": "Seillift I Kinderland 2",
+"region": "Bayern",
+"tags": {
+"aerialway": "platter",
+"name": "Seillift I Kinderland 2"
+},
+"tal": {
+"ele": 1009,
+"lat": 47.708447,
+"lon": 10.198603,
+"name": null,
+"op": null,
+"wd": null,
+"web": null
+},
+"typ": "way"
+},
+{
 "anlage": "w1456313734",
 "art": "gondelbahn",
 "aw": "gondola",
@@ -228057,6 +228094,54 @@ null,
 "lat": 47.35249,
 "lon": 10.262823,
 "name": "Fellhornbahn II",
+"op": null,
+"wd": null,
+"web": null
+},
+"typ": "way"
+},
+{
+"anlage": "w1469514891",
+"art": "schlepplift",
+"aw": "platter",
+"berg": {
+"ele": 1024,
+"lat": 47.709606,
+"lon": 10.194873,
+"name": null,
+"op": null,
+"wd": null,
+"web": null
+},
+"bezirk": "Landkreis Oberallgäu",
+"gebiet": {
+"name": "Schwärzenlifte Eschach",
+"op": null,
+"wd": null,
+"web": "https://www.schwaerzenlifte.de/"
+},
+"gemeinde": "Buchenberg",
+"hq": "Kartendaten/Höhenmodell",
+"id": 1585622814,
+"iso": "DE-BY",
+"key": "w1585622814",
+"laenge": 35,
+"land": "DE",
+"mitte": [
+10.195074,
+47.709686
+],
+"name": "Seillift I Kinderland 3",
+"region": "Bayern",
+"tags": {
+"aerialway": "platter",
+"name": "Seillift I Kinderland 3"
+},
+"tal": {
+"ele": 1013,
+"lat": 47.709766,
+"lon": 10.195275,
+"name": null,
 "op": null,
 "wd": null,
 "web": null
@@ -229835,7 +229920,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w901667760",
+"anlage": "w1469514891",
 "art": "schlepplift",
 "aw": "drag_lift",
 "berg": {
@@ -229883,7 +229968,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w901667760",
+"anlage": "w1469514891",
 "art": "schlepplift",
 "aw": "drag_lift",
 "berg": {
@@ -230740,8 +230825,8 @@ null,
 "aw": "t-bar",
 "berg": {
 "ele": 1577,
-"lat": 47.443633,
-"lon": 10.164369,
+"lat": 47.443548,
+"lon": 10.164392,
 "name": null,
 "op": null,
 "wd": null,
@@ -230759,11 +230844,11 @@ null,
 "id": 26901967,
 "iso": "DE-BY",
 "key": "w26901967",
-"laenge": 718,
+"laenge": 715,
 "land": "DE",
 "mitte": [
-10.169087,
-47.443156
+10.169099,
+47.443113
 ],
 "name": "Hörnle Lift (3)",
 "region": "Bayern",
@@ -231291,9 +231376,9 @@ null,
 "art": "schlepplift",
 "aw": "t-bar",
 "berg": {
-"ele": 1578,
-"lat": 47.443685,
-"lon": 10.164383,
+"ele": 1577,
+"lat": 47.443595,
+"lon": 10.164411,
 "name": null,
 "op": null,
 "wd": null,
@@ -231311,11 +231396,11 @@ null,
 "id": 29403243,
 "iso": "DE-BY",
 "key": "w29403243",
-"laenge": 718,
+"laenge": 714,
 "land": "DE",
 "mitte": [
-10.169105,
-47.443214
+10.169119,
+47.443169
 ],
 "name": "Hörnle Lift (4)",
 "region": "Bayern",
@@ -232794,7 +232879,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w901667760",
+"anlage": "w1469514891",
 "art": "schlepplift",
 "aw": "drag_lift",
 "berg": {
@@ -232842,7 +232927,7 @@ null,
 "typ": "way"
 },
 {
-"anlage": "w901667760",
+"anlage": "w1469514891",
 "art": "schlepplift",
 "aw": "drag_lift",
 "berg": {
@@ -250171,7 +250256,7 @@ null
 8.5013,
 51.19052
 ],
-"name": "Brembergkopf 1",
+"name": "Brembergkopf I",
 "region": "Nordrhein-Westfalen",
 "tags": {
 "aerialway": "chair_lift",
@@ -250180,7 +250265,7 @@ null
 "aerialway:duration": "2.7",
 "aerialway:heating": "no",
 "aerialway:occupancy": "6",
-"name": "Brembergkopf 1",
+"name": "Brembergkopf I",
 "ref": "10"
 },
 "tal": {
@@ -250225,7 +250310,7 @@ null
 8.493184,
 51.187212
 ],
-"name": "Brembergkopf 2",
+"name": "Brembergkopf II",
 "region": "Nordrhein-Westfalen",
 "tags": {
 "aerialway": "chair_lift",
@@ -250234,7 +250319,7 @@ null
 "aerialway:duration": "5.7",
 "aerialway:heating": "no",
 "aerialway:occupancy": "6",
-"name": "Brembergkopf 2",
+"name": "Brembergkopf II",
 "ref": "11"
 },
 "tal": {
@@ -255040,54 +255125,6 @@ null
 "typ": "way"
 },
 {
-"anlage": "w658096814",
-"art": "schlepplift",
-"aw": "drag_lift",
-"berg": {
-"ele": 1030,
-"lat": 50.426147,
-"lon": 12.962481,
-"name": null,
-"op": null,
-"wd": null,
-"web": null
-},
-"bezirk": "Erzgebirgskreis",
-"gebiet": {
-"name": "Skigebiet Oberwiesenthal",
-"op": null,
-"wd": null,
-"web": "https://www.fichtelberg-ski.de"
-},
-"gemeinde": "Oberwiesenthal",
-"hq": "Kartendaten/Höhenmodell",
-"id": 1348737448,
-"iso": "DE-SN",
-"key": "w1348737448",
-"laenge": 311,
-"land": "DE",
-"mitte": [
-12.964334,
-50.425396
-],
-"name": "O'thal-Coaster",
-"region": "Sachsen",
-"tags": {
-"aerialway": "drag_lift",
-"name": "O'thal-Coaster"
-},
-"tal": {
-"ele": 925,
-"lat": 50.424644,
-"lon": 12.966186,
-"name": null,
-"op": null,
-"wd": null,
-"web": null
-},
-"typ": "way"
-},
-{
 "anlage": "w150351243",
 "art": "schlepplift",
 "aw": "platter",
@@ -255736,7 +255773,7 @@ null
 "typ": "way"
 },
 {
-"anlage": "w658096814",
+"anlage": "w52612052",
 "art": "schlepplift",
 "aw": "drag_lift",
 "berg": {
@@ -255784,7 +255821,7 @@ null
 "typ": "way"
 },
 {
-"anlage": "w658096814",
+"anlage": "w52612052",
 "art": "schlepplift",
 "aw": "drag_lift",
 "berg": {
@@ -255836,7 +255873,7 @@ null
 "typ": "way"
 },
 {
-"anlage": "w658096814",
+"anlage": "w52612052",
 "art": "schlepplift",
 "aw": "drag_lift",
 "berg": {
@@ -255888,7 +255925,7 @@ null
 "typ": "way"
 },
 {
-"anlage": "w658096814",
+"anlage": "w52612052",
 "art": "schlepplift",
 "aw": "drag_lift",
 "berg": {
@@ -256384,7 +256421,7 @@ null
 "bezirk": "Erzgebirgskreis",
 "gebiet": {
 "name": "Skilift Erzgebirge Skiclub Olbernhau",
-"op": null,
+"op": "Skiclub Olbernhau e.V.",
 "wd": null,
 "web": "https://www.skiclub-olbernhau.de/"
 },
@@ -256734,7 +256771,7 @@ null
 "typ": "way"
 },
 {
-"anlage": "w658096814",
+"anlage": "w52612052",
 "art": "sessellift",
 "aw": "chair_lift",
 "berg": {
@@ -256786,7 +256823,7 @@ null
 "typ": "way"
 },
 {
-"anlage": "w658096814",
+"anlage": "w52612052",
 "art": "seilbahn",
 "aw": "cable_car",
 "berg": {
@@ -256917,48 +256954,6 @@ null
 "ele": 684,
 "lat": 50.574531,
 "lon": 13.039903,
-"name": null,
-"op": null,
-"wd": null,
-"web": null
-},
-"typ": "way"
-},
-{
-"anlage": "w658096814",
-"art": "schlepplift",
-"aw": "drag_lift",
-"berg": {
-"ele": 960,
-"lat": 50.425694,
-"lon": 12.965382,
-"name": null,
-"op": null,
-"wd": null,
-"web": null
-},
-"bezirk": "Erzgebirgskreis",
-"gebiet": null,
-"gemeinde": "Oberwiesenthal",
-"hq": "Kartendaten/Höhenmodell",
-"id": 658096814,
-"iso": "DE-SN",
-"key": "w658096814",
-"laenge": 182,
-"land": "DE",
-"mitte": [
-12.96625,
-50.425092
-],
-"name": "",
-"region": "Sachsen",
-"tags": {
-"aerialway": "drag_lift"
-},
-"tal": {
-"ele": 916,
-"lat": 50.424489,
-"lon": 12.967118,
 "name": null,
 "op": null,
 "wd": null,

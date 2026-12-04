@@ -162,7 +162,14 @@
 }
 ],
 "r1436204": [],
-"r1444441": [],
+"r1444441": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.rheineck.ch/",
+"woher": "Gefunden: Adresse aus dem Namen"
+}
+],
 "r148243": [
 {
 "art": "betreiber",
@@ -280,6 +287,14 @@
 "art": "betreiber",
 "sicher": true,
 "url": "https://www.seefeld.com/en/rosshuette-winter.html",
+"woher": "Webseite des Skigebiets (Kartendaten)"
+}
+],
+"r172233": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://zugspitze.de/",
 "woher": "Webseite des Skigebiets (Kartendaten)"
 }
 ],
@@ -636,7 +651,14 @@
 "woher": "Webseite des Skigebiets (Kartendaten)"
 }
 ],
-"r284321": [],
+"r284321": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.eswe-verkehr.de/nerobergbahn.html",
+"woher": "Gefunden: Adresse aus dem Namen"
+}
+],
 "r2866387": [],
 "r2866388": [],
 "r2908938": [
@@ -786,6 +808,26 @@
 "sicher": true,
 "url": "https://www.nordkette.com/",
 "woher": "Webseite des Skigebiets (Kartendaten)"
+}
+],
+"r3729659": [
+{
+"art": "betreiber",
+"sicher": false,
+"url": "http://www.zugspitzbahn.at/",
+"woher": "Webseite einer Nachbarbahn (mehrere Betreiber)"
+},
+{
+"art": "betreiber",
+"sicher": false,
+"url": "https://www.wetterstein-bahnen.at/",
+"woher": "Webseite einer Nachbarbahn (mehrere Betreiber)"
+},
+{
+"art": "betreiber",
+"sicher": false,
+"url": "https://zugspitze.de/",
+"woher": "Webseite einer Nachbarbahn (mehrere Betreiber)"
 }
 ],
 "r4010089": [
@@ -1100,7 +1142,14 @@
 "woher": "Webseite der Bahn (Kartendaten)"
 }
 ],
-"w1016649548": [],
+"w1016649548": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.kappl-see.com/de/winter",
+"woher": "Gefunden: Adresse aus dem Ort"
+}
+],
 "w101713916": [
 {
 "art": "betreiber",
@@ -2390,7 +2439,14 @@
 "woher": "Webseite des Skigebiets (Kartendaten)"
 }
 ],
-"w120344692": [],
+"w120344692": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "http://filoviamalvaglia.ch/info.html",
+"woher": "Gefunden: Wikipedia: Malvaglia"
+}
+],
 "w1204238358": [],
 "w1204827705": [
 {
@@ -3599,7 +3655,14 @@
 "woher": "Webseite des Skigebiets (Kartendaten)"
 }
 ],
-"w1333815057": [],
+"w1333815057": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.kastelruth.com/de/kastelruth/marinzen-alm.html",
+"woher": "Gefunden: Adresse aus dem Namen"
+}
+],
 "w133507260": [
 {
 "art": "betreiber",
@@ -3697,14 +3760,6 @@
 "art": "betreiber",
 "sicher": true,
 "url": "https://www.schoenwald.net/project/dobel-skilift/",
-"woher": "Webseite des Skigebiets (Kartendaten)"
-}
-],
-"w1348737448": [
-{
-"art": "betreiber",
-"sicher": true,
-"url": "https://www.fichtelberg-ski.de",
 "woher": "Webseite des Skigebiets (Kartendaten)"
 }
 ],
@@ -4966,12 +5021,6 @@
 "woher": "Webseite des Skigebiets (Kartendaten)"
 },
 {
-"art": "betreiber",
-"sicher": true,
-"url": "https://brandnertal.at/bergbahnen",
-"woher": "Betreiberseite laut Übersicht"
-},
-{
 "art": "liste",
 "sicher": true,
 "url": "https://www.montafon.at/montafon/pdfs/oeffnungszeiten/bergbahnen/Betriebszeiten-Bergbahnen-DE-Sommer-2026.pdf",
@@ -5032,7 +5081,14 @@
 }
 ],
 "w144902387": [],
-"w144909156": [],
+"w144909156": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.eswe-verkehr.de/nerobergbahn.html",
+"woher": "Gefunden: Adresse aus dem Namen"
+}
+],
 "w14498552": [
 {
 "art": "betreiber",
@@ -5174,14 +5230,6 @@
 "sicher": true,
 "url": "https://www.schneesportschule.ch",
 "woher": "Seilbahnen Schweiz: Arena Schneesportschule Brigels"
-}
-],
-"w1457746254": [
-{
-"art": "betreiber",
-"sicher": true,
-"url": "https://www.skilifte-treffelhausen.de/",
-"woher": "Webseite der Anlage (Nachbarbahn)"
 }
 ],
 "w145813242": [],
@@ -5380,9 +5428,32 @@
 "woher": "Seilbahnen Schweiz: Bergbahnen Destination Gstaad AG"
 }
 ],
+"w1469514889": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.schwaerzenlifte.de/",
+"woher": "Webseite des Skigebiets (Kartendaten)"
+}
+],
+"w1469514891": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.schwaerzenlifte.de/",
+"woher": "Webseite des Skigebiets (Kartendaten)"
+}
+],
 "w146957533": [],
 "w146957534": [],
-"w1472448623": [],
+"w1472448623": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.5schaetze.at/de/schafbergbahn.html",
+"woher": "Gefunden: Kartendaten in der Nähe: St. Wolfgang Schafbergbf"
+}
+],
 "w1472520522": [
 {
 "art": "betreiber",
@@ -6161,7 +6232,14 @@
 "woher": "Webseite des Skigebiets (Kartendaten)"
 }
 ],
-"w151091625": [],
+"w151091625": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.mettmen.ch/",
+"woher": "Gefunden: Adresse aus dem Namen"
+}
+],
 "w151160050": [
 {
 "art": "betreiber",
@@ -7459,6 +7537,14 @@
 ],
 "w1581967280": [],
 "w158199683": [],
+"w1583680393": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.mythenregion.ch/winter/region/rotenflue/",
+"woher": "Webseite der Bahn (Kartendaten)"
+}
+],
 "w158408897": [
 {
 "art": "betreiber",
@@ -7484,6 +7570,14 @@
 }
 ],
 "w158543047": [],
+"w1585622814": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.schwaerzenlifte.de/",
+"woher": "Webseite des Skigebiets (Kartendaten)"
+}
+],
 "w159103826": [
 {
 "art": "betreiber",
@@ -11589,10 +11683,31 @@
 "woher": "Seilbahnen Schweiz: Arena Schneesportschule Brigels"
 }
 ],
-"w22920533": [],
-"w22920534": [],
+"w22920533": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.brigels-bergbahnen.ch/",
+"woher": "Gefunden: Adresse aus dem Namen"
+}
+],
+"w22920534": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.brigels-bergbahnen.ch/",
+"woher": "Gefunden: Adresse aus dem Namen"
+}
+],
 "w22920535": [],
-"w22920536": [],
+"w22920536": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.brigels-bergbahnen.ch/",
+"woher": "Gefunden: Adresse aus dem Namen"
+}
+],
 "w22920537": [],
 "w229339705": [
 {
@@ -14459,14 +14574,6 @@
 "woher": "Webseite des Skigebiets (Kartendaten)"
 }
 ],
-"w24244917": [
-{
-"art": "betreiber",
-"sicher": true,
-"url": "https://www.glacier3000.ch/",
-"woher": "Webseite des Skigebiets (Kartendaten)"
-}
-],
 "w242540371": [
 {
 "art": "betreiber",
@@ -15819,8 +15926,22 @@
 }
 ],
 "w256155842": [],
-"w25630229": [],
-"w25630232": [],
+"w25630229": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.5schaetze.at/de/schafbergbahn.html",
+"woher": "Gefunden: Kartendaten in der Nähe: St. Wolfgang Schafbergbf"
+}
+],
+"w25630232": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.5schaetze.at/de/schafbergbahn.html",
+"woher": "Gefunden: Kartendaten in der Nähe: St. Wolfgang Schafbergbf"
+}
+],
 "w25638436": [
 {
 "art": "betreiber",
@@ -16509,14 +16630,6 @@
 ],
 "w261828612": [],
 "w26185363": [],
-"w26186941": [
-{
-"art": "betreiber",
-"sicher": true,
-"url": "https://zugspitze.de/",
-"woher": "Webseite des Skigebiets (Kartendaten)"
-}
-],
 "w26194757": [
 {
 "art": "betreiber",
@@ -16607,7 +16720,14 @@
 "woher": "Webseite der Station (Kartendaten)"
 }
 ],
-"w262671502": [],
+"w262671502": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.5schaetze.at/de/schafbergbahn.html",
+"woher": "Gefunden: Kartendaten in der Nähe: St. Wolfgang Schafbergbf"
+}
+],
 "w262859416": [],
 "w262898270": [
 {
@@ -17126,7 +17246,14 @@
 "woher": "Webseite des Skigebiets (Kartendaten)"
 }
 ],
-"w26607038": [],
+"w26607038": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.bad-wildbad.de/de/sommerbergbahn/",
+"woher": "Gefunden: Adresse aus dem Namen"
+}
+],
 "w26621485": [
 {
 "art": "betreiber",
@@ -22954,7 +23081,14 @@
 "woher": "Webseite des Skigebiets (Kartendaten)"
 }
 ],
-"w302156628": [],
+"w302156628": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.kappl-see.com/de/winter",
+"woher": "Gefunden: Adresse aus dem Ort"
+}
+],
 "w302345009": [],
 "w30245259": [
 {
@@ -23373,12 +23507,6 @@
 "woher": "Webseite des Skigebiets (Kartendaten)"
 },
 {
-"art": "betreiber",
-"sicher": true,
-"url": "https://brandnertal.at/bergbahnen",
-"woher": "Betreiberseite laut Übersicht"
-},
-{
 "art": "liste",
 "sicher": true,
 "url": "https://www.montafon.at/montafon/pdfs/oeffnungszeiten/bergbahnen/Betriebszeiten-Bergbahnen-DE-Sommer-2026.pdf",
@@ -23669,12 +23797,6 @@
 "sicher": true,
 "url": "https://www.vorarlberg-alpenregion.at/brandnertal/en/our-diversity/active/skiing",
 "woher": "Webseite des Skigebiets (Kartendaten)"
-},
-{
-"art": "betreiber",
-"sicher": true,
-"url": "https://brandnertal.at/bergbahnen",
-"woher": "Betreiberseite laut Übersicht"
 },
 {
 "art": "liste",
@@ -24404,7 +24526,14 @@
 }
 ],
 "w30837137": [],
-"w30838311": [],
+"w30838311": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.ritten.com/",
+"woher": "Gefunden: Adresse aus dem Ort"
+}
+],
 "w30838313": [
 {
 "art": "betreiber",
@@ -30607,7 +30736,14 @@
 }
 ],
 "w35877500": [],
-"w35917340": [],
+"w35917340": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://bergbahnen-latsch.com/de/",
+"woher": "Gefunden: Adresse aus dem Ort"
+}
+],
 "w35940708": [],
 "w359525366": [
 {
@@ -30618,7 +30754,14 @@
 }
 ],
 "w360080977": [],
-"w36014829": [],
+"w36014829": [
+{
+"art": "betreiber",
+"sicher": true,
+"url": "https://www.alpbachtal.at/de",
+"woher": "Gefunden: Adresse aus dem Ort"
+}
+],
 "w360313974": [],
 "w360394680": [
 {
@@ -31706,12 +31849,6 @@
 "sicher": true,
 "url": "https://www.montafon.at/bergbahnen-gargellen/de",
 "woher": "Webseite der Station (Kartendaten)"
-},
-{
-"art": "betreiber",
-"sicher": true,
-"url": "https://bergbahnen-gargellen.at",
-"woher": "Betreiberseite laut Übersicht"
 }
 ],
 "w39836325": [
@@ -32200,12 +32337,6 @@
 "sicher": true,
 "url": "https://www.vorarlberg-alpenregion.at/de/walsertal/seilbahnen-sonntag-stein-im-biosphaerenpark-grosses-walsertal-sommer.html",
 "woher": "Webseite der Bahn (Kartendaten)"
-},
-{
-"art": "betreiber",
-"sicher": true,
-"url": "https://seilbahnen-sonntag.at",
-"woher": "Betreiberseite laut Übersicht"
 },
 {
 "art": "liste",
@@ -34338,12 +34469,6 @@
 "sicher": true,
 "url": "https://www.vorarlberg-alpenregion.at/brandnertal/en/our-diversity/active/skiing",
 "woher": "Webseite des Skigebiets (Kartendaten)"
-},
-{
-"art": "betreiber",
-"sicher": true,
-"url": "https://brandnertal.at/bergbahnen",
-"woher": "Betreiberseite laut Übersicht"
 },
 {
 "art": "liste",
@@ -37233,22 +37358,8 @@
 "woher": "Quellenliste: Montafon Tourismus – Übersicht Betriebszeiten Bergbahnen"
 }
 ],
-"w51842448": [
-{
-"art": "betreiber",
-"sicher": true,
-"url": "https://see.at",
-"woher": "Betreiberseite laut Übersicht"
-}
-],
-"w51842454": [
-{
-"art": "betreiber",
-"sicher": true,
-"url": "https://see.at",
-"woher": "Betreiberseite laut Übersicht"
-}
-],
+"w51842448": [],
+"w51842454": [],
 "w51844039": [
 {
 "art": "betreiber",
@@ -38965,14 +39076,6 @@
 ],
 "w656496635": [],
 "w658093435": [],
-"w658096814": [
-{
-"art": "betreiber",
-"sicher": true,
-"url": "https://www.fichtelberg-ski.de",
-"woher": "Webseite der Anlage (Nachbarbahn)"
-}
-],
 "w658102257": [
 {
 "art": "betreiber",
@@ -40025,12 +40128,6 @@
 }
 ],
 "w80131662": [
-{
-"art": "betreiber",
-"sicher": true,
-"url": "https://region-dreiklang.at",
-"woher": "Betreiberseite laut Übersicht"
-},
 {
 "art": "liste",
 "sicher": true,
@@ -41232,14 +41329,6 @@
 "woher": "Webseite der Station (Kartendaten)"
 }
 ],
-"w89868127": [
-{
-"art": "betreiber",
-"sicher": true,
-"url": "https://www.skilifte-treffelhausen.de/",
-"woher": "Webseite der Anlage (Nachbarbahn)"
-}
-],
 "w89868128": [
 {
 "art": "betreiber",
@@ -41285,14 +41374,6 @@
 "sicher": true,
 "url": "https://www.huendle-imberg.de/winter/imberg/",
 "woher": "Webseite des Skigebiets (Kartendaten)"
-}
-],
-"w90045693": [
-{
-"art": "betreiber",
-"sicher": true,
-"url": "https://zugspitze.de/en",
-"woher": "Webseite der Bahn (Wikidata)"
 }
 ],
 "w900665429": [
