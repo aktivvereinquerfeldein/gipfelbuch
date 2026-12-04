@@ -1,4 +1,4 @@
-# Fotos prüfen Tirol (2026-12-03)
+# Fotos prüfen Tirol (2026-12-04)
 
 - Geprüft: 0 Bilder (nicht ladbar: 0), Kandidaten gesamt: 0, Grenze je Lauf: 20000
 - Datenbank: eingetragen
