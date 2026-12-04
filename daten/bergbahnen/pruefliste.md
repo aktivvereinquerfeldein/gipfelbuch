@@ -1,4 +1,4 @@
-# Bergbahnen – Prüfliste 2026-11-23
+# Bergbahnen – Prüfliste 2026-12-04
 
 Nur ansehen und entscheiden; Ergebnis in daten/bergbahnen/entscheidungen.json (Schlüssel = Bahn-ID, oder dom:<Webseite> für eine ganze Seite).
 Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "zeiten_sommer": {"erste": "08:30", "letzte_tal": "17:00"}, "quelle_url": "…", "sicherheit": "bestaetigt", "datum": "…"}}
@@ -6,6 +6,11 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 
 ## A. Seite mit mehreren Bahnen – Angaben ohne Abschnitt
 
+- **valgardena.it** – Bahnen: r1257010 Standseilbahn Raschötz, w1333815057 Marinzen, w1342952100 La Crusc 1, w1420822479 Franzin, w172645946 Langkofelschartenbahn, w20811380 Piz Sorega, w20812150 La Fraina, w20812151 La Brancia
+  - periode: 2027-03-13–2027-04-04  · „Vom 13. März bis 4. April 2027 bietet das Val Gardena SpringSkiing perfekt präparierte Pis“ (https://www.valgardena.it/de/)
+  - periode: 2026-06-13–2026-09-27  · „13.06.2026 bis 27.09.2026 in beiden Richtungen“ (https://www.valgardena.it/de/sommerurlaub-dolomiten/mountainbike-rennrad-urlaub-groeden/sellaronda-mtb-tour/)
+  - periode: 2027-03-27–2027-04-03  · „Das ultimative Event zum Saisonabschluss!: 27.03.-03.04.2027“ (https://www.valgardena.it/de/winterurlaub-dolomiten/winter-finals-val-gardena/)
+  - periode: 2026-06-29–2026-08-28  · „Spannung pur ist im Sommer für Kinder von 6 bis 12 Jahren angesagt. Während des Ganztages-“ (https://www.valgardena.it/de/sommerurlaub-dolomiten/val-gardena-active/)
 - **skiarlberg.at** – Bahnen: w23102914 Arlenmähderbahn, w23103021 Mattunbahn, w23103022 Kapallbahn, w29709804 Nassereinbahn, w29710303 Galzigbahn, w29710364 Osthangbahn, w29710452 Zammermoosbahn, w29710484 Tanzbödenbahn
   - periode: 2026-12-19–2027-04-02  · „19. Dezember 2026 bis 2. April 2027“ (https://www.skiarlberg.at/de/tickets-saisonzeiten/preise-tickets-winter)
   - periode: –2026-07-02  · „All-in Ticket Vorsaison (bis 02.07.2026)“ (https://www.skiarlberg.at/de/st-anton/tickets-saisonzeiten/preise-tickets-sommer)
@@ -16,11 +21,6 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2026-05-29–2026-10-11  · „29.05. - 11.10.2026: 8.30 am to 4.30 pm“ (https://www.south-tirol.com/hiking-holidays-south-tyrol/opening-hours-cableways)
   - periode: 2026-05-29–2026-08-16  · „29.05. - 16.08.2026: 8.30 am to 4.30 pm“ (https://www.south-tirol.com/hiking-holidays-south-tyrol/opening-hours-cableways)
   - periode: 2026-06-24–2026-09-27  · „24.06. - 27.09.2026: 8.30 am to 12.45 am & 2.00-5.00 pm“ (https://www.south-tirol.com/hiking-holidays-south-tyrol/opening-hours-cableways)
-- **valgardena.it** – Bahnen: r1257010 Standseilbahn Raschötz, w1333815057 Marinzen, w1420822479 Franzin, w172645946 Langkofelschartenbahn, w20923544 Bamby, w24310102 Piz Seteur 1, w24310104 Città dei Sassi, w24310614 Val Setus
-  - periode: 2027-03-13–2027-04-04  · „Vom 13. März bis 4. April 2027 bietet das Val Gardena SpringSkiing perfekt präparierte Pis“ (https://www.valgardena.it/de/)
-  - periode: 2026-06-13–2026-09-27  · „13.06.2026 bis 27.09.2026 in beiden Richtungen“ (https://www.valgardena.it/de/sommerurlaub-dolomiten/mountainbike-rennrad-urlaub-groeden/sellaronda-mtb-tour/)
-  - periode: 2027-03-27–2027-04-03  · „Das ultimative Event zum Saisonabschluss!: 27.03.-03.04.2027“ (https://www.valgardena.it/de/winterurlaub-dolomiten/winter-finals-val-gardena/)
-  - periode: 2026-06-29–2026-08-28  · „Spannung pur ist im Sommer für Kinder von 6 bis 12 Jahren angesagt. Während des Ganztages-“ (https://www.valgardena.it/de/sommerurlaub-dolomiten/val-gardena-active/)
 - **saalbach.com** – Bahnen: w1339474428 12er NORD, w143200349 Schattberg X-Press II, w143200350 Asitzkogelbahn, w1514822049 Reiterkogelbahn II, w152256443 Almbahn, w172452102 Unterschwarzachbahn, w208040594 Wetterkreuz 6er, w26561944 Schönleitenbahn I
   - zeiten:  08:30–16:15 · „B1+B2 12er KOGEL: 08:30 - 16:15 Uhr“ (https://www.saalbach.com/de/winter/wintersonne-aktiv/bergbahnen)
   - periode: 2026-11-27–2026-12-18  · „WINTERSTART (27.11.–18.12.2026) & BONUS SAISON (13.03.–04.04.2027)“ (https://www.saalbach.com/de/winter/skitickets/winterstart)
@@ -32,7 +32,7 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2027-03-13–2027-03-29  · „In der Vorteils-Saison sind die Skipässe günstiger: vom 05. bis 18.12.2026 und vom 13. bis“ (https://www.skiwelt.at/de/tarif-uebersicht.html)
   - periode: 2026-12-19–2027-03-12  · „In der Vorteils-Saison sind die Skipässe günstiger: vom 05. bis 18.12.2026 und vom 13. bis“ (https://www.skiwelt.at/de/tarif-uebersicht.html)
   - periode: 2027-03-30–2027-04-04  · „In der Vorteils-Saison sind die Skipässe günstiger: vom 05. bis 18.12.2026 und vom 13. bis“ (https://www.skiwelt.at/de/tarif-uebersicht.html)
-  - periode: 2027-02-12–2027-03-29  · „ab 7:30 Uhr | 12. Februar – 29. März 2027“ (https://www.skiwelt.at/de/skiwelt-tarife.html)
+  - periode: 2027-06-05–2027-10-03  · „05.06. – 03.10.2027“ (https://www.skiwelt.at/de/astberg-pony-alm.html)
 - **kitzski.at** – Bahnen: w30857535 Panoramabahn Kitzbüheler Alpen I, w30857542 Resterhöhe, w30857579 Resterkogel, w40912356 Panoramabahn Kitzbüheler Alpen II, w1153493641 Trattenbach, w1153493642 Gauxjoch, w139921083 Hieslegg, w149949035 Maierlbahn
   - periode: 2026-11-21–2026-11-22  · „21. – 22. November 2026 - Erstes Ski-Wochenende am Hahnenkamm (je nach Schneelage).“ (https://www.kitzski.at/de/fahrplan-winter-2024-25.html)
   - periode: 2026-11-28–2027-03-21  · „28. November - 21. März 2027 Ski- und Wintererlebnis am Kitzbüheler Horn mit herrlichem Pa“ (https://www.kitzski.at/de/fahrplan-winter-2024-25.html)
@@ -51,52 +51,51 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2026-10-24–2027-04-23  · „Hinweis: 24. Oktober 2026 - 23. April 2027 täglich geöffnet“ (https://www.matterhornparadise.ch/de/erleben/skifahren/skitest-zermatt)
 - **serfaus-fiss-ladis.at** – Bahnen: w1327165896 Scheidbahn, w148619062 Masnerkopfbahn, w156106192 Almbahn, w156106206 Familienbahn Gampen, w156106223 Lazidbahn, w156388942 Laustalbahn, w22329130 Planseggbahn, w22329131 Alpkopf
   - periode: 2026-12-04–2026-12-05  · „04.12. - 05.12.2026“ (https://www.serfaus-fiss-ladis.at/de)
-  - periode: 2027-06-12–2027-10-17  · „Sommersaison 2027 12.06.27 - 17.10.27“ (https://www.serfaus-fiss-ladis.at/de/sommerurlaub/oeffnungszeiten-preise)
-  - periode: 2027-06-12–2027-10-17  · „Vom 12. Juni bis 17. Oktober 2027“ (https://www.serfaus-fiss-ladis.at/de/sommerurlaub/oeffnungszeiten-preise)
-  - periode: 2027-12-08–2028-04-17  · „Mittwoch, 08.12.2027 - Montag, 17.04.2028“ (https://www.serfaus-fiss-ladis.at/de/winterurlaub/saison-und-oeffnungszeiten)
-  - zeiten:  09:00–16:00 · „9.00 - 16.00 Uhr“ (https://www.serfaus-fiss-ladis.at/de/winterurlaub/saison-und-oeffnungszeiten)
+  - periode: 2027-12-08–2028-04-17  · „Mittwoch, 08.12.2027 - Montag, 17.04.2028“ (https://www.serfaus-fiss-ladis.at/de/winterurlaub/skipasspreise-saisonzeiten/saison-und-oeffnungszeiten)
+  - periode: 2026-12-01–2026-12-02  · „1.12.26 – 2.12.26“ (https://www.serfaus-fiss-ladis.at/de/winterurlaub/skipasspreise-saisonzeiten)
+  - periode: 2026-12-03–2026-12-04  · „3.12.26 – 4.12.26“ (https://www.serfaus-fiss-ladis.at/de/winterurlaub/skipasspreise-saisonzeiten)
+  - periode: 2026-12-01–2026-12-02  · „1.12.26 – 2.12.26“ (https://www.serfaus-fiss-ladis.at/de/winterurlaub/skipasspreise-saisonzeiten/skipass-kalkulator)
 - **jungfrau.ch** – Bahnen: r3090261 Kleine Scheidegg => Grindelwald, r3090322 Lauterbrunnen => Kleine Scheidegg, r3090930 Jungfraujoch => Kleine Scheidegg, w1092202949 Eigergletscher ↔ Jungfraujoch, w1442024303 Wixi - Fallboden, w154530061 Männlichenbahn, w174332646 Grindelwald => Interlaken Ost, w230499616 Kleine Scheidegg => Jungfraujoch
   - periode: 2027-06-26–2027-08-22  · „Vom 26.06. - 22.08.2027 fährt bereits eine frühere dritte Verbindung.“ (https://www.jungfrau.ch/de-ch/jungfraujoch-top-of-europe/good-morning-ticket/)
   - zeiten:  07:30–18:00 · „Von 07.30 - 18.00 Uhr geöffnet“ (https://www.jungfrau.ch/de-ch/grindelwald-terminal/skidepot-grindelwald-terminal/)
 - **arosalenzerheide.swiss** – Bahnen: w23366857 Cumascheals, w23366858 Lavoz, w23366873 Pedra Grossa, w23436933 Scalottas, w24278790 Rothorn 1, w24278818 Rothorn 2, w252177214 Urdenfürggli, w30420917 Tgantieni
   - periode: 2026-10-30–2026-11-22  · „Novemberhoch | 30. Oktober bis 22. November 2026“ (https://arosalenzerheide.swiss/de/Arosa/Sommer/Bergbahnen/Betriebszeiten-Sommer)
   - periode: 2026-10-30–2026-10-30  · „Betrieb am Wochenende: Oben schon Winter, unten noch ein bisschen Sommer. Das Novemberhoch“ (https://arosalenzerheide.swiss/de/Arosa/Sommer/Bergbahnen/Betriebszeiten-Sommer)
-  - periode: 2026-11-28–2026-12-18  · „Winter Vorsaison | 28. November bis 18. Dezember 2026“ (https://arosalenzerheide.swiss/de/Arosa/Sommer/Bergbahnen/Betriebszeiten-Sommer)
-  - periode: 2026-12-19–2027-03-11  · „Winter Hauptsaison | 19. Dezember 2026 bis 11. März 2027“ (https://arosalenzerheide.swiss/de/Arosa/Sommer/Bergbahnen/Betriebszeiten-Sommer)
-  - periode: 2027-03-12–2027-04-04  · „Winter Hauptsaison| 12. März bis 4. April 2027“ (https://arosalenzerheide.swiss/de/Arosa/Sommer/Bergbahnen/Betriebszeiten-Sommer)
+  - periode: 2027-05-06–2027-06-24  · „Sommer Vorsaison | 6. Mai bis 24. Juni 2027“ (https://arosalenzerheide.swiss/de/Arosa/Sommer/Bergbahnen/Betriebszeiten-Sommer)
+  - periode: 2027-06-25–2027-10-17  · „Sommer Hauptsaison | 25. Juni bis 17. Oktober 2027“ (https://arosalenzerheide.swiss/de/Arosa/Sommer/Bergbahnen/Betriebszeiten-Sommer)
+  - periode: 2027-10-18–2027-10-24  · „Sommer Nachsaison | 18 bis 24. Oktober 2027“ (https://arosalenzerheide.swiss/de/Arosa/Sommer/Bergbahnen/Betriebszeiten-Sommer)
 - **saas-fee.ch** – Bahnen: w127879457 Heidbodme, w127879457 Heidbodme, w155478239 Hannig, w155478239 Hannig, w26316092 Längfluh, w26316092 Längfluh, w26316097 Längfluh Sessel, w26316097 Längfluh Sessel
   - periode: 2026-11-01–2026-12-18  · „01.11. – 18.12.2026“ (https://www.saas-fee.ch/de/)
   - periode: 2026-12-11–2026-12-13  · „11. - 13. Dezember 2026“ (https://www.saas-fee.ch/de/)
+  - periode: 2026-12-19–2027-02-28  · „19.12.2026 - 28.02.2027“ (https://www.saas-fee.ch/de/services-informationen/tarife-fahrplaene-bergbahnen/fahrplaene-bergbahnen/fahrplaene-bergbahnen/winter/saas-grund)
   - periode: 2026-12-24–2027-03-14  · „24.12.2026 - 14.03.2027*“ (https://www.saas-fee.ch/de/services-informationen/tarife-fahrplaene-bergbahnen/fahrplaene-bergbahnen/fahrplaene-bergbahnen/winter/saas-balen)
   - periode: 2026-07-12–2026-08-14  · „12. Juli – 14. August 2026“ (https://www.saas-fee.ch/de/bergsommer-dein-sommer-im-outdoor-paradies-saas-fee-saastal)
-  - periode: 2026-07-12–2026-08-14  · „Vom 12. Juli bis 14. August 2026 wird das Saastal zum fünften Mal zur grossen Open-Air-Büh“ (https://www.saas-fee.ch/de/bergsommer-dein-sommer-im-outdoor-paradies-saas-fee-saastal)
 - **kronplatz.com** – Bahnen: w103583675 Kronplatz II, w143758047 Ried, w1580244395 Dolomiti, w25931352 Lorenzi, w25991978 Sonne, w25992183 Olang I, w25992185 Olang II, w25992186 Arndt
   - periode: 2026-11-28–2026-12-19  · „Vorsaison (28.11. - 19.12.26) ca. 10% Ermäßigung oder 2 Freikarten pro 20 gekaufte Skipäss“ (https://www.kronplatz.com/de/der-kronplatz/tickets-preise/gruppen)
   - periode: 2026-12-20–2027-01-09  · „Hauptsaison (20.12.26 - 09.01.27; 31.01. - 13.03.27) ca. 7% Ermäßigung oder eine Freikarte“ (https://www.kronplatz.com/de/der-kronplatz/tickets-preise/gruppen)
   - periode: 2027-01-31–2027-03-13  · „Hauptsaison (20.12.26 - 09.01.27; 31.01. - 13.03.27) ca. 7% Ermäßigung oder eine Freikarte“ (https://www.kronplatz.com/de/der-kronplatz/tickets-preise/gruppen)
   - periode: 2027-01-10–2027-01-30  · „Nebensaison (10.01. - 30.01.27; 14.03. - 11.04.2027) ca. 10% Ermäßigung oder 2 Freikarten “ (https://www.kronplatz.com/de/der-kronplatz/tickets-preise/gruppen)
   - periode: 2027-03-14–2027-04-11  · „Nebensaison (10.01. - 30.01.27; 14.03. - 11.04.2027) ca. 10% Ermäßigung oder 2 Freikarten “ (https://www.kronplatz.com/de/der-kronplatz/tickets-preise/gruppen)
+- **ok-bergbahnen.com** – Bahnen: w23347385 Kanzelwandbahn, w23347386 Zwerenalpbahn, w23364499 Doppelsessellift Walmendingerhorn, w23364500 Muttelberg, w23364501 Walmendingerhornbahn, w33072205 Heubergbahn, w33236838 Parsennbahn, w391109043 Olympiabahn
+  - periode: 2026-11-10–2026-11-10  · „Dynamischer Eintrag der Betriebsleiter mit Uhrzeit der letzten Aktualisierung (letzte Aktu“ (https://www.ok-bergbahnen.com/info-service/anlagen-pistenstatus/seilbahnstillstand.html)
+  - periode: 2027-05-01–2027-11-07  · „1. Mai bis 7. November 2027“ (https://www.ok-bergbahnen.com/sommer/bergmomente/bergbahn-unlimited/)
+- **matterhorngotthardbahn.ch** – Bahnen: w23856344 Disentis => Andermatt, w92485009 Disentis => Andermatt, r12252698 Andermatt => Göschenen, r12252705 Göschenen => Andermatt, w92485008 Disentis => Andermatt, r12267802 Visp => Andermatt, w102454580 Talegga, w23384616 Heimatt
+  - periode: 2026-11-27–2027-01-03  · „27. November 2026 – 3. Januar 2027“ (https://www.matterhorngotthardbahn.ch/de/)
+  - zeiten:  08:00–12:05 · „08:00 - 12:05“ (https://www.matterhorngotthardbahn.ch/de/service-providers/bahnhof-andermatt)
+  - zeiten:  05:00–13:00 · „Schliessfächer, diverse Grössen CHF 5.00 -13.00 ✔️“ (https://www.matterhorngotthardbahn.ch/de/service-providers/bahnhof-andermatt)
+  - zeiten:  07:30–18:00 · „07:30 - 18:00“ (https://www.matterhorngotthardbahn.ch/de/service-providers/zermatt-bahnhof)
+  - zeiten:  05:00–13:00 · „Schliessfächer, diverse Grössen CHF 5.00 -13.00✔️“ (https://www.matterhorngotthardbahn.ch/de/service-providers/zermatt-bahnhof)
 - **davosklostersmountains.ch** – Bahnen: w20011876 Gipfelbahn, r16736255 Parsennbahn, w20011871 Klosters - Gotschnaboden, w20011872 Gruobenalp, w20011874 Totalp, w20011877 Schiferbahn 1, w20011878 Schiferbahn 2, w27332718 Gotschnaboden - Gotschnagrat
   - periode: 2026-12-15–2027-03-31  · „Hinweis: Der Winterbetrieb am Rinerhorn dauert von Mitte Dezember bis Ende März und bietet“ (https://www.davosklostersmountains.ch/de/mountains/berge/rinerhorn)
   - periode: 2026-05-01–2026-07-17  · „Nebensaison | 1. Mai - 17. Juli / 24. August - 25. Oktober 2026“ (https://www.davosklostersmountains.ch/de/mountains/sommer/tarife-tickets/premium-card)
   - periode: 2026-08-24–2026-10-25  · „Nebensaison | 1. Mai - 17. Juli / 24. August - 25. Oktober 2026“ (https://www.davosklostersmountains.ch/de/mountains/sommer/tarife-tickets/premium-card)
   - periode: 2026-07-18–2026-08-23  · „Hauptsaison | 18. Juli bis 23. August 2026“ (https://www.davosklostersmountains.ch/de/mountains/sommer/tarife-tickets/premium-card)
   - periode: 2026-11-13–2026-11-15  · „13.11. - 15.11.2026“ (https://www.davosklostersmountains.ch/de/mountains/winter/live-info/aktuelle-betriebsinfos)
-- **matterhorngotthardbahn.ch** – Bahnen: w23856344 Disentis => Andermatt, w92485009 Disentis => Andermatt, r12252698 Andermatt => Göschenen, r12252705 Göschenen => Andermatt, w92485008 Disentis => Andermatt, r12267802 Visp => Andermatt, w102454580 Talegga, w23384616 Heimatt
-  - zeiten:  05:00–13:00 · „Schliessfächer, diverse Grössen CHF 5.00 -13.00 ✔️“ (https://www.matterhorngotthardbahn.ch/de/service-providers/bahnhof-andermatt)
-  - zeiten:  05:00–13:00 · „Schliessfächer, diverse Grössen CHF 5.00 -13.00✔️“ (https://www.matterhorngotthardbahn.ch/de/service-providers/zermatt-bahnhof)
-  - zeiten:  05:55–21:55 · „Der Zermatt Shuttle verkehrt von 5:55 bis 21:55 Uhr im 20-Minuten-Takt. Am Abend stündlich“ (https://www.matterhorngotthardbahn.ch/de/products/zermatt-shuttle)
-  - zeiten:  05:00–13:00 · „Schliessfächer, diverse Grössen CHF 5.00 -13.00 ✔️“ (https://www.matterhorngotthardbahn.ch/de/service-providers/parking-bahnhof-taesch)
 - **soelden.com** – Bahnen: r6204961 Zentrum Shuttle, w140592069 Schwarze Schneid II, w1547800361 Rotkogl I, w24189362 Hainbachkar, w24189364 Silberbrünnl, w24189365 Giggijoch, w24189366 Roßkirplbahn, w24189367 Langeggbahn
-  - periode: 2026-12-04–2026-12-05  · „04. – 05.12.2026“ (https://www.soelden.com/de)
   - revision: 2027-06-11–2027-10-03  · „Do, 11.06.2027 - So, 03.10.2027“ (https://www.soelden.com/de/aktivitaeten/ausflugsziele/007-elements/oeffnungszeiten)
   - zeiten:  09:00–16:30 · „09.00 Uhr - 16.30 Uhr“ (https://www.soelden.com/de/aktivitaeten/ausflugsziele/007-elements/oeffnungszeiten)
 - **laax.com** – Bahnen: w1148032971 FlemXpress Flims - Foppa, w1148032972 FlemXpress Segnes - Cassons, w1148032973 FlemXpress Startgels - Segnes, w1316390496 FlemXpress Foppa - Startgels, w22775343 Arena Express Flims - Plaun, w1148032974 FlemXpress Segnes - Nagens Sura, w1316391792 Arena Express Plaun - Scansinas, w1316392659 Laax-Larnags
-  - zeiten:  11:00–13:00 · „cash for tricks session 11:00 - 13:00“ (https://www.laax.com/)
-  - periode: 2026-11-28–2027-04-18  · „28.11.2026 – 18.04.2027“ (https://www.laax.com/de/opening-hours)
-  - periode: 2026-11-28–2026-12-13  · „28.11.2026 – 13.12.202608:00 – 17:00“ (https://www.laax.com/de/opening-hours)
-  - periode: 2026-12-14–2027-04-18  · „14.12.2026 – 18.04.202708:00 – 18:00“ (https://www.laax.com/de/opening-hours)
-  - periode: 2026-11-28–2026-12-13  · „28.11.2026 – 13.12.202608:00 – 17:00“ (https://www.laax.com/de/opening-hours)
+  - periode: 2027-03-19–2027-03-21  · „19.–21. März 2027“ (https://www.laax.com/de/kids-laaxopen)
 - **ski-obertauern.at** – Bahnen: w1528325487 Zehnerkarbahn, w23040142 Zehnerkarbahn, w23040323 Grünwaldkopfbahn, w23040324 Seekareckbahn, w23040327 Hochalmbahn, w23045755 Seekarspitzbahn, w23112692 Angerbahn, w30797683 Zentralbahn
   - periode: 2026-12-14–2026-12-14  · „Die Obertauern Winter-Card berechtigt zur Nutzung der am Nutzungstag jeweils in Betrieb be“ (https://www.ski-obertauern.at/skipass/tarifbestimmungen-skipassverkauf)
   - periode: 2027-04-15–2027-04-15  · „Die Obertauern Winter-Card berechtigt zur Nutzung der am Nutzungstag jeweils in Betrieb be“ (https://www.ski-obertauern.at/skipass/tarifbestimmungen-skipassverkauf)
@@ -118,17 +117,23 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2026-09-15–2026-10-13  · „Dienstag, 15. September bis Dienstag 13. Oktober jeweils DI, FR, SA & SO“ (https://www.skigastein.com/tickets-lifte/betriebszeiten-lifte/)
   - periode: 2026-10-16–2026-10-31  · „Freitag, 16. Oktober bis Samstag 31. Oktober täglich“ (https://www.skigastein.com/tickets-lifte/betriebszeiten-lifte/)
 - **planai.at** – Bahnen: w1381047520 Mitterhausalm I, w32679035 Mitterhausbahn, w32679059 Planaibahn II, w32679060 Planaibahn I, w32679077 Burgstallalmbahn, w32679082 Fastenberg 6er, w32679085 Lärchkogelbahn, w32679097 Planai West I
-  - periode: 2026-11-20–2027-04-04  · „20. November 2026 – 4. April 2027“ (https://www.planai.at/de)
   - periode: 2026-11-20–2027-04-04  · „20. November 2026 – 4. April 2027“ (https://www.planai.at/de/info-service/oeffnungs-betriebszeiten)
   - periode: 2027-05-14–2027-09-19  · „14. Mai – 19. September 2027“ (https://www.planai.at/de/info-service/oeffnungs-betriebszeiten)
   - periode: 2027-09-23–2027-09-26  · „23. September – 26. September 2027“ (https://www.planai.at/de/info-service/oeffnungs-betriebszeiten)
   - periode: 2027-09-30–2027-10-03  · „30. September – 3. Oktober 2027“ (https://www.planai.at/de/info-service/oeffnungs-betriebszeiten)
+  - periode: 2027-10-07–2027-11-01  · „7. Oktober – 1. November 2027“ (https://www.planai.at/de/info-service/oeffnungs-betriebszeiten)
 - **damuels.at** – Bahnen: w144830665 Stafelalpe, w144830931 Glatthorn, w1415491997 Hohes Licht, w27122715 Uga-Express, w27122726 Mellaubahn, w29312162 Elsenkopf, w29312234 Walisgaden, w29312256 Furka
   - periode: 2026-05-23–2026-05-25  · „23.–25. Mai (Pfingsten)“ (https://www.damuels.at/de/sommer/seilbahnen-faschina-sommer.html)
   - periode: 2026-05-30–2026-05-31  · „30.–31. Mai“ (https://www.damuels.at/de/sommer/seilbahnen-faschina-sommer.html)
   - periode: 2026-06-04–2026-06-07  · „4.–7. Juni (Fronleichnam)“ (https://www.damuels.at/de/sommer/seilbahnen-faschina-sommer.html)
   - periode: 2026-06-13–2026-06-14  · „13.–14. Juni“ (https://www.damuels.at/de/sommer/seilbahnen-faschina-sommer.html)
   - periode: 2026-06-20–2026-09-13  · „20. Juni – 13. September“ (https://www.damuels.at/de/sommer/seilbahnen-faschina-sommer.html)
+- **schilthorn.ch** – Bahnen: r110528 Interlaken Ost => Lauterbrunnen, r2446258 Allmendhubel => Mürren, w1239817092 Stechelberg - Mürren, w1364938962 Allmendhubelbahn, w150258430 Riggli, w150259405 Muttleren, w150259832 Kandahar, w150268906 Maulerhubel
+  - zeiten:  08:21–18:21 · „Ihre Ausweichroute: Bitte nutzen Sie die Verbindung über Gimmelwald. Diese fährt regulär n“ (https://schilthorn.ch/de/Infos/Fahrplan__und__Tarife)
+  - periode: 2026-10-29–2026-12-12  · „Fahrplan . Timetable 29.10. - 12.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
+  - periode: 2026-03-28–2026-10-11  · „11 28.03. – 11.10.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
+  - periode: 2026-04-02–2026-12-12  · „Fahrplan . Timetable 02.04. - 12.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
+  - revision: 2026-04-13–2026-07-10  · „Betrieb Lauterbrunnen – Grütschalp – Mürren wegen Revision eingestellt: 13.04. – 10.07.202“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
 - **skiliftkarussell.de** – Bahnen: w1232260110 Kapellenbahn, w167172969 Büre Bremberg X-Press, w201499606 Schneewittchenhang, w201499608 Sürenberg, w28850831 Rauher Busch, w28850835 Büre-Herrloh, w28850837 Quick Jet, w28850838 Kleine Büre
   - zeiten:  09:00–16:30 · „09:00-16:30 Uhr“ (https://www.skiliftkarussell.de/ski/live-info/lift-und-pisteninfo)
   - zeiten:  08:00–18:00 · „Öffnungszeiten heute: 08:00–18:00“ (https://www.skiliftkarussell.de/ski/service/anfahrt-und-parken)
@@ -148,11 +153,7 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2026-12-02–2027-04-18  · „Vom 02. Dezember 2026 bis 18. April 2027 lädt der Arlberg dazu ein, seine winterliche Seit“ (https://www.skiarlberg.at/de/tickets-saisonzeiten)
   - periode: 2026-12-04–2026-12-06  · „04.12. - 06.12.2026“ (https://www.skiarlberg.at/de/winter/saisonstart)
 - **regiondentsdumidi.ch** – Bahnen: w198298433 Bochasses, w24898742 Corbeau, w24900087 Grand Paradis, w24916407 Chavanette, w327582927 Pointe de l'Au, w60049976 Chemin de fer Aigle–Ollon–Monthey–Champéry, w8215532 Crosets, w8215584 Pauvre Conche
-  - periode: 2026-04-02–2026-11-30  · „Profitez de réductions exceptionnelles sur les forfaits saisons et annuels Portes du Solei“ (https://www.regiondentsdumidi.ch)
-  - periode: 2026-04-02–2026-11-30  · „Profitez de réductions exceptionnelles sur les forfaits saisons et annuels Portes du Solei“ (https://www.regiondentsdumidi.ch)
-  - periode: 2026-04-02–2026-11-30  · „Profitez de réductions exceptionnelles sur les forfaits saisons et annuels Portes du Solei“ (https://www.regiondentsdumidi.ch)
-  - periode: 2026-04-02–2026-11-30  · „Profitez de réductions exceptionnelles sur les forfaits saisons et annuels Portes du Solei“ (https://www.regiondentsdumidi.ch/)
-  - periode: 2026-04-02–2026-11-30  · „Profitez de réductions exceptionnelles sur les forfaits saisons et annuels Portes du Solei“ (https://www.regiondentsdumidi.ch/)
+  - zeiten:  09:00–19:00 · „Die medizinische Permanence im Chablais empfängt Sie täglich von 9 bis 19 Uhr, mit oder oh“ (https://www.regiondentsdumidi.ch/de/service/informationen/geschaefte-service/gesundheitswesen-notfall-28733/)
 - **stubaier-gletscher.com** – Bahnen: w70824494 Großglockner Gletscherbahn, w23362767 StartBahn, w27174763 Doppelsesselbahn Pfaffengrat, w28825688 Doppelsesselbahn Wildspitz, w200813092 4er Sesselbahn Daunjoch, w26531292 Schaufeljochbahn, w27174764 6er Sesselbahn Fernau, w27174766 6er Sessellift Murmelebahn
   - zeiten:  08:00–16:30 · „08:00 - 16:30 Uhr“ (https://www.stubaier-gletscher.com/)
   - periode: 2027-07-01–2027-09-15  · „Die Stubaier Gletscher Bergbahnen sind rund 10 Monate im Jahr geöffnet. Bei uns genießt Du“ (https://www.stubaier-gletscher.com/skigebiet/oeffnungszeiten/)
@@ -167,6 +168,12 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2026-12-04–2026-12-23  · „Best Ager4. - 23. Dezember 2026 & 13. - 20. März 2027“ (https://www.grossarltal.info/)
   - periode: 2027-03-13–2027-03-20  · „Best Ager4. - 23. Dezember 2026 & 13. - 20. März 2027“ (https://www.grossarltal.info/)
   - periode: 2027-01-09–2027-01-30  · „Ski amadé Special9. - 30. Jänner 2027“ (https://www.grossarltal.info/)
+- **snow-space.com** – Bahnen: w199103987 Flying Mozart II, w199103990 Rote 8er II, w23149574 Flying Mozart I, w23149613 Starjet 3, w23149620 Rote 8er I, w23149642 Spacejet 3, w23149649 spacejet 2, w23149659 starjet 2
+  - periode: 2027-01-04–2027-01-05  · „04.01. - 05.01.2027“ (https://www.snow-space.com/de/winter)
+  - periode: 2026-12-05–2026-12-06  · „05.12. - 06.12.2026“ (https://www.snow-space.com/de/winter)
+  - periode: 2027-01-08–2027-03-05  · „08.01. - 05.03.2027“ (https://www.snow-space.com/de/winter)
+  - periode: 2027-03-18–2027-03-21  · „18.03. - 21.03.2027“ (https://www.snow-space.com/de/winter)
+  - periode: 2027-01-30–2027-01-31  · „30.01. - 31.01.2027“ (https://www.snow-space.com/de/winter)
 - **widgets.oev-info.ch** – Bahnen: r20670082 Funic Leubringenbahn: Leubringen -> Biel, r3554348 Funic Leubringenbahn: Biel -> Leubringen, r2446726 Meiringen => Reichenbachfall, r2446727 Reichenbachfall => Meiringen, r3529343 Braunwaldbahn: Braunwald → Linthal, w25950863 Gumenbahn, w26214977 Sessellift Grotzenbüel - Seblengrat, w26214978 Sessellift Bächital - Seblengrat
   - periode: 2027-05-02–2027-10-04  · „vom 2.5.–4.10.“ (https://widgets.oev-info.ch/publikation/jahresfpl/2475.pdf)
   - periode: 2026-12-15–2027-03-23  · „vom 15.12.–23.3., 30.3.–2.11., 9.11.–11.12.“ (https://widgets.oev-info.ch/publikation/jahresfpl/2840.pdf)
@@ -174,50 +181,47 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2026-12-15–2027-03-23  · „vom 15.12.–23.3., 30.3.–2.11., 9.11.–11.12.“ (https://widgets.oev-info.ch/publikation/jahresfpl/2840.pdf)
   - periode: 2026-11-09–2026-12-11  · „vom 15.12.–23.3., 30.3.–2.11., 9.11.–11.12.“ (https://widgets.oev-info.ch/publikation/jahresfpl/2840.pdf)
 - **bergbahnen-wagrain.at** – Bahnen: w143370523 Buchaubahn, w1551817347 Grafenbergbahn 1, w1551817348 Grafenbergbahn 2, w227817176 G-Link Wagrain, w22912867 Alpendorf Gondelbahn, w22912870 Sonntagskogelbahn III, w22912873 Sonntagskogelbahn I, w22912882 Hachau-Bahn
-  - periode: 2027-01-08–2027-03-05  · „08.01. - 05.03.2027“ (https://www.snow-space.com/de/winter)
-  - periode: 2027-04-04–2027-04-04  · „Letzter Betriebstag: Sonntag, 4. April 2027“ (https://www.snow-space.com/betriebszeiten)
-  - periode: 2027-03-18–2027-03-21  · „18.03. - 21.03.2027“ (https://www.snow-space.com/de/winter/informationen-skigebiet/service/Firefighter-Winter-Days-Flachau_e_2091)
-  - periode: 2027-01-04–2027-01-05  · „04.01. - 05.01.2027“ (https://www.snow-space.com/de/winter/informationen-skigebiet/service/Audi-FIS-Ski-Weltcup-Flachau_e_1789)
-  - periode: 2027-01-08–2027-03-05  · „08.01. - 05.03.2027“ (https://www.snow-space.com/de/winter/informationen-skigebiet/service/Freestyle-Friday_e_2085)
-- **snow-space.com** – Bahnen: w199103987 Flying Mozart II, w199103990 Rote 8er II, w23149574 Flying Mozart I, w23149613 Starjet 3, w23149620 Rote 8er I, w23149642 Spacejet 3, w23149649 spacejet 2, w23149659 starjet 2
+  - periode: 2027-01-04–2027-01-05  · „04.01. - 05.01.2027“ (https://www.snow-space.com/de/winter)
+  - periode: 2026-12-05–2026-12-06  · „05.12. - 06.12.2026“ (https://www.snow-space.com/de/winter)
   - periode: 2027-01-08–2027-03-05  · „08.01. - 05.03.2027“ (https://www.snow-space.com/de/winter)
   - periode: 2027-01-30–2027-01-31  · „30.01. - 31.01.2027“ (https://www.snow-space.com/de/winter)
   - periode: 2026-11-28–2026-11-28  · „Der voraussichtliche Saisonstart ist am 28. November 2026. Die durchgehende 12-Gipfel-Skiv“ (https://www.snow-space.com/de/winter)
-  - periode: 2026-12-05–2026-12-05  · „Der voraussichtliche Saisonstart ist am 28. November 2026. Die durchgehende 12-Gipfel-Skiv“ (https://www.snow-space.com/de/winter)
-  - periode: 2027-04-04–2027-04-04  · „Der voraussichtliche Saisonstart ist am 28. November 2026. Die durchgehende 12-Gipfel-Skiv“ (https://www.snow-space.com/de/winter)
 - **skijuwel.com** – Bahnen: w137006820 Gipfelbahn, w205604061 Verbindungsbahn Alpbach-Wildschönau Sektion 1, w205604062 Verbindungsbahn Alpbach-Wildschönau Sektion 2, w335216711 Gmahbahn, w35334503 Wiedersbergerhornbahn (Sektion I), w38216160 Schatzbergbahn II, w38216389 Schatzbergbahn I, w50594393 Pöglbahn
+  - zeiten:  08:00–17:00 · „täglich von 08:00 Uhr bis 17:00 Uhr“ (https://www.skijuwel.com/de)
   - periode: 2026-12-04–2026-12-18  · „Nebensaison: 04.12.2026 - 18.12.2026 und 13.03.2027 - 04.04.2027“ (https://www.skijuwel.com/de/winter/tickets-und-preise/specials)
   - periode: 2027-03-13–2027-04-04  · „Nebensaison: 04.12.2026 - 18.12.2026 und 13.03.2027 - 04.04.2027“ (https://www.skijuwel.com/de/winter/tickets-und-preise/specials)
   - periode: 2026-12-19–2027-03-12  · „Hauptsaison: 19.12.2026 - 12.03.2027“ (https://www.skijuwel.com/de/winter/tickets-und-preise/specials)
   - periode: 2026-12-04–2026-12-18  · „Nebensaison: 04.12.2026 - 18.12.2026 und 13.03.2027 - 04.04.2027“ (https://www.skijuwel.com/de/winter/tickets-und-preise/specials)
-  - periode: 2027-03-13–2027-04-04  · „Nebensaison: 04.12.2026 - 18.12.2026 und 13.03.2027 - 04.04.2027“ (https://www.skijuwel.com/de/winter/tickets-und-preise/specials)
-- **hintertuxergletscher.at** – Bahnen: w1054061897 Lärmstange 1, w1458666414 Tuxer Ferner, w390185349 Lärmstange 2, w4388461 8er Sommerberg, w4388462 Gletscherbus 1, w4388465 Tuxerjoch, w4388468 Sommerberg, w4388469 Gletscherbus 2
+- **hintertuxergletscher.at** – Bahnen: w1054061897 Lärmstange 1, w1458666414 10er Tuxer Ferner, w390185349 Lärmstange 2, w4388461 8er Sommerberg, w4388462 Gletscherbus 1, w4388465 Tuxerjoch, w4388468 Sommerberg, w4388469 Gletscherbus 2
   - zeiten:  08:15–16:30 · „Täglich: 08.15 bis 16.30 Uhr“ (https://www.hintertuxergletscher.at/de/)
   - zeiten:  08:15–16:30 · „ganzjährig täglich geöffnet von 08:15 - 16:30 Uhr“ (https://www.hintertuxergletscher.at/de/informationen/service/betriebszeiten/)
   - periode: 2027-06-18–2027-10-10  · „Sommersaison 2027: 18. Juni bis 10. Oktober 2027, täglich von 08:30 - 16:30 Uhr“ (https://www.hintertuxergletscher.at/de/informationen/service/betriebszeiten/)
   - periode: 2027-06-04–2027-10-26  · „Sommersaison 2027: 04. Juni bis 26. Oktober 2027,“ (https://www.hintertuxergletscher.at/de/informationen/service/betriebszeiten/)
   - zeiten:  08:15–16:30 · „Täglich: 08.15 bis 16.30 Uhr“ (https://www.hintertuxergletscher.at/de/sommer/hintertuxer-gletscher-im-sommer/)
 - **badkleinkirchheim.com** – Bahnen: w244854314 Millstätter See Bahn, w248905939 Nockalmbahn, w26703389 Kaiserburgbahn I, w26710665 Maibrunnbahn, w26710673 Wiesernockbahn, w26710674 Schartenbahn, w26710675 Spitzeckbahn, w26710676 Biosphärenparkbahn Brunnach
-  - periode: 2026-12-04–2026-12-04  · „Geplanter Ski-Saisonstart: 04. Dezember“ (https://www.badkleinkirchheim.com/)
-  - periode: 2026-12-04–2026-12-04  · „Geplanter Ski-Saisonstart: 04. Dezember“ (https://www.badkleinkirchheim.com/)
-  - periode: 2026-12-04–2026-12-04  · „Geplanter Ski-Saisonstart: 04. Dezember“ (https://www.badkleinkirchheim.com/)
+  - periode: 2026-12-04–2026-12-04  · „Ski-Saisonstart 04.12.: Geöffnete Pisten & Anlagen“ (https://www.badkleinkirchheim.com/)
+  - periode: 2026-12-04–2026-12-04  · „Ski-Saisonstart 04.12.: Geöffnete Pisten & Anlagen“ (https://www.badkleinkirchheim.com/)
+  - periode: 2026-12-04–2026-12-04  · „Ski-Saisonstart 04.12.: Geöffnete Pisten & Anlagen“ (https://www.badkleinkirchheim.com/)
 - **badkleinkirchheimer.com** – Bahnen: w244854314 Millstätter See Bahn, w248905939 Nockalmbahn, w26703389 Kaiserburgbahn I, w26710665 Maibrunnbahn, w26710673 Wiesernockbahn, w26710674 Schartenbahn, w26710675 Spitzeckbahn, w26710676 Biosphärenparkbahn Brunnach
-  - periode: 2026-12-04–2026-12-04  · „Geplanter Ski-Saisonstart: 04. Dezember“ (https://www.badkleinkirchheim.com/)
-  - periode: 2026-12-04–2026-12-04  · „Geplanter Ski-Saisonstart: 04. Dezember“ (https://www.badkleinkirchheim.com/)
-  - periode: 2026-12-04–2026-12-04  · „Geplanter Ski-Saisonstart: 04. Dezember“ (https://www.badkleinkirchheim.com/)
+  - periode: 2026-12-04–2026-12-04  · „Ski-Saisonstart 04.12.: Geöffnete Pisten & Anlagen“ (https://www.badkleinkirchheim.com/)
+  - periode: 2026-12-04–2026-12-04  · „Ski-Saisonstart 04.12.: Geöffnete Pisten & Anlagen“ (https://www.badkleinkirchheim.com/)
+  - periode: 2026-12-04–2026-12-04  · „Ski-Saisonstart 04.12.: Geöffnete Pisten & Anlagen“ (https://www.badkleinkirchheim.com/)
 - **corvatsch-diavolezza.ch** – Bahnen: w118282687 Surlej-Murtèl, w29174917 Alp Surlej, w29174922 Mandras, w29183922 Murtèl-Corvatsch, w29183929 Giand' Alva, w29212018 Curtinella, w29212021 Rabgiusa, w29212033 Furtschellas
   - periode: 2027-04-08–2027-04-10  · „08. - 10.04.2027“ (https://www.corvatsch-diavolezza.ch/berge/diavolezza)
 - **flumserberg.ch** – Bahnen: w22747699 Tannenboden - Chrüz, w22747700 Prodalp-Express, w22747701 Prodkamm, w22747702 BergJet (Tannenboden - Maschgenkamm), w22747703 Chrüz - Stelli, w22747704 Arve - Maschgenkamm, w22747707 Twärchamm, w22747708 SeeJet Sektion 1 (Unterterzen - Oberterzen)
-  - periode: 2026-11-27–2026-11-27  · „Der Flumserberg startet am Freitag, 27. November 2026 in die Wintersaison.“ (https://www.flumserberg.ch/betriebszeiten)
+  - periode: 2026-12-02–2026-12-02  · „Der tägliche Betrieb am Flumserberg startet am Mittwoch, 2. Dezember 2026. Das Angebot wir“ (https://www.flumserberg.ch/betriebszeiten)
+  - periode: 2026-12-02–2026-12-04  · „2. bis 4. Dezember 2026“ (https://www.flumserberg.ch/betriebszeiten)
 - **skisport.com** – Bahnen: w1112074813 Hössbahn, w22945240 Gammeringlift, w22945379 Frauenkarlift, w26378061 Höss-Express, w28734186 Doppelsessellift Hösskogel, w28734187 Hirschkogelbahn, w8102503 Standseilbahn Wurzeralm, w23440529 Hochkössen
-  - periode: 2026-11-28–2027-04-04  · „Täglicher Betrieb von 28. November 2026 bis 04. April 2027“ (https://skisport.com/hinterstoder/de/winter/oeffnungszeiten)
+  - periode: 2026-12-04–2026-12-04  · „Wir starten am 04.12. in Hinterstoder in den täglichen Betrieb mit folgenden Anlagen:“ (https://skisport.com/hinterstoder/de/winter/oeffnungszeiten)
 - **vorarlberg-alpenregion.at** – Bahnen: w1445126933 Loischkopfbahn, w184419647 Niggenkopfbahn II, w26140834 Lünerseebahn, w30325994 Dorfbahn, w30490160 Palüdbahn, w30490188 Glattjochbahn, w31692806 Gulmabahn, w41727693 Oberpartnum
-  - periode: 2026-11-28–2026-11-29  · „Wochenendbetrieb in Brand: 28. - 29. November 2026 (Samstag, Sonntag)* und 05. - 06. Dezem“ (https://www.vorarlberg-alpenregion.at/brandnertal/de/unsere-bergbahnen/bergbahnen-brandnertal/oeffnungszeiten)
-  - periode: 2026-12-05–2026-12-06  · „Wochenendbetrieb in Brand: 28. - 29. November 2026 (Samstag, Sonntag)* und 05. - 06. Dezem“ (https://www.vorarlberg-alpenregion.at/brandnertal/de/unsere-bergbahnen/bergbahnen-brandnertal/oeffnungszeiten)
+  - periode: 2026-12-05–2026-12-08  · „Wochenendbetrieb in Brand: 05. - 08. Dezember 2026 (Samstag bis Dienstag)*“ (https://www.vorarlberg-alpenregion.at/brandnertal/de/unsere-bergbahnen/bergbahnen-brandnertal/oeffnungszeiten)
   - periode: 2026-12-12–2027-03-29  · „Täglicher Betrieb: 12. Dezember 2026 - 29. März 2027“ (https://www.vorarlberg-alpenregion.at/brandnertal/de/unsere-bergbahnen/bergbahnen-brandnertal/oeffnungszeiten)
-  - periode: 2026-12-18–2027-03-28  · „18.12.2026 - 28.03.2027“ (https://www.vorarlberg-alpenregion.at/brandnertal/de/unsere-bergbahnen/bergbahnen-brandnertal)
-  - periode: 2026-12-12–2027-03-29  · „12.12.2026 - 29.03.2027“ (https://www.vorarlberg-alpenregion.at/brandnertal/de/unsere-bergbahnen/bergbahnen-brandnertal)
+  - periode: 2026-12-05–2026-12-08  · „Vom 05. bis 08.12. sind wir durchgehend für Dich da, ab dem 12.12. täglich.“ (https://www.vorarlberg-alpenregion.at/brandnertal/de/unsere-bergbahnen/bergbahnen-brandnertal/tickets-preise/opening_gewinnspiel)
+  - periode: 2026-12-05–2026-12-08  · „Vom 05. bis 08.12. sind wir durchgehend für Dich da, ab dem 12.12. täglich.“ (https://www.vorarlberg-alpenregion.at/brandnertal/de/unsere-bergbahnen/bergbahnen-brandnertal/tickets-preise)
+  - periode: 2026-12-05–2026-12-08  · „Opening-Wochenende: 05.12.2026 - 08.12.2026“ (https://www.vorarlberg-alpenregion.at/brandnertal/de/unsere-bergbahnen/bergbahnen-brandnertal/oeffnungszeiten/offene-rodelbahnen)
 - **rigi.ch** – Bahnen: r1662307 Vitznau → Rigi Kulm, w1234671920 Private-CableCar, w299835891 Luftseilbahn Hinterbergen, w33148105 Luftseilbahn Weggis-Rigi Kaltbad, w61332274 Luftseilbahn Vitznau –Wissifluh, w614302259 Oberschwend-Rigi Burggeist, w33181600 Luftseilbahn Küssnacht-Seebodenalp, r1662013 Arth-Goldau RB → Rigi Kulm
+  - periode: 2026-12-08–2026-12-08  · „Schlittenpendelzug: Sa/So/Mi + 7./8.12.2026 (ab 19.12.2026 täglich)“ (https://www.rigi.ch/informieren/wintersportbericht)
+  - periode: 2026-12-19–2026-12-19  · „Schlittenpendelzug: Sa/So/Mi + 7./8.12.2026 (ab 19.12.2026 täglich)“ (https://www.rigi.ch/informieren/wintersportbericht)
   - periode: 2027-05-21–2027-05-21  · „Am 21. Mai 1871 fährt die erste Bergbahn Europas von Vitznau nach Rigi Staffelhöhe - ein M“ (https://www.rigi.ch/erleben/bergbahnen)
 - **niederbauen.ch** – Bahnen: w25650667 Emmetten-Stockhütte, w26195286 Luftseilbahn Emmetten-Niederbauen, w330451995 Luftseilbahn Emmetten-Eggeli, w38774625 Luftseilbahn Waldi-Chalthütte, w49997114 Aengi, w49997121 Chälen, w92316368 Klewenstock, w1134228527 Luftseilbahn Brügg-Eierschwand
   - zeiten:  09:00–12:00 · „09:00 - 12:00 Uhr“ (https://www.niederbauen.ch/fahrplan)
@@ -233,26 +237,24 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2027-05-01–2027-10-31  · „Die Nationalpark SommerCard gilt für die gesamte Aufenthaltsdauer im Zeitraum von 1. Mai b“ (https://www.wildkogel-arena.at/de/buchen-planen/faqs-sommer.html)
 - **gg-resort.at** – Bahnen: w1487027048 Happeck, w1525838981 Kals II, w25818018 Figol, w31139694 Goldried I, w31140157 Goldried II, w31140161 Cimaross, w31141019 Kals I, w48165767 Blauspitz
   - periode: 2026-12-05–2027-04-04  · „Matrei 05.12.2026 – 04.04.2027…“ (https://www.gg-resort.at/)
-- **katschi.at** – Bahnen: w29188399 Gamskogelexpress, w29547303 Almbahn, w143830660 Silverjet II, w287446228 Silverjet I, w29188397 Königswiesenbahn, w29188398 Tschaneckbahn, w57739048 Sonnalmbahn, w93154237 Gipfelbahn
-  - periode: 2026-12-04–2027-03-28  · „Skigebiet Katschberg · 80 Pistenkilometer · 17 Anlagen · Saison 4. Dezember 2026 bis 28. M“ (https://www.katschi.at/files/downloads/katschberg-preise-winter-2026-27.pdf)
 - **shuttleberg.com** – Bahnen: w150970670 Sunshine Shuttle, w159142564 Absolut Shuttle, w159142594 Powder Shuttle, w30765841 Champion Shuttle, w30765843 Bubble Shuttle, w30765845 Family Shuttle, w553078197 Lumberjack Shuttle, w810834060 Panorama Link
   - zeiten:  09:00–16:30 · „Öffnungszeiten • an den Betriebstagen 9.00 - 16.30 Uhr.“ (https://www.shuttleberg.com/de/sommer/sommer-bergbahn-preise/)
   - zeiten:  08:00–17:00 · „während des Winterbetriebes täglich von 08:00 bis 17:00“ (https://www.shuttleberg.com/de/info-service/oeffnungszeiten/)
   - periode: 2027-04-04–2027-04-04  · „Die Wintersaison 2026/2027 startet am 5. Dezember 2026 und endet am 4. April 2027.“ (https://www.shuttleberg.com/de/info-service/oeffnungszeiten/)
-  - periode: 2026-05-22–2026-11-01  · „22. Mai - 1. November 2026“ (https://www.shuttleberg.com/de/sommer/sommerbetrieb/)
-  - periode: 2026-05-22–2026-05-22  · „MAI & JUNI • 22. 5. - 28. 6. • jeden Freitag, Samstag, Sonntag“ (https://www.shuttleberg.com/de/sommer/sommerbetrieb/)
+  - zeiten:  09:00–16:30 · „an den Betriebstagen von 9:00 - 16:30 Uhr“ (https://www.shuttleberg.com/de/sommer/sommerbetrieb/)
+  - zeiten:  08:00–17:00 · „During the winter season, daily from 08:00 to 17:00“ (https://www.shuttleberg.com/en/info-service/opening-hours/)
 - **pitztaler-gletscher.at** – Bahnen: r6199597 Gletscherexpress, w23510277 Mittelbergbahn, w23511345 Wildspitzbahn, w23511348 Gletschersee, w29006418 Rifflseebahn, w29006419 Sunna Alm Bahn, w29006421 Muttenkopf, w29013341 Grubenkopf
-  - zeiten:  08:00–16:00 · „Bereits seit Ende Sept kannst Du am Pitztaler Gletscher traumhaft präparierte Skipisten ge“ (https://www.pitztaler-gletscher.at/)
+  - zeiten:  08:40–16:00 · „Bereits seit Ende Sept kannst Du am Pitztaler Gletscher traumhaft präparierte Skipisten ge“ (https://www.pitztaler-gletscher.at/)
   - periode: 2026-09-26–2027-05-02  · „Pitztaler Gletscher // 26 SEP 2026 – 02 MAI 2027*“ (https://www.pitztaler-gletscher.at/service/betriebszeiten-winter)
   - periode: 2026-12-12–2027-04-04  · „Bergbahnen Rifflsee // 12 DEZ 2026 – 04 APR 2027*“ (https://www.pitztaler-gletscher.at/service/betriebszeiten-winter)
   - zeiten:  08:40–16:20 · „- täglich von 8.40 bis 16.20 Uhr“ (https://www.pitztaler-gletscher.at/service/betriebszeiten-sommer)
   - periode: 2026-09-26–2027-05-02  · „Wintersaison Pitztaler Gletscher // 26.09.2026 – 02.05.2027“ (https://www.pitztaler-gletscher.at/tickets/skipasspreise)
 - **stubai.at** – Bahnen: w1214995327 Galtbergbahn, w1526166754 Kreuzjochbahn, w26506233 Kreuzjochbahn, w26778085 Panoramabahn Elfer, w26779051 Serlesbahn, w29262933 Vierersesselbahn Sennjoch, w29263441 Panoramabahn, w324328520 Zirmachbahn
   - zeiten:  09:30–16:00 · „Geöffnet von 09:30 - 16:00 Uhr.“ (https://www.stubai.at/skigebiete/elferbahnen/winter/skifahren/uebungsland-kroessbach/)
+  - zeiten:  08:30–16:30 · „08:30 - 16:30 Uhr“ (https://www.stubai.at/skigebiete/schlick2000/)
   - periode: 2027-05-14–2027-11-01  · „Sommersaison: 14. Mai bis 1. November“ (https://www.stubai.at/skigebiete/elferbahnen/sommer/tarife/)
   - periode: 2026-11-28–2026-12-19  · „Vorsaison 28.11.-19.12.2026“ (https://www.stubai.at/skigebiete/schlick2000/winter/tarife/)
   - periode: 2026-12-20–2027-02-27  · „Hauptsaison 20.12.2026-27.02.2027“ (https://www.stubai.at/skigebiete/schlick2000/winter/tarife/)
-  - periode: 2027-02-28–2027-04-11  · „Nachsaison 28.02. – 11.04.2027“ (https://www.stubai.at/skigebiete/schlick2000/winter/tarife/)
 - **carezza.it** – Bahnen: w1018864820 König Laurin II, w1420822479 Franzin, w30803036 Tschein, w31749384 Hubertus, w395092218 Welschnofen Laurin 1, w4699599 Paolina, w776227464 König Laurin I, w998112601 Tiers am Rosengarten - Frommeralm
   - periode: 2026-12-04–2026-12-19  · „SAISON 04.12.2026 - 19.12.2026“ (https://carezza.it/de/bergbahnen/skigebiet/tickets_preise)
   - periode: 2026-12-20–2027-01-09  · „HOCHSAISON 20.12.2026 - 09.01.2027“ (https://carezza.it/de/bergbahnen/skigebiet/tickets_preise)
@@ -260,14 +262,17 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2027-03-14–2027-03-29  · „14.03.2027 - 29.03.2027HOCHSAISON 20.12.2026 - 09.01.2027“ (https://carezza.it/de/bergbahnen/skigebiet/tickets_preise)
   - periode: 2026-12-20–2027-01-09  · „14.03.2027 - 29.03.2027HOCHSAISON 20.12.2026 - 09.01.2027“ (https://carezza.it/de/bergbahnen/skigebiet/tickets_preise)
 - **schnalstal.com** – Bahnen: w180421588 Schnalstaler Gletscherbahn, w187201895 Teufelsegg, w189033627 Gletschersee 1, w189033628 Gletschersee 2, w189033631 Grawand, w189033632 Hintereis, w189033633 Roter Kofel, w27077317 Lazaun
-  - periode: –2026-09-17  · „Das „Cabrio-Adventure“ kann mit einem Aufpreis von 10€ pro Person zum regulären Ticketprei“ (https://www.schnalstal.com/de/dein-abenteuer/dein-abenteuer-im-sommer/cabrio-seilbahn)
-  - zeiten:  09:00–17:00 · „Die Route erstreckt sich über rund 7 Kilometer und rund 1.200 Höhenmeter. Die grün markier“ (https://www.schnalstal.com/de/schnalstal-suedtirol/dein-abenteuer/dein-abenteuer-im-winter/skitouren)
+  - periode: 2026-12-09–2026-12-23  · „🎿 Super Senior Skitage - Jeden Montag, Mittwoch und Freitag |09.12. bis 23.12. & 11.01. bi“ (https://www.schnalstal.com/de/)
+  - periode: 2027-01-11–2027-01-29  · „🎿 Super Senior Skitage - Jeden Montag, Mittwoch und Freitag |09.12. bis 23.12. & 11.01. bi“ (https://www.schnalstal.com/de/)
+  - periode: 2026-12-09–2026-12-23  · „🎿 Super Senior Skitage - Jeden Montag, Mittwoch und Freitag |09.12. bis 23.12. & 11.01. bi“ (https://www.schnalstal.com/de/tickets-oeffnungszeiten/special-ticket-wanderung-zur-oetzi-fundstelle)
+  - periode: 2027-01-11–2027-01-29  · „🎿 Super Senior Skitage - Jeden Montag, Mittwoch und Freitag |09.12. bis 23.12. & 11.01. bi“ (https://www.schnalstal.com/de/tickets-oeffnungszeiten/special-ticket-wanderung-zur-oetzi-fundstelle)
+  - periode: 2026-12-09–2026-12-23  · „🎿 Super Senior Skitage - Jeden Montag, Mittwoch und Freitag |09.12. bis 23.12. & 11.01. bi“ (https://www.schnalstal.com/de/schnalstaler-gletscher-sommer)
 - **turracherhoehe.at** – Bahnen: w27354181 Sonnenbahn, w31766480 Panoramabahn, w27354179 Kornockbahn, w27354180 Turrachbahn, w31766474 Zirbenwaldbahn, w31766475 Wildkopfbahn, w392627428 Schafalmbahn
   - zeiten:  08:00–16:00 · „8:00 bis 16:00 Uhr“ (https://www.turracherhoehe.at/de)
   - zeiten:  09:00–16:00 · „Täglicher Betrieb: 09:00 - 16:00 Uhr“ (https://www.turracherhoehe.at/de/winter/tarife)
   - zeiten:  08:00–16:00 · „8:00 bis 16:00 Uhr“ (https://www.turracherhoehe.at/de/sommer/mountainbike/trails-informationen)
   - zeiten:  08:00–16:00 · „8:00 bis 16:00 Uhr“ (https://www.turracherhoehe.at/de/sommer/mountainbike/touren-informationen)
-  - zeiten:  09:00–16:00 · „Betriebszeiten: täglich von 09:00 bis 16:00 Uhr“ (https://www.turracherhoehe.at/de/winter/bahnen-und-pisten)
+  - periode: 2026-11-21–2027-04-18  · „21. November 2026 bis 18. April 2027 (je nach Schneelage)“ (https://www.turracherhoehe.at/de/winter/bahnen-und-pisten)
 - **heiligenblut.at** – Bahnen: w1287390141 Tunnelbahn Fleißalm, w1287390142 Tunnelbahn Fleißalm, w25675749 Schareck, w4697517 Rossbach, w52304764 Tunnelbahn Fleißalm, w52305799 Fleißbahn, w52314938 Panoramabahn
   - zeiten:  09:00–17:00 · „09:00 bis 13:00 Uhr | 14:00 bis 17:00 Uhr“ (https://heiligenblut.at/)
   - periode: 2026-07-03–2026-07-05  · „vom 3. Juli bis 5. Juli 2026“ (https://heiligenblut.at/sommer/berglauf-bike-challenge/)
@@ -283,18 +288,17 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 - **kuehtai.info** – Bahnen: w23362764 HochAlterBahn, w23362765 Wiesbergbahn, w23362767 StartBahn, w23362775 DreiSeenBahn, w23362778 HoheMutBahn, w37126033 KaiserBahn, w823527287 GaisKogelBahn
   - periode: 2026-06-20–2026-09-20  · „Samstag, 20.6.2026 bis Sonntag, 20.9.2026“ (https://www.kuehtai.info/)
   - periode: 2026-11-27–2027-04-11  · „Die Bergbahnen Kühtai sind ab Freitag, 27.11.26, in Betrieb und haben bis Sonntag, 11.04.2“ (https://www.kuehtai.info/winter/skipass-preise/)
-  - zeiten:  10:30–17:00 · „Öffnungszeiten Graf Ferdinand Haus: täglich geöffnet von 10:30 bis 17:00 Uhr“ (https://www.kuehtai.info/winter/abseits-der-pisten/rodeln/)
 - **axamer-lizum.at** – Bahnen: r6002375 Olympiabahn, w1064844583 Hoadlbahn, w144280300 Pleisen, w1526166177 Hoadlbahn, w24568282 Karleiten, w25298607 Birgitzköpfl, w648743960 Olympiabahn
   - zeiten:  08:30–16:00 · „08:30 bis 16:00 Uhr“ (https://www.axamer-lizum.at/winter)
   - zeiten:  08:30–16:00 · „08:30 bis 16:00 Uhr“ (https://www.axamer-lizum.at/winter)
+  - periode: 2026-12-12–2027-03-17  · „Der Skitourengeherabend findet ab dem 12. Dezember (bis zum 17. März) statt! Bis dahin wer“ (https://www.axamer-lizum.at/winter/skitouren)
   - periode: 2026-12-19–2026-12-20  · „Merk dir die Termine: die Safety Shredders Freeride Days vom 19. bis 20.12., Snowboard Beg“ (https://www.axamer-lizum.at/winter/freeride)
   - periode: 2026-12-19–2026-12-22  · „Merk dir die Termine: die Safety Shredders Freeride Days vom 19. bis 20.12., Snowboard Beg“ (https://www.axamer-lizum.at/winter/freeride)
-  - periode: 2026-12-20–2027-03-21  · „ALTA STAGIONEDal 20.12.26 al 21.03.27“ (https://www.axamer-lizum.at/it/inverno/tarife)
 - **kaunertaler-gletscher.at** – Bahnen: w1526165266 Ochsenalmbahn 1, w44800656 Ochsenalmbahn 2, w60522832 Sattelbodenbahn, w60522834 Fendels-Ried-Bahn, w60925598 Karlesjochbahn, w740374955 Falginjochbahn, w954007493 Weißseejochbahn
   - periode: 2026-12-18–2027-03-28  · „18 DEZ 2026 bis 28 MAR 2027 09:00 bis 16:00 Uhr“ (https://www.kaunertaler-gletscher.at/bergbahnen-fendels/service-und-info/betriebszeiten.html)
   - periode: 2026-10-29–2026-10-29  · „Aktualisiert am 29.10.2026 um 07:21“ (https://www.kaunertaler-gletscher.at/bergbahnen-fendels/service-und-info/betriebszeiten.html)
   - zeiten:  07:00–17:00 · „Der Ausflugtstipp Kaunertaler Gletscherstraße ist täglich ganzjährig von 07.00 bis 17.00 U“ (https://www.kaunertaler-gletscher.at/kaunertaler-gletscher/service-und-infos/betriebszeiten.html)
-  - periode: 2026-11-14–2026-11-14  · „Aktualisiert am 14.11.2026 um 08:30“ (https://www.kaunertaler-gletscher.at/kaunertaler-gletscher/service-und-infos/betriebszeiten.html)
+  - periode: 2026-11-28–2026-11-28  · „Aktualisiert am 28.11.2026 um 11:50“ (https://www.kaunertaler-gletscher.at/kaunertaler-gletscher/service-und-infos/betriebszeiten.html)
   - periode: 2027-06-20–2027-10-10  · „Von Ende Juni bis Anfang Oktober kannst Du dem Sommerberg Fendels einen erlebnisreichen Be“ (https://www.kaunertaler-gletscher.at/bergbahnen-fendels/sommerberg-fendels/sommerberg-fendels.html)
 - **golm.at** – Bahnen: w30183747 Golmerbahn 1, w48309995 Golmerbahn 2, w48309997 Golmerbahn 3, w8283966 Hüttenkopfbahn, w8283967 Sesselbahn Matschwitz, w8310649 Rätikonbahn, w98506582 Außergolmbahn
   - zeiten:  09:30–17:00 · „jeweils von 09:30 - 17:00 Uhr“ (https://www.golm.at/de/preise-service/oeffnungszeiten)
@@ -323,10 +327,10 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2021-04-06–2021-04-06  · „Nach intensiven Vorbereitungsarbeiten begannen die Seilbahnspezialisten der innerschweizer“ (https://www.biel-kinzigag.ch/informationen/archiv/technische-sanierung-lsb-biel-kinzig-2021/)
 - **plose.org** – Bahnen: w103429372 Rossalm, w1082102039 Plosebahn II, w1082102040 Plosebahn I, w48468606 Rifugio Cai, w48468610 Schönbodenbahn, w48468616 Pfannspitz, w50061557 Palmschoß
   - periode: 2026-05-23–2026-11-01  · „Sommersaison: 23.05. – 01.11.2026“ (https://www.plose.org/)
+  - zeiten:  11:30–22:00 · „Pizza: 11.30-14.30 Uhr & 17.00-22.00 Uhr“ (https://www.plose.org/)
   - periode: 2027-05-26–2027-11-01  · „Die Bergbahnen sind vom 26. Mai bis 1. November 2027 geöffnet. Sie bringen euch bis auf 2.“ (https://www.plose.org/sommer-plose/oeffnungszeiten-preise.html)
   - periode: 2027-05-23–2027-09-06  · „23.05. - 06.09.“ (https://www.plose.org/sommer-plose/oeffnungszeiten-preise.html)
   - periode: 2027-09-07–2027-11-01  · „07.09. - 01.11.“ (https://www.plose.org/sommer-plose/oeffnungszeiten-preise.html)
-  - periode: 2026-12-05–2027-04-04  · „Das Skigebiet ist vom 5. Dezember 2026 bis zum 04. April 2027 geöffnet.“ (https://www.plose.org/winter-plose/oeffnungszeiten-preise.html)
 - **hochkar.com** – Bahnen: w15943687 Großes Kar, w15943690 Draxlerloch, w15943691 Hochkarbahn, w15943692 Häsing, w15943694 Almlift, w15943696 Leckerplan
   - periode: 2026-12-04–2027-04-04  · „04.12.2026 bis 04.04.2027“ (https://www.hochkar.com/betriebszeiten)
   - periode: 2026-05-23–2026-06-28  · „23. Mai – 28. Juni 2026“ (https://www.hochkar.com/betriebszeiten)
@@ -338,6 +342,12 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2026-12-04–2026-12-24  · „Vorsaison: 04.12.2026 – 24.12.2026“ (https://www.kreischberg.at/tickets-preise/infos-stichtage/)
   - periode: 2026-12-25–2027-03-15  · „Hauptsaison: 25.12.2026 – 15.03.2027“ (https://www.kreischberg.at/tickets-preise/infos-stichtage/)
   - periode: 2027-03-16–2027-03-29  · „Nachsaison: 16.03.2027 – 29.03.2027“ (https://www.kreischberg.at/tickets-preise/infos-stichtage/)
+- **alpbachtal.at** – Bahnen: w35334503 Wiedersbergerhornbahn (Sektion I), w36014829 Reitherkogelbahn, w38216160 Schatzbergbahn II, w38216389 Schatzbergbahn I, w50594393 Pöglbahn, w50594396 Wiedersbergerhornbahn (Sektion II)
+  - zeiten:  08:00–12:00 · „08:00 - 12:00 Uhr“ (https://www.alpbachtal.at/de)
+  - periode: 2026-12-14–2027-03-22  · „Zeitraum: 14.12.2026 - 22.03.2027 (Außer: 18. & 25.01.2027)“ (https://www.alpbachtal.at/de/urlaub-planen-und-buchen/alpbachtal-card/alpbachtal-card-winter)
+  - periode: 2026-12-07–2027-03-08  · „Zeitraum: jeden Montag, 07.12.2026–08.03.2027“ (https://www.alpbachtal.at/de/urlaub-planen-und-buchen/alpbachtal-card/alpbachtal-card-winter)
+  - periode: 2026-11-04–2027-04-28  · „Zeitraum: 04.11.2026 - 28.04.2027“ (https://www.alpbachtal.at/de/urlaub-planen-und-buchen/alpbachtal-card/alpbachtal-card-winter)
+  - zeiten:  08:00–12:00 · „08:00 - 12:00 Uhr“ (https://www.alpbachtal.at/de/info-und-service/nachhaltigkeit-im-alpbachtal)
 - **lienzer-bergbahnen.at** – Bahnen: w19803223 Wartschenbrunn, w19803224 Faschingalm, w19844106 Hochstein 2, w19844107 Schlossbergbahn, w3998668 Zettersfeldbahn, w3998672 Steinermandl
   - periode: 2026-12-05–2027-03-29  · „05.12.2026 bis 29.03.2027“ (https://www.lienzer-bergbahnen.at/)
   - periode: 2026-12-05–2027-03-29  · „05.12.2026 bis 29.03.2027“ (https://www.lienzer-bergbahnen.at/)
@@ -350,12 +360,16 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - revision: 2026-04-25–2026-11-01  · „25.04.2026 – 01.11.2026“ (https://nordkette.com/anlagen-fahrplan/)
   - periode: 2026-11-02–2026-11-19  · „02.11.2026 – 19.11.2026“ (https://nordkette.com/anlagen-fahrplan/)
   - revision: 2026-11-20–2027-04-25  · „20.11.2026 - 25.04.2027“ (https://nordkette.com/anlagen-fahrplan/)
+- **soerenberg.ch** – Bahnen: r1335549 Zug 475: Brienz => Rothorn, w48554861 , w48554862 Sessellift Sörenbergplatz-Steinetli, w48923363 Luftseilbahn Sörenberg-Brienzer Rothorn, w49023748 Gondelbahn Rossweid, w80185902 Eisee - Brienzer Rothorn
+  - periode: 2026-12-05–2026-12-08  · „5. – 8. Dezember 2026“ (https://www.soerenberg.ch/de)
+  - periode: 2026-12-05–2026-12-08  · „Wir freuen uns, Ihnen mitteilen zu können, dass wir das Skigebiet Rothorn/Eisee vom 5. bis“ (https://www.soerenberg.ch/de/infos-service/bergbahnen/betriebszeiten)
+  - periode: 2026-12-05–2026-12-08  · „Wir freuen uns, Ihnen mitteilen zu können, dass wir das Skigebiet Rothorn/Eisee vom 5. bis“ (https://www.soerenberg.ch/de/infos-service/bergbahnen/pistenplan)
 - **melchsee-frutt.ch** – Bahnen: w23154725 Cheselen, w23154726 Jäst, w23154727 Bettenalp, w23154730 Distelboden - Bonistock, w23154731 Erzegg, w26974485 Stöckalp - Melchsee-Frutt
-  - periode: 2026-06-13–2026-10-18  · „Sommer: 13.06.2026 bis 18.10.2026“ (https://frutt.ch/winter)
-  - periode: 2026-06-13–2026-10-18  · „Sommersaison: 13.06.2026 bis 18.10.2026“ (https://frutt.ch/sommer/planen-buchen/oeffnungszeiten-sommer-2026)
-  - periode: 2026-10-24–2026-10-24  · „Nachsaison Wochenendbetrieb: 24.10. / 25.10. / 31.10. / 01.11.“ (https://frutt.ch/sommer/planen-buchen/oeffnungszeiten-sommer-2026)
-  - periode: 2026-10-25–2026-10-25  · „Nachsaison Wochenendbetrieb: 24.10. / 25.10. / 31.10. / 01.11.“ (https://frutt.ch/sommer/planen-buchen/oeffnungszeiten-sommer-2026)
-  - periode: 2026-10-31–2026-10-31  · „Nachsaison Wochenendbetrieb: 24.10. / 25.10. / 31.10. / 01.11.“ (https://frutt.ch/sommer/planen-buchen/oeffnungszeiten-sommer-2026)
+  - periode: 2026-12-05–2026-12-08  · „Vorsaisonbetrieb vom 5.- 8. Dezember 2026. Durchgehender Betrieb ab 12. Dezember 2026.“ (https://frutt.ch/winter)
+  - periode: 2026-12-12–2026-12-12  · „Vorsaisonbetrieb vom 5.- 8. Dezember 2026. Durchgehender Betrieb ab 12. Dezember 2026.“ (https://frutt.ch/winter)
+  - periode: 2027-06-12–2027-10-17  · „Sommer: 12.06.2027 bis 17.10.2027“ (https://frutt.ch/winter)
+  - periode: 2026-12-05–2026-12-08  · „Vorsaisonbetrieb vom 5.- 8. Dezember 2026. Durchgehender Betrieb ab 12. Dezember 2026.“ (https://frutt.ch/planen-buchen/tarife-preise)
+  - periode: 2026-12-12–2026-12-12  · „Vorsaisonbetrieb vom 5.- 8. Dezember 2026. Durchgehender Betrieb ab 12. Dezember 2026.“ (https://frutt.ch/planen-buchen/tarife-preise)
 - **hoch-ybrig.ch** – Bahnen: w22995262 TRI-Line Weglosen-Seebli, w22995264 Sesselbahn Hesisbol, w22995265 Sesselbahn Spirstock, w22995266 Sesselbahn Laucheren, w26800391 Sesselbahn Sternen, w308686014 Sesselbahn Laucherenstöckli
   - periode: 2026-07-04–2026-10-18  · „Sommersaison vom 04. Juli bis 18. Oktober 2026“ (https://www.hoch-ybrig.ch/sommer/gebiet/betriebszeiten-anlagen/)
   - periode: 2026-07-04–2026-10-18  · „Sommersaison vom 04. Juli bis 18. Oktober 2026“ (https://www.hoch-ybrig.ch/sommer/gebiet/geoeffnete-anlagen/)
@@ -364,10 +378,16 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2026-02-02–2026-02-02  · „2.2. Verlust oder Diebstahl“ (https://www.hoch-ybrig.ch/fileadmin/Dateien/Sommer/Tarife/HPPreiseSO2026_01.pdf)
 - **ahrntal.com** – Bahnen: w29202499 Speikboden, w29202500 Seenock, w29202662 Sonnklar, w50650081 Alm-Express, w51046043 Pichler, w93842867 Bernhard Glück
   - periode: 2026-12-12–2026-12-13  · „12. - 13.12.2026“ (https://www.ahrntal.com/de/urlaub-im-ahrntal.html)
-  - periode: 2026-12-19–2026-12-20  · „19. - 20.12.2026“ (https://www.ahrntal.com/de/urlaub-im-ahrntal.html)
   - periode: 2026-11-28–2026-11-29  · „28.–29.11. | 05.–08.12. | 12.–13.12. | 19.–20.12. | 26.–27.12.2026“ (https://www.ahrntal.com/de/urlaub-im-ahrntal.html)
   - periode: 2026-12-05–2026-12-08  · „28.–29.11. | 05.–08.12. | 12.–13.12. | 19.–20.12. | 26.–27.12.2026“ (https://www.ahrntal.com/de/urlaub-im-ahrntal.html)
   - periode: 2026-12-12–2026-12-13  · „28.–29.11. | 05.–08.12. | 12.–13.12. | 19.–20.12. | 26.–27.12.2026“ (https://www.ahrntal.com/de/urlaub-im-ahrntal.html)
+  - periode: 2026-12-19–2026-12-20  · „28.–29.11. | 05.–08.12. | 12.–13.12. | 19.–20.12. | 26.–27.12.2026“ (https://www.ahrntal.com/de/urlaub-im-ahrntal.html)
+- **5schaetze.at** – Bahnen: w1472448623 St. Wolfgang – Schafbergspitze, w25630232 SBB: Schafbergspitze => St. Wolfgang, w25630229 SBB: Schafbergspitze => St. Wolfgang, w262671502 St. Wolfgang – Schafbergspitze, w58379420 Festungsbahn
+  - periode: 2026-11-20–2026-12-20  · „20. November - 20. Dezember 2026 (MI-SO) Hier finden Sie den Fahrplan“ (https://www.5schaetze.at/de/wolfgangseeschifffahrt/preise-und-fahrplan.html)
+  - periode: 2026-12-26–2027-01-03  · „26. Dezember 2026 - 03. Jänner 2027 (täglich) Hier finden Sie den Fahrplan“ (https://www.5schaetze.at/de/wolfgangseeschifffahrt/preise-und-fahrplan.html)
+  - periode: 2026-11-20–2026-12-20  · „ADVENT : 20. November – 20. Dezember 202 6 (Mittwoch – Sonntag) Sowie 7. Und 8. Dezember 2“ (https://www.5schaetze.at/content/dam/tourism/downloads/fahrpl%C3%A4ne/2026/wss/de/2026_Fahrplan_WolfgangseeSchifffahrt_Advent.pdf)
+  - periode: 2026-12-06–2026-12-06  · „6. Dezember 202 6 – 03. Jänner 202 7 (bei Eisfreiheit des Sees)“ (https://www.5schaetze.at/content/dam/tourism/downloads/fahrpl%C3%A4ne/2026/wss/de/2026_Fahrplan_WolfgangseeSchifffahrt_Weihnachten%20und%20Silvester.pdf)
+  - zeiten:  10:00–16:00 · „Samstag und Sonntag: 10.00 - 16.00 Uhr“ (https://www.5schaetze.at/de/wasserspiegel/oeffnungszeiten.html)
 - **hochficht.at** – Bahnen: w1525596204 Reischlbergbahn I, w253084640 Zwieselbergbahn, w30078716 Hochfichtbahn, w30078725 Schwarzenbergbahn, w96995804 Reischlbergbahn II
   - periode: 2024-06-02–2024-10-20  · „im Chalet / 02.06.2024 - 20.10.2024“ (https://skisport.com/hochficht/de/sommer)
   - periode: 2024-05-24–2024-07-07  · „24.05.2024 - 07.07.2024“ (https://skisport.com/hochficht/de/sommer)
@@ -384,23 +404,20 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2027-02-14–2027-03-12  · „14.02.2027 - 12.03.2027“ (https://www.skialm-lofer.com/de/informationen/betriebszeiten)
   - periode: 2026-12-27–2027-01-06  · „27.12.2026 - 06.01.2027“ (https://www.skialm-lofer.com/de/informationen/betriebszeiten)
 - **dietauplitz.com** – Bahnen: w24530719 Bergbahn Tauplitz I, w24612514 Schneiderkogel, w24613901 Lawinenstein, w24613909 Bergbahn Tauplitz II, w98365863 Mitterstein
-  - periode: 2025-11-29–2025-11-29  · „Wir starten am 29. November 2025 in die neue Saison: Schwung für Schwung der reinste Genus“ (https://www.dietauplitz.com/)
-  - periode: 2026-11-28–2027-04-04  · „28. Nov. 2026 bis 4. April 2027, täglich 9.00 bis 16.00 Uhr“ (https://www.dietauplitz.com/)
-  - periode: 2026-11-28–2027-04-04  · „28. Nov. 2026 bis 4. April 2027, täglich 9.00 bis 16.00 Uhr“ (https://www.dietauplitz.com/de/preise/skipasspreise.php)
-  - periode: 2026-11-28–2027-04-04  · „28. Nov. 2026 bis 4. April 2027, täglich 9.00 bis 16.00 Uhr“ (https://www.dietauplitz.com/de/preise/skipasspreise-kopie.php)
+  - periode: 2026-11-27–2026-11-27  · „Wir starten am 27. November 2026 in die neue Saison: Schwung für Schwung der reinste Genus“ (https://www.dietauplitz.com/)
+  - periode: 2026-11-27–2027-04-04  · „27. Nov. 2026 bis 4. April 2027, täglich 9.00 bis 16.00 Uhr“ (https://www.dietauplitz.com/)
+  - periode: 2026-11-27–2027-04-04  · „27. Nov. 2026 bis 4. April 2027, täglich 9.00 bis 16.00 Uhr“ (https://www.dietauplitz.com/de/preise/skipasspreise.php)
+  - periode: 2026-11-27–2027-04-04  · „27. Nov. 2026 bis 4. April 2027, täglich 9.00 bis 16.00 Uhr“ (https://www.dietauplitz.com/de/preise/skipasspreise-kopie.php)
   - periode: 2027-06-26–2027-09-12  · „Von 26. Juni bis 12. September 2027 fahren wir bei gutem Wanderwetter täglich – jeweils vo“ (https://www.dietauplitz.com/de/sommer/betriebszeiten.php)
 - **galtuer.com** – Bahnen: w1572410591 Kopsseebahn, w23109097 Ballunspitzbahn, w23109116 Alpkogelbahn, w23109126 Birkhahnbahn, w409026949 Breitspitzbahn
-  - periode: 2026-12-19–2027-04-11  · „Hauptsaison: 19.12.2026 bis 11.04.2027“ (https://www.galtuer.com/de/winter/betriebszeiten-preise/skipasspreise-silvapark)
-  - periode: 2026-12-04–2026-12-18  · „Nebensaison: 04.12.2026 bis 18.12.2026“ (https://www.galtuer.com/de/winter/betriebszeiten-preise/skipasspreise-silvapark)
-  - periode: 2026-12-04–2026-12-19  · „4. – 19. Dezember 2026“ (https://www.galtuer.com/de/winter/betriebszeiten-preise/friends-of-galtuer)
-  - periode: 2027-01-09–2027-01-23  · „9. – 23. Jänner 2027“ (https://www.galtuer.com/de/winter/betriebszeiten-preise/tiefschnee-special)
-  - periode: 2027-01-09–2027-01-23  · „Vom 9. bis 23. Januar 2027 heißt es: Tief durchatmen, Skier anschnallen und eintauchen ins“ (https://www.galtuer.com/de/winter/betriebszeiten-preise/tiefschnee-special)
+  - periode: 2026-12-19–2027-04-11  · „Hauptsaison: 19.12.2026 bis 11.04.2027“ (https://www.galtuer.com/de/tickets-preise/betriebszeiten-preise)
+  - periode: 2026-12-04–2026-12-18  · „Nebensaison: 04.12.2026 bis 18.12.2026“ (https://www.galtuer.com/de/tickets-preise/betriebszeiten-preise)
+  - periode: 2026-12-19–2027-04-11  · „Hauptsaison: 19.12.2026 bis 11.04.2027“ (https://www.galtuer.com/de/bergbahnen-galtuer/winter/skipasspreise-silvapark)
+  - periode: 2026-12-04–2026-12-18  · „Nebensaison: 04.12.2026 bis 18.12.2026“ (https://www.galtuer.com/de/bergbahnen-galtuer/winter/skipasspreise-silvapark)
 - **hochpustertal-ski.at** – Bahnen: w105556596 Ausservillgraten, w1527662909 Thurntaler II, w26600291 Thurntaler I, w52923476 Sesselbahn Gadein, w52929802 Thurntaler
   - periode: 2026-12-05–2027-03-29  · „05.12.2026 – 29.03.2027“ (https://www.hochpustertal-ski.at/)
   - periode: 2026-12-25–2027-03-13  · „25.12.2026 bis 13.03.2027“ (https://www.hochpustertal-ski.at/preise/skipass-preise)
 - **spieljochbahn.at** – Bahnen: w376163743 Panoramabahn Geols, w89701444 Spieljochbahn I, w89701446 Spieljochbahn II, w89864112 Arzjochsesselbahn, w89864113 Onkeljochsesselbahn
-  - periode: 2026-11-10–2026-11-20  · „10.–20. November 2026“ (https://www.spieljochbahn.at/)
-  - periode: 2026-11-23–2026-11-30  · „23.–30. November 2026“ (https://www.spieljochbahn.at/)
   - periode: 2026-05-23–2026-10-26  · „23. Mai 2026 bis 26. Oktober 2026, täglich von 09:00 bis 16:30 Uhr bzw. bis 17:00 Uhr.“ (https://www.spieljochbahn.at/sommer/)
 - **sonnenkopf.com** – Bahnen: w49852972 Obermoosbahn, w49852981 Obermuribahn, w49852985 Riedkopfbahn, w49852992 Glattingratbahn, w49852997 Sonnenkopfbahn
   - periode: 2026-11-27–2026-12-10  · „27.11. bis 10.12.2026 – 09:00 bis 17:00 Uhr“ (https://sonnenkopf.com/de/)
@@ -411,9 +428,9 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 - **mellau.com** – Bahnen: w27122726 Mellaubahn, w39000265 Wildgunten, w39000266 Suttis, w46733745 Gipfelbahn, w49224212 Roßstelle
   - zeiten:  08:30–12:00 · „08.30 – 12.00 Uhr“ (https://www.mellau.com/)
   - zeiten:  08:30–12:00 · „08.30 – 12.00 Uhr“ (https://www.mellau.com/aktivitaet/ortsbus-mellau-dorfblitz-fahrplan-mobilitaet-im-bregenzerwald/)
+  - zeiten:  08:30–12:00 · „08.30 – 12.00 Uhr“ (https://www.mellau.com/winter-abseits-der-piste/)
   - zeiten:  08:30–12:00 · „08.30 – 12.00 Uhr“ (https://www.mellau.com/poi/marios-autoservice-mellau/)
   - periode: 2027-05-29–2027-05-29  · „ab 29. Mai durchgehend bis 8. November und 14./15. November“ (https://www.mellau.com/poi/seilbahn-bezau/)
-  - periode: 2026-11-08–2026-11-08  · „ab 29. Mai durchgehend bis 8. November und 14./15. November“ (https://www.mellau.com/poi/seilbahn-bezau/)
 - **corvatsch.ch** – Bahnen: w118282687 Surlej-Murtèl, w29174917 Alp Surlej, w29174922 Mandras, w29183922 Murtèl-Corvatsch, w29183929 Giand' Alva
   - periode: 2026-10-17–2026-11-15  · „*17.10.2026–15.11.2026“ (https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/betriebszeiten)
   - periode: 2026-12-19–2027-02-12  · „19.12.2026–12.02.2027“ (https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/betriebszeiten)
@@ -421,12 +438,18 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - revision: 2027-10-24–2027-11-15  · „*Skibetrieb 24. Oktober bis 15. November: Mittwoch/Samstag/Sonntag (an allen anderen Tagen“ (https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/betriebszeiten)
   - periode: 2027-05-03–2027-06-18  · „Letzte Talfahrt: 03.05. – 18.06.2027“ (https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/betriebszeiten)
 - **bannalp.ch** – Bahnen: w173321438 Luftseilbahn Fell-Chrüzhütte, w292300750 Luftseilbahn Post-Schmidsboden, w292300752 Luftseilbahn Post-Haldiwald, w308794551 Luftseilbahn Fell-Spis, w64260600 Luftseilbahn Fellboden-Bannalpsee
-  - revision: 2026-11-21–2026-11-22  · „++Die Bahn wird am kommenden Wochenende, 21.-22.11. NICHT in Betrieb sein ++ Seilbahn bis “ (https://www.bannalp.ch/winter)
-  - revision: 2026-11-21–2026-11-22  · „++Die Bahn wird am kommenden Wochenende, 21.-22.11. NICHT in Betrieb sein ++ Seilbahn bis “ (https://www.bannalp.ch/winter)
+  - revision: 2026-11-28–2026-11-29  · „++Die Bahn wird am kommenden Wochenende, 28.-29.11. in Betrieb sein ++ Seilbahn bis 4. Dez“ (https://www.bannalp.ch/winter)
+  - revision: 2026-11-28–2026-11-29  · „++Die Bahn wird am kommenden Wochenende, 28.-29.11. in Betrieb sein ++ Seilbahn bis 4. Dez“ (https://www.bannalp.ch/winter)
 - **waldibahn.ch** – Bahnen: w330451995 Luftseilbahn Emmetten-Eggeli, w38774625 Luftseilbahn Waldi-Chalthütte, w49997114 Aengi, w49997121 Chälen, w92316368 Klewenstock
   - periode: 2026-10-19–2026-10-19  · „Der Herbstservice findet am 19.10.2026 von 08:00 Uhr bis 17:30 Uhr statt. In dieser Zeit i“ (https://www.waldibahn.ch/)
   - periode: 2026-10-19–2026-10-19  · „Der Herbstservice findet am 19.10.2026 von 08:00 Uhr bis 17:30 Uhr statt. In dieser Zeit d“ (https://www.waldibahn.ch/mitteilungen/herbstservice)
   - periode: 2026-10-19–2026-10-19  · „Der Herbstservice findet am 19.10.2026 von 08:00 Uhr bis 17:30 Uhr statt. In dieser Zeit d“ (https://waldibahn.ch/mitteilungen/herbstservice)
+- **stoos.ch** – Bahnen: r8634022 Standseilbahn Schwyz -> Stoos, w4766408 Luftseilbahn Morschach-Stoos, w4766409 Sesselbahn Stoos-Mettlen, w4766410 Sesselbahn Mettlen-Fronalpstock, w48368945 Sesselbahn Brunnerboden-Klingenstock
+  - zeiten:  08:30–16:30 · „SOS: Tel. +41 (0)41 818 08 61 (08:30 - 16:30 Uhr) / 144 (Rettungsdienst nachts)“ (https://www.stoos.ch/de/)
+  - zeiten:  08:30–16:30 · „SOS: Tel. +41 (0)41 818 08 61 (08:30 - 16:30 Uhr) / 144 (Rettungsdienst nachts)“ (https://www.stoos.ch/de/pages/preise-jahreskarten-saisonkarten-sommer)
+  - zeiten:  08:30–16:30 · „SOS: Tel. +41 (0)41 818 08 61 (08:30 - 16:30 Uhr) / 144 (Rettungsdienst nachts)“ (https://www.stoos.ch/de/pages/fahrplan)
+  - zeiten:  08:30–16:30 · „SOS: Tel. +41 (0)41 818 08 61 (08:30 - 16:30 Uhr) / 144 (Rettungsdienst nachts)“ (https://www.stoos.ch/de/pages/sesselbahnen-stoos-fronalpstock)
+  - zeiten:  08:30–16:30 · „SOS: Tel. +41 (0)41 818 08 61 (08:30 - 16:30 Uhr) / 144 (Rettungsdienst nachts)“ (https://www.stoos.ch/de/service-providers/stoosbahnen)
 - **anzere.ch** – Bahnen: w1421591700 Les Grillesses - Le Bâté "Malo Express", w28830354 Les Rousses - Le Bâté, w333358242 Grillesses - Conches, w834713994 Les Luys - Pas de Maimbré, w26584935 Anzère - Intermédiaire - Pas de Maimbré
   - zeiten:  08:45–16:00 · „Die Gondel und Lifte sind durchgehend von 8.45 bis 16.00 Uhr. Wir öffnen in Abhängigkeit v“ (https://www.anzere.ch/de/saisonzeiten-preise-winteroffnungszeiten-2066)
   - zeiten:  08:45–16:00 · „Durchgehend von 8.45 bis 16.00 Uhr.“ (https://www.anzere.ch/de/saisonzeiten-preise-winteroffnungszeiten-2066)
@@ -435,21 +458,21 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 - **aletscharena.ch** – Bahnen: w23364268 Bettmeralp - Bettmerhorn, w27952796 Schräglift Alpmatten, w29330953 Bettmeralp-Schönbiel, w29330954 Wurzenbord, w29330959 Blausee
   - revision: 2026-11-23–2026-12-11  · „Revisionsahrplan 23.11. - 11.12.26“ (https://www.aletscharena.ch/planen-buchen/anreise-mobilitaet/fahrplan-betriebszeiten)
   - revision: 2026-11-23–2026-12-10  · „Revisionsfahrplan 23.11. - 10.12.26“ (https://www.aletscharena.ch/planen-buchen/anreise-mobilitaet/fahrplan-betriebszeiten)
-  - revision: 2026-10-26–2026-12-04  · „Revisionsfahrplan 26.10. - 04.12.26“ (https://www.aletscharena.ch/planen-buchen/anreise-mobilitaet/fahrplan-betriebszeiten)
+  - revision: 2026-12-14–2026-12-18  · „Revisionsfahrplan 14.12. - 18.12.26“ (https://www.aletscharena.ch/planen-buchen/anreise-mobilitaet/fahrplan-betriebszeiten)
+  - revision: 2026-10-26–2026-12-03  · „Revisionsfahrplan 26.10. - 03.12.26“ (https://www.aletscharena.ch/planen-buchen/anreise-mobilitaet/fahrplan-betriebszeiten)
   - periode: 2026-12-05–2027-04-03  · „5. Dezember 2026 bis 3. April 2027“ (https://www.aletscharena.ch/planen-buchen/anreise-mobilitaet/fahrplan-betriebszeiten)
-  - periode: 2027-12-08–2028-04-17  · „8. Dezember 2027 bis 17. April 2028“ (https://www.aletscharena.ch/planen-buchen/anreise-mobilitaet/fahrplan-betriebszeiten)
 - **sudelfeld.de** – Bahnen: w30054118 Schwebelift Bayrischzell, w30054119 Kitzlahner-4er-Sesselbahn, w19802581 6er-Sessel-Waldkopfbahn, w329337334 Schöngrat-3er-Sesselbahn, w543889359 Sudelfeldkopf 8er-Sessel
+  - periode: 2026-12-12–2026-12-12  · „Achtung! Skibus Bayrischzell erst ab dem 12.12.26 in Betrieb!“ (https://www.sudelfeld.de/)
   - zeiten:  08:30–16:30 · „08:30 bis 16:30 Uhr“ (https://www.sudelfeld.de/)
   - zeiten:  08:30–16:30 · „Bei Skibetrieb sind die Anlagen täglich von 8:30 bis 16:30 Uhr geöffnet.“ (https://www.sudelfeld.de/betriebszeiten/)
   - zeiten:  08:30–16:30 · „Öffnungszeiten bei Skibetrieb: Täglich 8.30 – 16.30 Uhr“ (https://www.sudelfeld.de/betriebszeiten/)
   - zeiten:  08:30–16:30 · „Öffnungszeiten bei Skibetrieb: Täglich 8.30 – 16.30 Uhr“ (https://www.sudelfeld.de/deutsche-seilbahnen-zahlen-daten-fakten/)
-  - zeiten:  08:30–12:00 · „Mo-Fr 8.30-12 Uhr u. 14.30-18 Uhr“ (https://www.sudelfeld.de/30-stunden-aus-der-saison/)
 - **merano-suedtirol.it** – Bahnen: w1306997571 Schwemmeregg, w33682623 Breiteben, w33684003 Mutegg, w33684016 Schwemmalmbahn, w35824506 Meran–Dorf Tirol
   - periode: 2026-11-27–2026-11-29  · „"Tiroler Schlossadvent" 27.11. - 29.11. und 05.12. - 08.12.2026 auf Schloss Tirol“ (https://www.merano-suedtirol.it/de/dorf-tirol.html)
   - periode: 2026-12-05–2026-12-08  · „"Tiroler Schlossadvent" 27.11. - 29.11. und 05.12. - 08.12.2026 auf Schloss Tirol“ (https://www.merano-suedtirol.it/de/dorf-tirol.html)
+  - periode: 2026-11-28–2027-02-01  · „📅 Dal 28.11.2026 al 01.02.2027“ (https://www.merano-suedtirol.it/de/dorf-tirol.html)
   - periode: 2026-11-27–2026-11-29  · „📅 27.11. – 29.11. e 05.12. – 08.12.“ (https://www.merano-suedtirol.it/de/dorf-tirol.html)
   - periode: 2026-12-05–2026-12-08  · „📅 27.11. – 29.11. e 05.12. – 08.12.“ (https://www.merano-suedtirol.it/de/dorf-tirol.html)
-  - periode: 2026-11-27–2026-11-29  · „27.11. - 29.11.2026 & 05.12. - 08.12.2026“ (https://www.merano-suedtirol.it/de/dorf-tirol.html)
 - **skiworldahrntal.it** – Bahnen: w29202499 Speikboden, w29202500 Seenock, w29202662 Sonnklar, w50650081 Alm-Express, w93842867 Bernhard Glück
   - periode: 2026-12-04–2027-04-04  · „04.12.2026 – 04.04.2027“ (https://www.skiworldahrntal.it/de/winter/information/preise-tickets/winterpreise-2026-2027/)
   - periode: 2026-12-04–2027-04-04  · „04.12.2026 – 04.04.2027“ (https://www.skiworldahrntal.it/de/sommer/information/preise-tickets/sommerpreise-2026/supercard-ahrntal/)
@@ -462,6 +485,12 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2026-05-14–2026-05-17  · „DO 14.05. - So 17.05.2026“ (https://www.bergbahnen-werfenweng.com/sommer/zeiten-preise/saison-betriebszeiten)
   - periode: 2026-05-23–2026-05-25  · „SA 23.05. - Mo 25.05.2026“ (https://www.bergbahnen-werfenweng.com/sommer/zeiten-preise/saison-betriebszeiten)
   - periode: 2026-05-30–2026-05-31  · „SA 30.05. - SO 31.05.2026“ (https://www.bergbahnen-werfenweng.com/sommer/zeiten-preise/saison-betriebszeiten)
+- **stuhleck.at** – Bahnen: w28939200 Stuhleckbahn, w28939202 Steinbachalmbahn, w28939676 Weißenelfbahn, w28939779 Promibahn
+  - periode: 2026-12-05–2026-12-05  · „Folgende Bahnen werdenh geöffnet sein: 1) Stuhleckbahn inkl. Abfahrt bis zur Mittelstation“ (https://www.stuhleck.at/de/infos/bestimmungen/tarifbestimmungen)
+  - periode: 2027-03-29–2027-03-29  · „Letzter Betriebstag in der Saison 2026/27: 29. März 2027“ (https://www.stuhleck.at/de/skiregion/aktuell/betriebszeiten)
+  - periode: 2026-12-05–2026-12-05  · „Folgende Bahnen werdenh geöffnet sein: 1) Stuhleckbahn inkl. Abfahrt bis zur Mittelstation“ (https://www.stuhleck.at/de/tickets/specialtickets/schulklassentickets?tlb-category=3&tlb-subcategory=34)
+  - periode: 2026-12-05–2026-12-05  · „Folgende Bahnen werdenh geöffnet sein: 1) Stuhleckbahn inkl. Abfahrt bis zur Mittelstation“ (https://www.stuhleck.at/de/tickets/tagestickets)
+  - periode: 2026-12-05–2026-12-05  · „Folgende Bahnen werdenh geöffnet sein: 1) Stuhleckbahn inkl. Abfahrt bis zur Mittelstation“ (https://www.stuhleck.at/de/tickets/specialtickets)
 - **kappl.com** – Bahnen: w137308253 Diasbahn, w137310223 Alblittbahn, w137317970 Gongallbahn, w137320924 Alblittkopfbahn
   - periode: 2027-06-18–2027-10-03  · „Sommerbetrieb vom 18. Juni bis 3. Oktober 2027“ (https://www.kappl-see.com/de/tickets-preise/sommer-tickets)
   - periode: 2027-06-18–2027-10-03  · „Die Medrigjochbahn fährt von 18. Juni bis 3. Oktober 2027 täglich von 08:30 bis 17:00 Uhr.“ (https://www.kappl-see.com/de/tickets-preise/sommer-tickets)
@@ -474,10 +503,7 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2026-12-18–2027-03-14  · „18.12. - 14.03.2027“ (https://www.venet.at/bergbahnen-venet-zams/venet-bergbahnen/)
 - **stjakob-ski.at** – Bahnen: w1093547509 Leppleskofelbahn, w27161246 Brunnalmbahn, w30277982 Mooserbergbahn, w30278153 Weißspitzbahn
   - periode: 2026-12-05–2027-04-11  · „05.12.2026 – 11.04.2027“ (https://www.stjakob-ski.at/)
-  - revision: 2026-12-05–2027-04-11  · „Durchgehender Skibetrieb vom: 05.12.2026 – 11.04.2027 von 09:00 Uhr - 16:00“ (https://www.stjakob-ski.at/)
-  - revision: 2026-12-05–2027-04-11  · „Durchgehender Skibetrieb vom: 05.12.2026 – 11.04.2027 von 09:00 Uhr - 16:00“ (https://www.stjakob-ski.at/preise/sommer-preise)
   - periode: 2026-12-25–2027-03-13  · „25.12.2026 bis 13.03.2027“ (https://www.stjakob-ski.at/preise/skipass-preise)
-  - revision: 2026-12-05–2027-04-11  · „Durchgehender Skibetrieb vom: 05.12.2026 – 11.04.2027 von 09:00 Uhr - 16:00“ (https://www.stjakob-ski.at/preise/skipass-preise)
 - **brandnertal.at** – Bahnen: w1445126933 Loischkopfbahn, w30325994 Dorfbahn, w30490160 Palüdbahn, w47460755 Panoramabahn Burtschasattel
   - periode: 2026-12-18–2027-03-28  · „18.12.2026 - 28.03.2027“ (https://www.vorarlberg-alpenregion.at/brandnertal/de/unsere-bergbahnen/bergbahnen-brandnertal)
   - periode: 2026-12-12–2027-03-28  · „12.12.2026 - 28.03.2027“ (https://www.vorarlberg-alpenregion.at/brandnertal/de/unsere-bergbahnen/bergbahnen-brandnertal)
@@ -485,12 +511,20 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2026-11-28–2026-11-29  · „28.11.2026 - 29.11.2026“ (https://www.vorarlberg-alpenregion.at/brandnertal/de/unsere-bergbahnen/bergbahnen-brandnertal)
   - periode: 2026-12-05–2026-12-06  · „05.12.2026 - 06.12.2026“ (https://www.vorarlberg-alpenregion.at/brandnertal/de/unsere-bergbahnen/bergbahnen-brandnertal)
 - **diedamskopf.at** – Bahnen: w149524016 Breitenalpbahn, w29715543 Diedamskopfbahn I, w29715746 Diedamskopfbahn II, w29715776 Panoramabahn
-  - periode: 2026-06-13–2026-10-18  · „Täglicher Fahrbetrieb: 13. Juni - 18. Oktober 2026“ (https://www.diedamskopf.at/de/willkommen-sommer.html)
+  - periode: 2027-05-27–2027-05-30  · „Wochenendbetrieb: 27. Mai - 30. Mai 2027“ (https://www.diedamskopf.at/de/willkommen-sommer.html)
+  - periode: 2027-06-05–2027-06-06  · „05. Juni - 06. Juni 2027“ (https://www.diedamskopf.at/de/willkommen-sommer.html)
+  - periode: 2027-06-12–2027-10-17  · „Täglicher Fahrbetrieb: 12. Juni - 17. Oktober 2027“ (https://www.diedamskopf.at/de/willkommen-sommer.html)
+- **brigels-bergbahnen.ch** – Bahnen: w36141660 Lac la Cauma, w22920533 Crest Falla - La Cauma, w22920534 Alp Dado - Fil, w22920536 Waltensburg - Alp Dado
+  - zeiten:  08:30–16:00 · „Täglich von 08:30 bis 16:00 Uhr“ (https://www.brigels-bergbahnen.ch/betriebszeiten)
+  - zeiten:  08:30–16:00 · „Täglich von 08:30 bis 16:00 Uhr“ (https://www.brigels-bergbahnen.ch/betriebszeiten)
+  - periode: 2026-12-09–2026-12-09  · „Am 9. Dezember 1972 lag nicht viel Schnee, als die zwei Sessellifte in Brigels und Waltens“ (https://www.brigels-bergbahnen.ch/brigels-bergbahnen-chronologie)
+  - periode: 2026-12-12–2026-12-13  · „PRE OPENING 5.-6. & 12.-13. Dezember 2026 | Bergbahnen Brigels Waltensburg Andiast“ (https://www.brigels-bergbahnen.ch/pre-opening-5-6-12-13-dezember-2026)
+  - periode: 2026-12-12–2026-12-13  · „PRE OPENING 5.-6. & 12.-13. Dezember 2026“ (https://www.brigels-bergbahnen.ch/pre-opening-5-6-12-13-dezember-2026)
 - **gruesch-danusa.ch** – Bahnen: w131058359 Seilbahn Fanas, w1526169871 Grüsch-Cavadura, w303560134 , w82712779 Cavadura-Schwänzelegg
-  - periode: 2026-11-03–2026-11-27  · „3.11.2026 – 27.11.2026“ (https://www.gruesch-danusa.ch)
+  - periode: 2026-12-05–2026-12-18  · „5.12.2026 – 18.12.2026“ (https://www.gruesch-danusa.ch)
   - periode: 2026-03-22–2026-12-04  · „22.3.2026 – 4.12.2026“ (https://www.gruesch-danusa.ch)
   - periode: 2026-03-23–2026-12-04  · „23.3.2026 – 4.12.2026“ (https://www.gruesch-danusa.ch)
-  - periode: 2026-11-03–2026-11-27  · „3.11.2026 – 27.11.2026“ (https://www.gruesch-danusa.ch/)
+  - periode: 2026-12-05–2026-12-18  · „5.12.2026 – 18.12.2026“ (https://www.gruesch-danusa.ch/)
   - periode: 2026-03-22–2026-12-04  · „22.3.2026 – 4.12.2026“ (https://www.gruesch-danusa.ch/)
 - **maria-rickenbach.ch** – Bahnen: w137166964 Luftseilbahn Dallenwil-Niederrickenbach, w48488192 Luftseilbahn Dallenwil-Wirzweli, w60199982 Luftseilbahn Niederrickenbach-Musenalp, w70526898 Luftseilbahn Dallenwil-Wiesenberg
   - periode: 2027-05-09–2027-11-01  · „Luftseilbahn während der Alpzeit (9. Mai bis 1. November) oder nach Absprache geöffnet“ (https://maria-rickenbach.ch/musenalpbahn/)
@@ -506,11 +540,15 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2027-05-01–2027-05-31  · „01. Mai - 31. Mai“ (https://s3245ad94cfb3fb68.jimcontent.com/download/version/1793452144/module/12240835795/name/Fahrplan%20Mai%20-%20ab%2001.01.2025.pdf)
   - periode: 2027-10-01–2027-10-31  · „01. Oktober – 31. Oktober“ (https://s3245ad94cfb3fb68.jimcontent.com/download/version/1793452144/module/10106831495/name/Fahrplan%20Oktober%20-%20ab%2001.01.2025.pdf)
   - periode: 2026-11-01–2027-04-30  · „01. November - 30. April“ (https://s3245ad94cfb3fb68.jimcontent.com/download/version/1793452144/module/10894608295/name/Gesamt-Fahrplan%20-%20ab%2001.01.2025.pdf)
+- **tlml.ch** – Bahnen: r7449202 Chemin de fer Aigle-Leysin, w30286610 Leysin - Berneuse, w30324185 Leysin - Tête d'Aï, w98251661 SHMS Skytrain
+  - periode: 2026-12-12–2027-03-29  · „Du 12 décembre 2026 au 29 mars 2027, de 08h30 à 16h00 (dernière montée à 15h30!)“ (https://www.tlml.ch)
+  - periode: 2026-12-12–2027-03-29  · „Du 12 décembre 2026 au 29 mars 2027, de 08h30 à 16h00 (dernière montée à 15h30!)“ (https://www.tlml.ch/)
 - **saint-bernard.ch** – Bahnen: w146719515 La Breya 2, w27386624 La Breya 1, w52040043 Le Chapelet, w29553826 Col
   - periode: 2027-06-13–2027-09-21  · „Täglich vom 13. Juni bis zum 21. September (Änderungen aufgrund von Gleisbauarbeiten vorbe“ (https://www.saint-bernard.ch/de/bergbahnen/tarife-und-fahrplaene/tarife-und-fahrplan-sommer-15000/)
   - periode: 2027-07-01–2027-08-31  · „Vom 1. Juli bis zum 31. August: täglich“ (https://www.saint-bernard.ch/de/bergbahnen/tarife-und-fahrplaene/tarife-und-fahrplan-sommer-15000/)
   - periode: 2026-12-19–2027-04-03  · „La petite Combe, La Fouly : De 19h-21h, mercredis et samedis toute la saison (du 19.12.202“ (https://www.saint-bernard.ch/fr/remontees-mecaniques/tarifs-et-horaires/tarifs-et-horaires-hiver-2026-27-48/)
   - periode: 2026-12-21–2027-01-08  · „La petite Combe, La Fouly : De 19h-21h, mercredis et samedis toute la saison (du 19.12.202“ (https://www.saint-bernard.ch/fr/remontees-mecaniques/tarifs-et-horaires/tarifs-et-horaires-hiver-2026-27-48/)
+  - periode: 2026-12-19–2027-01-10  · „Täglich vom 19. Dezember 2026 bis zum 10. Januar 2027 und vom 6. Februar bis zum 21. Febru“ (https://www.saint-bernard.ch/de/bergbahnen/fahrplaene-shuttle-bus-winter-la-fouly-16517/)
 - **leukerbad.ch** – Bahnen: w1526156670 Flaschen - Torrentalp, w23105983 Leukerbad - Rinderhütte, w28091606 Torrentalp - Rinderhütte, w30666574 Schwalbennest
   - periode: 2026-12-12–2027-04-03  · „12.12.26 – 03.04.27“ (https://leukerbad.ch/)
   - zeiten:  09:00–16:00 · „09:00-16:00“ (https://leukerbad.ch/anlagen)
@@ -518,8 +556,8 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2026-12-12–2027-03-29  · „12.12.26-29.03.27“ (https://leukerbad.ch/anlagen)
   - periode: 2026-12-12–2027-03-29  · „12.12.26-29.03.27“ (https://leukerbad.ch/anlagen)
 - **ovronnaz.ch** – Bahnen: w1137692400 Petit Pré, w29553824 Bougnonne, w29553826 Col, w29560908 Jorasse
-  - periode: 2026-12-05–2026-12-08  · „Le domaine skiable est ouvert du week-end du 05.12.2026 au 08.12.2026, puis tous les jours“ (https://www.ovronnaz.ch/)
-  - periode: 2026-12-12–2027-04-04  · „Le domaine skiable est ouvert du week-end du 05.12.2026 au 08.12.2026, puis tous les jours“ (https://www.ovronnaz.ch/)
+  - periode: 2026-12-05–2026-12-08  · „Le domaine skiable est ouvert le week-end du 28.11.2026 et 29.11.2026 et du 05.12.2026 au “ (https://www.ovronnaz.ch/)
+  - periode: 2026-12-12–2027-04-04  · „Le domaine skiable est ouvert le week-end du 28.11.2026 et 29.11.2026 et du 05.12.2026 au “ (https://www.ovronnaz.ch/)
   - zeiten:  08:30–17:30 · „Lundi – Samedi : 8.30-12.30 et 13.30-17.30“ (https://www.ovronnaz.ch/mini-zoo-de-jorasse/)
   - zeiten:  08:30–17:30 · „Lundi – Dimanche : 8.30-12.30 et 13.30-17.30“ (https://www.ovronnaz.ch/mini-zoo-de-jorasse/)
   - zeiten:  08:30–17:30 · „Lundi – Samedi : 8.30-12.30 et 13.30-17.30“ (https://www.ovronnaz.ch/place-de-jeux-a-jorasse/)
@@ -535,18 +573,20 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: –2027-04-04  · „Saisonverlängerung bis 04. April“ (https://www.alpenbahnen-spitzingsee.de/de/saisonverlaengerung-bis-04-april.html)
   - periode: –2027-04-04  · „Saisonverlängerung bis 04. April“ (https://www.alpenbahnen-spitzingsee.de/de/saisonverlaengerung-bis-04-april.html)
 - **hoernerbahn.de** – Bahnen: w105905691 Hörnerbahn II, w203120849 Weiherkopfbahn, w24886311 Hörnerbahn I, w24888784 Stuibeneckbahn
+  - zeiten:  08:30–16:00 · „Skibetrieb täglich von 8:30 bis 16:00 Uhr, zum Saisonstart zu ermäßigten Preisen.“ (https://www.hoernerbahn.de/winter.php)
+  - zeiten:  08:30–16:00 · „Skibetrieb täglich von 8:30 bis 16:00 Uhr, zum Saisonstart zu ermäßigten Preisen.“ (https://www.hoernerbahn.de/winter-preise.php)
   - periode: 2026-12-04–2027-03-29  · „Vom 04.Dezember 2026 bis 29.März 2027“ (https://www.hoernerbahn.de/winter-preise.php)
+  - zeiten:  08:30–16:00 · „Skibetrieb täglich von 8:30 bis 16:00 Uhr, zum Saisonstart zu ermäßigten Preisen.“ (https://www.hoernerbahn.de/sommer-preise.php)
   - periode: 2026-03-28–2026-04-06  · „28.03. - 06.04.2026 08:30 - 16:00 Uhr“ (https://www.hoernerbahn.de/sommer-preise.php)
-  - periode: 2026-04-30–2026-11-08  · „Vom 30.April 2026 bis einschließlich 8. November 2026 | täglich 8.30 – 16.30 Uhr (witterun“ (https://www.hoernerbahn.de/sommer-preise.php)
 - **sportberg-goldeck.com** – Bahnen: w156077437 Goldeckbahn, w156077432 6er SB Bärnbiss, w156077435 6er SB Gipfelbahn "Skyliner"
-  - periode: 2026-12-18–2027-03-21  · „18. Dezember 2026 bis 21. März 2027“ (https://www.sportberg-goldeck.com/)
+  - periode: 2026-12-12–2026-12-12  · „05. bis 08. sowie 12. und 13. Dezember und täglich ab 18. Dezember 2026 bis 21. März 2027“ (https://www.sportberg-goldeck.com/)
+  - periode: 2026-12-13–2026-12-13  · „05. bis 08. sowie 12. und 13. Dezember und täglich ab 18. Dezember 2026 bis 21. März 2027“ (https://www.sportberg-goldeck.com/)
+  - periode: 2026-12-18–2027-03-21  · „05. bis 08. sowie 12. und 13. Dezember und täglich ab 18. Dezember 2026 bis 21. März 2027“ (https://www.sportberg-goldeck.com/)
   - periode: 2026-12-05–2027-02-28  · „Hauptsaison (HS): 05.12.2026-28.02.2027“ (https://www.sportberg-goldeck.com/winter/tarife/)
   - periode: 2026-12-05–2027-02-28  · „Hauptsaison (HS): 05.12.2026-28.02.2027“ (https://www.sportberg-goldeck.com/winter/tarife/)
-  - periode: 2026-07-02–2026-09-13  · „Betrieb: 02. Juli bis 13. September 2026, täglich von 09:30-16:00 Uhr“ (https://www.sportberg-goldeck.com/goldeck-bergbahnen/tarife/)
-  - periode: 2026-07-02–2026-09-13  · „2. Juli – 13. September 2026 (täglich)“ (https://www.sportberg-goldeck.com/goldeck-bergbahnen/tarife/)
 - **erlebnisalm.com** – Bahnen: w31005043 Sonnenbahn, w31005047 Schwaigbahn, w31005067 Panoramabahn
+  - periode: 2026-12-05–2026-12-05  · „Saisonstart ist der 05. Dezember 2026“ (https://www.erlebnisalm.com/betriebszeiten)
   - periode: 2026-04-25–2026-10-31  · „Sommersaison von 25. April - 31. Oktober 2026“ (https://www.erlebnisalm.com/betriebszeiten)
-  - periode: 2026-12-05–2026-12-05  · „geplanter Saisonstart ist der 05. Dezember 2026“ (https://www.erlebnisalm.com/betriebszeiten)
   - zeiten:  09:00–17:00 · „(09.00 bis 17.00 Uhr)“ (https://www.erlebnisalm.com/e-mountainbike-verleih)
   - zeiten:  09:00–17:00 · „(09.00 bis 17.00 Uhr)“ (https://www.erlebnisalm.com/e-mountainbike-verleih)
   - zeiten:  09:00–17:00 · „(09.00 bis 17.00 Uhr)“ (https://www.erlebnisalm.com/e-mountainbike-verleih)
@@ -560,29 +600,20 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2027-03-28–2027-03-28  · „Die Skisaison im Winter 2026 / 27 beginnt am Samstag, 05. Dezember 2026 und endet am Oster“ (https://www.filzmoos.at/)
   - periode: 2026-12-17–2026-12-17  · „Wie geplant dürfen mit 17. Dezember die Hotellerie und Gastronomie unter bestimmten Sicher“ (https://www.filzmoos.at/de/services/mit-tollen-neuigkeiten-und-voller-energie-in-die-neue-wintersaison-2021-22.html)
 - **panoramabahn.at** – Bahnen: w30857535 Panoramabahn Kitzbüheler Alpen I, w40912356 Panoramabahn Kitzbüheler Alpen II, w126761597 Panoramabahn Kaiser Maximilian
-  - zeiten:  08:45–16:10 · „08:45 - 16:10“ (https://www.panoramabahn.at/de/betriebszeiten.html)
-  - zeiten:  08:45–16:10 · „08:45 - 16:10“ (https://www.panoramabahn.at/de/liftstatus.html)
   - periode: 2026-11-06–2026-11-06  · „06. November 2026 - Saisonstart am Resterkogel (Mo-Fr Trainingsbetrieb, Sa-So Publikumsski“ (https://www.panoramabahn.at/de/panoramabahn-im-winter.html)
   - periode: 2026-11-06–2026-11-06  · „06. November 2026 - Saisonstart am Resterkogel (Mo-Fr Trainingsbetrieb, Sa-So Publikumsski“ (https://www.panoramabahn.at/de/saisonstart-am-resterkogel.html)
   - periode: 2026-12-05–2026-12-05  · „Winterbetrieb ab der Talstation Hollersbach: 5. Dezember 2026“ (https://www.panoramabahn.at/de/saisonstart-am-resterkogel.html)
+  - periode: 2027-05-01–2027-10-31  · „Um die Ferienregion Nationalpark Hohe Tauern mit ihrem vielfältigen Angebot besonders inte“ (https://www.panoramabahn.at/de/nationalpark-sommercard-mobil.html)
 - **praebichl.at** – Bahnen: w23095328 Polster Quattro, w23095330 Grübl Quattro, w99839328 Polster Classic
   - periode: 2026-05-23–2026-10-26  · „23. Mai bis 26. Oktober 2026“ (https://www.praebichl.at/sommer/einser-sessellift/)
   - periode: 2026-07-08–2026-09-09  · „08. Juli bis 09. September 2026 (Bergfahrt)“ (https://www.praebichl.at/sommer/einser-sessellift/)
   - periode: 2026-05-23–2026-10-26  · „23. Mai bis 26. Oktober 2026“ (https://www.praebichl.at/sommer/)
   - periode: 2026-07-08–2026-09-09  · „08. Juli bis 09. September 2026 (Bergfahrt)“ (https://www.praebichl.at/sommer/)
 - **loser.at** – Bahnen: w1153495514 Panoramabahn Loser, w46671451 Sandling Jet Lift, w85505832 Loserfenster
-  - periode: 2026-10-31–2026-10-31  · „Sommerbetrieb der Panoramabahn mit 31.Oktober 2026 beendet.“ (https://www.loser.at/de/loser-altaussee/sommer/maut-preise/)
-  - periode: 2026-05-09–2026-05-10  · „09. - 10. Mai“ (https://www.loser.at/site/assets/files/2674/2026_sommer_preise_und_offnungszeiten_loser_bergbahnen_layout_weitergabe_gast1.pdf)
-  - periode: 2026-05-14–2026-05-17  · „14. - 17. Mai“ (https://www.loser.at/site/assets/files/2674/2026_sommer_preise_und_offnungszeiten_loser_bergbahnen_layout_weitergabe_gast1.pdf)
-  - periode: 2026-05-23–2026-05-25  · „23. - 25. Mai“ (https://www.loser.at/site/assets/files/2674/2026_sommer_preise_und_offnungszeiten_loser_bergbahnen_layout_weitergabe_gast1.pdf)
-  - periode: 2026-05-29–2026-05-31  · „29. - 31. Mai“ (https://www.loser.at/site/assets/files/2674/2026_sommer_preise_und_offnungszeiten_loser_bergbahnen_layout_weitergabe_gast1.pdf)
-- **holding-graz.at** – Bahnen: r11158205 Schloßbergbahn Bergstation - Schloßbergbahn, r11159724 Schloßbergbahn - Schloßbergbahn Bergstation, w1122901626 Schloßbergbahn
-  - periode: 2026-11-23–2026-11-23  · „23.11., 14.30 Uhr: Starker Wind verhindert Betrieb“ (https://www.holding-graz.at/de/)
-  - periode: 2026-11-28–2026-11-28  · „Ab dem 28. November fährt die Linie 1 wieder bis zum Hilmteich.“ (https://www.holding-graz.at/de/)
-  - periode: 2026-11-28–2026-11-28  · „Ab dem 28. November fährt die Linie 1 wieder bis zum Hilmteich.“ (https://www.holding-graz.at/de/aenderungen-im-busbetrieb/)
-  - periode: 2026-11-28–2026-11-28  · „Ab dem 28. November fährt die Linie 1 wieder bis zum Hilmteich.“ (https://www.holding-graz.at/de/grazmobil-ticket-kaufen-einsteigen-fertig/)
-  - periode: 2026-11-23–2026-11-23  · „23.11., 14.30 Uhr: Starker Wind verhindert Betrieb“ (https://www.holding-graz.at/de/freibaeder-knacken-besucherinnenrekord/)
+  - zeiten:   · „Mit der 10er Panoramabahn direkt ins Skigebiet. Letzte Berg- und Talfahrt 16:00 Uhr.“ (https://www.loser.at/)
 - **rangger-koepfl.at** – Bahnen: w26698910 Peter Anich I, w26698926 Peter Anich II, w26698984 Peter Anich III
+  - periode: 2026-12-05–2026-12-05  · „Pre-Opening am 05.12. & 06.12.2026“ (https://www.rangger-koepfl.at/winter/infos-downloads/)
+  - periode: 2026-12-06–2026-12-06  · „Pre-Opening am 05.12. & 06.12.2026“ (https://www.rangger-koepfl.at/winter/infos-downloads/)
   - periode: 2026-12-11–2027-03-29  · „Durchgehender Bahnbetrieb von 11.12.2026 bis 29.03.2027“ (https://www.rangger-koepfl.at/winter/infos-downloads/)
   - zeiten:  08:00–18:00 · „08:00–18:00 Uhr“ (https://staubis-skiverleih.at/)
 - **kitzbueheler-alpen.com** – Bahnen: w104975076 Buchensteinwand, w22888177 Gondelbahn Steinplatte, w842240900 Salvistabahn
@@ -594,29 +625,15 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 - **naturerlebnis-kaisergebirge.at** – Bahnen: w1531410650 Kaiserlift, w25736572 Kaiserlift I, w25736578 Kaiserlift II
   - zeiten:   · „Einstieg letzte Bergfahrt um 16.15 Uhr“ (https://www.naturerlebnis-kaisergebirge.at/)
   - zeiten:   · „Letzte Talfahrt um 16.30 Uhr“ (https://www.naturerlebnis-kaisergebirge.at/)
-  - periode: 2027-06-03–2027-08-21  · „03.06. – 21.08.2027“ (https://www.naturerlebnis-kaisergebirge.at/)
+  - periode: 2027-05-01–2027-11-01  · „01.05. – 01.11.2027“ (https://www.naturerlebnis-kaisergebirge.at/)
+  - zeiten:  10:00–16:00 · „Heute geöffnet 10:00 - 16:00“ (https://www.naturerlebnis-kaisergebirge.at/de/kufstein/info/berghaus-aschenbrenner.html)
   - zeiten:  10:00–16:00 · „Di10:00 - 16:00 Uhr“ (https://www.naturerlebnis-kaisergebirge.at/de/kufstein/info/berghaus-aschenbrenner.html)
-  - zeiten:  10:00–16:00 · „Mi10:00 - 16:00 Uhr“ (https://www.naturerlebnis-kaisergebirge.at/de/kufstein/info/berghaus-aschenbrenner.html)
 - **kaiserlift.at** – Bahnen: w1531410650 Kaiserlift, w25736572 Kaiserlift I, w25736578 Kaiserlift II
+  - zeiten:  10:00–16:00 · „Heute geöffnet 10:00 - 16:00“ (https://www.naturerlebnis-kaisergebirge.at/de/kufstein/info/berghaus-aschenbrenner.html)
   - zeiten:  10:00–16:00 · „Di10:00 - 16:00 Uhr“ (https://www.naturerlebnis-kaisergebirge.at/de/kufstein/info/berghaus-aschenbrenner.html)
   - zeiten:  10:00–16:00 · „Mi10:00 - 16:00 Uhr“ (https://www.naturerlebnis-kaisergebirge.at/de/kufstein/info/berghaus-aschenbrenner.html)
   - zeiten:  10:00–16:00 · „Do10:00 - 16:00 Uhr“ (https://www.naturerlebnis-kaisergebirge.at/de/kufstein/info/berghaus-aschenbrenner.html)
   - zeiten:  10:00–16:00 · „Fr10:00 - 16:00 Uhr“ (https://www.naturerlebnis-kaisergebirge.at/de/kufstein/info/berghaus-aschenbrenner.html)
-  - zeiten:  10:00–16:00 · „Sa10:00 - 16:00 Uhr“ (https://www.naturerlebnis-kaisergebirge.at/de/kufstein/info/berghaus-aschenbrenner.html)
-- **lifte-graen.com** – Bahnen: w24740887 Füssener Jöchle, w26296946 Gondelbahn Neunerköpfle, w29705420 Wannenjochbahn
-  - periode: 2026-12-11–2026-12-13  · „Winter-Opening vom 11. bis 13. Dezember 2026“ (https://www.tannheimertal.com/de/erleben/winter)
-- **vb-tpb.ch** – Bahnen: r20670082 Funic Leubringenbahn: Leubringen -> Biel, r3554347 FUNIC Magglingen, r3554348 Funic Leubringenbahn: Biel -> Leubringen
-  - periode: 2026-10-27–2026-11-28  · „27.10. - 28.11.2026“ (https://vb-tpb.ch/de)
-  - periode: 2026-11-02–2026-11-28  · „02.11. - 28.11.2026“ (https://vb-tpb.ch/de)
-  - periode: 2026-11-02–2026-11-28  · „02.11. - 28.11.2026“ (https://vb-tpb.ch/de)
-  - periode: 2026-06-26–2026-06-27  · „Horaire valable: Du 26.06.2026 au 27.06.2026“ (https://vb-tpb.ch/upload/downloads/PDF/Medienmitteilungen/2026/Braderie/2026-06-12_Aushangfahrplan_Shuttle_L1___L6_V2.pdf)
-  - periode: 2020-12-13–2020-12-13  · „Am Sonntag, 13. Dezember 2020 erfolgen im Netz der Verkehrsbetriebe Biel (VB)“ (https://vb-tpb.ch/upload/downloads/PDF/Medienmitteilungen/2020/2020-11-24_Fahrplanwechsel.pdf)
-- **pfingstegg.ch** – Bahnen: w174332646 Grindelwald => Interlaken Ost, w25076711 Pfingsteggbahn, w318273134 Kleine Scheidegg => Jungfraujoch
-  - periode: 2026-04-25–2026-10-25  · „Die Sommersaison 2026 dauert vom Samstag, 25. April 2026 bis Sonntag, 25. Oktober 2026.“ (https://www.pfingstegg.ch/)
-  - periode: 2026-04-25–2026-10-25  · „Die Sommersaison 2026 dauert vom Samstag, 25. April 2026 bis Sonntag, 25. Oktober 2026.“ (https://www.pfingstegg.ch/)
-  - periode: 2027-05-14–2027-10-11  · „Der Park-&-Ride-Bus (Linie 120) verkehrt vom 14. Mai bis 11. Oktober in regelmässigen Abst“ (https://www.pfingstegg.ch/)
-  - periode: 2027-05-14–2027-10-11  · „Der Park-&-Ride-Bus (Linie 120) verkehrt vom 14. Mai bis 11. Oktober in regelmässigen Abst“ (https://www.pfingstegg.ch/erleben/grosse-scheidegg)
-  - periode: 2027-05-14–2027-10-11  · „Der Park-&-Ride-Bus (Linie 120) verkehrt vom 14. Mai bis 11. Oktober in regelmässigen Abst“ (https://www.pfingstegg.ch/erleben/26-pfingstegg-grindelwald-via-weid-1h)
 
 ## A2. Nur eine Bahn auf der Webseite, aber widersprüchliche Zeiträume auf verschiedenen Unterseiten
 
@@ -660,9 +677,10 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2026-11-19–2027-04-11 · „19. November 2026 – 11. April 2027“ (https://www.schladming-dachstein.at/de/info-und-service/betriebszeiten-bergbahnen-winter)
   - periode: 2026-12-25–2027-01-11 · „25. Dezember 2026 – 11. Jänner 2027“ (https://www.schladming-dachstein.at/de/info-und-service/betriebszeiten-bergbahnen-winter)
 - w35552713 [Rittisbergbahn](https://www.openstreetmap.org/way/35552713) (Steiermark) – schladming-dachstein.at
+  - periode: 2027-07-05–2027-09-11 · „05.07.2027 - 11.09.2027“ (https://www.schladming-dachstein.at/de/schladming-dachstein-entdecken/erlebniszentren/ramsau-am-dachstein)
+  - periode: 2026-12-03–2026-12-07 · „03.12.2026 - 07.12.2026“ (https://www.schladming-dachstein.at/de/schladming-dachstein-entdecken/erlebniszentren/ramsau-am-dachstein)
   - periode: 2026-11-09–2027-03-29 · „09.11.2026 - 29.03.2027“ (https://www.schladming-dachstein.at/de/schladming-dachstein-entdecken/erlebniszentren/ramsau-am-dachstein)
   - periode: 2026-04-13–2026-12-30 · „13.04.2026 - 30.12.2026“ (https://www.schladming-dachstein.at/de/schladming-dachstein-entdecken/erlebniszentren/ramsau-am-dachstein)
-  - periode: 2026-11-26–2026-12-07 · „26.11.2026 - 07.12.2026“ (https://www.schladming-dachstein.at/de/schladming-dachstein-entdecken/erlebniszentren/ramsau-am-dachstein)
   - periode: 2026-11-09–2026-12-04 · „09.11.2026 - 04.12.2026“ (https://www.schladming-dachstein.at/de/schladming-dachstein-entdecken/erlebniszentren/ramsau-am-dachstein)
 - w30853760 [Pengelstein I](https://www.openstreetmap.org/way/30853760) (Tirol) – kitzski.at
   - periode: 2026-12-11–2027-03-29 · „11. Dezember 2026 – 29. März 2027 - Komplette Skiverbindung geöffnet: Hahnenkamm“ (https://www.kitzski.at/de/fahrplan-winter-2024-25.html)
@@ -704,12 +722,12 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2027-06-24–2027-09-19 · „24. Juni - 19. September 2027“ (https://www.silvretta-bielerhoehe.at/de/preise-service/oeffnungszeiten)
   - periode: 2027-09-23–2027-10-17 · „23. September - 17. Oktober 2027“ (https://www.silvretta-bielerhoehe.at/de/preise-service/oeffnungszeiten)
   - periode: 2027-06-05–2027-10-10 · „05. Juni - 10. Oktober 2027*“ (https://www.silvretta-bielerhoehe.at/de/preise-service/oeffnungszeiten)
-- w148273799 [Luftseilbahn Schwägalp-Säntis](https://www.openstreetmap.org/way/148273799) (Appenzell Ausserrhoden) – saentisbahn.ch
-  - periode: 2026-05-01–2026-12-17 · „1. Mai bis 17. Dezember 2026“ (https://saentisbahn.ch/erlebnis/schwebebahn/fahrplan/)
-  - periode: 2026-12-17–2027-02-12 · „17. Dezember bis 12. Februar 2027“ (https://saentisbahn.ch/erlebnis/schwebebahn/fahrplan/)
-  - periode: 2027-02-13–2027-05-28 · „13. Februar bis 28. Mai 2027“ (https://saentisbahn.ch/erlebnis/schwebebahn/fahrplan/)
-  - periode: 2027-03-15–2027-03-25 · „15. März bis 25. März 2027“ (https://saentisbahn.ch/erlebnis/schwebebahn/fahrplan/)
-  - periode: 2027-05-29–2027-10-24 · „29. Mai bis 24. Oktober 2027“ (https://saentisbahn.ch/erlebnis/schwebebahn/fahrplan/)
+- w148273799 [Luftseilbahn Schwägalp-Säntis](https://www.openstreetmap.org/way/148273799) (Appenzell Ausserrhoden) – saentis.swiss
+  - periode: 2026-05-01–2026-12-17 · „1. Mai bis 17. Dezember 2026“ (https://saentis.swiss/erlebnis/schwebebahn/fahrplan/)
+  - periode: 2026-12-17–2027-02-12 · „17. Dezember bis 12. Februar 2027“ (https://saentis.swiss/erlebnis/schwebebahn/fahrplan/)
+  - periode: 2027-02-13–2027-05-28 · „13. Februar bis 28. Mai 2027“ (https://saentis.swiss/erlebnis/schwebebahn/fahrplan/)
+  - periode: 2027-03-15–2027-03-25 · „15. März bis 25. März 2027“ (https://saentis.swiss/erlebnis/schwebebahn/fahrplan/)
+  - periode: 2027-05-29–2027-10-24 · „29. Mai bis 24. Oktober 2027“ (https://saentis.swiss/erlebnis/schwebebahn/fahrplan/)
 - r4099192 [Niesenbahn](https://www.openstreetmap.org/relation/4099192) (Bern) – niesen.ch
   - periode: 2026-12-16–2026-12-16 · „16. Dezember 1902: Konzession für den Bau und Betrieb einer Standseilbahn ab Mül“ (https://www.niesen.ch/niesenbahn/)
   - periode: 2027-04-24–2027-11-14 · „Saison 2027: Samstag, 24. April bis Sonntag, 14. November (täglich).“ (https://www.niesen.ch/niesenbahn/fahrplan/)
@@ -729,53 +747,37 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2027-04-05–2027-04-18 · „Wochenendbetrieb jeweils Samstag und Sonntag vom 05.04. bis 18.04.2027.“ (https://sunnbuel.ch/fahrplan-tarife/)
   - periode: 2027-06-05–2027-06-25 · „05.06.2027 – 25.06.2027 · 09:00 – 17:00 Uhr“ (https://sunnbuel.ch/fahrplan-tarife/)
 - r2446258 [Allmendhubel => Mürren](https://www.openstreetmap.org/relation/2446258) (Bern) – schilthorn.ch
-  - periode: 2027-04-05–2027-05-28 · „05.04. – 28.05.2027“ (https://schilthorn.ch/de/Infos/Fahrplan__und__Tarife)
-  - periode: 2027-10-25–2027-12-11 · „25.10. – 11.12.2027“ (https://schilthorn.ch/de/Infos/Fahrplan__und__Tarife)
   - periode: 2025-12-14–2026-04-06 · „14.12.2025 – 06.04.2026 sowie 12.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
   - periode: 2026-05-23–2026-10-18 · „23.05. – 18.10.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
   - periode: 2026-04-07–2026-05-22 · „07.04. – 22.05.2026 and from 19.10. – 11.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
+  - periode: 2026-10-19–2026-12-11 · „07.04. – 22.05.2026 and from 19.10. – 11.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
+  - periode: 2025-12-14–2026-06-26 · „14.12.2025 – 26.06.2026 / 12.10. – 12.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
 - w150268609 [Allmendhubel](https://www.openstreetmap.org/way/150268609) (Bern) – schilthorn.ch
-  - periode: 2027-04-05–2027-05-28 · „05.04. – 28.05.2027“ (https://schilthorn.ch/de/Infos/Fahrplan__und__Tarife)
-  - periode: 2027-10-25–2027-12-11 · „25.10. – 11.12.2027“ (https://schilthorn.ch/de/Infos/Fahrplan__und__Tarife)
   - periode: 2025-12-14–2026-04-06 · „14.12.2025 – 06.04.2026 sowie 12.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
   - periode: 2026-05-23–2026-10-18 · „23.05. – 18.10.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
   - periode: 2026-04-07–2026-05-22 · „07.04. – 22.05.2026 and from 19.10. – 11.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
+  - periode: 2026-10-19–2026-12-11 · „07.04. – 22.05.2026 and from 19.10. – 11.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
+  - periode: 2025-12-14–2026-06-26 · „14.12.2025 – 26.06.2026 / 12.10. – 12.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
 - w154475630 [Allmendhubel](https://www.openstreetmap.org/way/154475630) (Bern) – schilthorn.ch
-  - periode: 2027-04-05–2027-05-28 · „05.04. – 28.05.2027“ (https://schilthorn.ch/de/Infos/Fahrplan__und__Tarife)
-  - periode: 2027-10-25–2027-12-11 · „25.10. – 11.12.2027“ (https://schilthorn.ch/de/Infos/Fahrplan__und__Tarife)
   - periode: 2025-12-14–2026-04-06 · „14.12.2025 – 06.04.2026 sowie 12.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
   - periode: 2026-05-23–2026-10-18 · „23.05. – 18.10.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
   - periode: 2026-04-07–2026-05-22 · „07.04. – 22.05.2026 and from 19.10. – 11.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
+  - periode: 2026-10-19–2026-12-11 · „07.04. – 22.05.2026 and from 19.10. – 11.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
+  - periode: 2025-12-14–2026-06-26 · „14.12.2025 – 26.06.2026 / 12.10. – 12.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
 - w25076446 [Mürrenbahn](https://www.openstreetmap.org/way/25076446) (Bern) – schilthorn.ch
   - periode: 2026-03-28–2026-10-11 · „11 28.03. – 11.10.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
   - periode: 2026-07-11–2026-10-25 · „11.07.2026 – 25.10.2026 Services on the Lauterbrunnen – Grütschalp – Mürren rout“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
   - periode: 2026-04-13–2026-07-10 · „11.07.2026 – 25.10.2026 Services on the Lauterbrunnen – Grütschalp – Mürren rout“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
   - periode: 2026-10-26–2026-11-06 · „11.07.2026 – 25.10.2026 Services on the Lauterbrunnen – Grütschalp – Mürren rout“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
-- w27869869 [Luftseilbahn Meiringen-Reuti](https://www.openstreetmap.org/way/27869869) (Bern) – meiringen-hasliberg.ch
-  - periode: 2027-01-01–2027-03-05 · „Silvester + jeden Freitag vom 1. Jan. - 5. März 2027“ (https://meiringen-hasliberg.ch/)
-  - periode: 2027-05-15–2027-08-15 · „Samstag, 15. Mai - Sonntag, 15. August 2027“ (https://meiringen-hasliberg.ch/Infos/betriebszeiten)
-  - periode: 2027-08-16–2027-09-24 · „Montag, 16. August - Freitag, 24. September 2027“ (https://meiringen-hasliberg.ch/Infos/betriebszeiten)
-  - periode: 2027-09-25–2027-10-24 · „Samstag, 25. September - Sonntag, 24. Oktober 2027“ (https://meiringen-hasliberg.ch/Infos/betriebszeiten)
-  - periode: 2027-07-10–2027-10-24 · „Samstag, 10. Juli - Sonntag, 24. Oktober 2027“ (https://meiringen-hasliberg.ch/Infos/betriebszeiten)
+  - periode: 2027-10-25–2027-11-05 · „Services on the Lauterbrunnen – Grütschalp – Mürren route will not run due to ma“ (https://schilthorn.ch/de/Infos/cmsfiles/Fahrplan_2027_1.pdf)
 - w30080579 [Sesselbahn Männlichen](https://www.openstreetmap.org/way/30080579) (Bern) – jungfrau.ch
   - periode: 2026-11-21–2027-04-25 · „21.11.2026 – 25.04.2027“ (https://www.jungfrau.ch/de-ch/jungfrau-ski-region/grindelwald-wengen/)
   - periode: 2026-11-21–2027-04-25 · „21.11.2026 – 25.04.2027“ (https://www.jungfrau.ch/de-ch/jungfrau-ski-region/grindelwald-wengen/)
   - periode: 2026-12-01–2027-04-30 · „01.12.2026–30.04.2027“ (https://www.jungfrau.ch/de-ch/jungfrau-ski-region/grindelwald-wengen/)
-- w31342258 [Schilt](https://www.openstreetmap.org/way/31342258) (Bern) – grindelwald.swiss
-  - periode: 2026-11-21–2027-05-02 · „Skibetrieb vom 21.11.2026 - 02.05.2027“ (https://grindelwald.swiss/de/service/betriebsstatus/wintersportbericht.html)
-  - periode: 2026-11-21–2027-04-25 · „(21.11.2026 - 25.04.2027)“ (https://grindelwald.swiss/de/service/betriebsstatus/wintersportbericht.html)
-  - periode: 2026-11-21–2026-11-21 · „Saison Start: 21.11.2026“ (https://grindelwald.swiss/de/service/betriebsstatus/wintersportbericht.html)
-- w799042591 [Eiger Express](https://www.openstreetmap.org/way/799042591) (Bern) – grindelwald.swiss, jungfrau.ch
+- w799042591 [Eiger Express](https://www.openstreetmap.org/way/799042591) (Bern) – jungfrau.ch
   - periode: 2026-11-21–2027-04-25 · „21.11.2026 – 25.04.2027“ (https://www.jungfrau.ch/de-ch/)
   - periode: 2026-12-01–2027-04-30 · „01.12.2026 – 30.04.2027“ (https://www.jungfrau.ch/de-ch/)
   - periode: 2026-11-21–2027-04-25 · „21.11.2026 – 25.04.2027“ (https://www.jungfrau.ch/de-ch/)
-  - periode: 2026-11-21–2026-11-21 · „Eiger Express geöffnet ab 21.11.26 Re“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/E_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=88c08743cef6d2b4)
-- w695866093 [10er Gondel Tigignas](https://www.openstreetmap.org/way/695866093) (Graubünden) – savognin.ch
-  - periode: 2027-05-21–2027-05-23 · „Am Wochenende vom 21. bis 23. Mai 2027 findet ein inspirierendes Wochenende für “ (https://www.valsurses.ch/de)
-  - periode: 2026-12-06–2026-12-06 · „Wochenend-Betrieb 5./6. Dezember 2026 (Savognin - Piz Martegnas)“ (https://www.valsurses.ch/de/bergbahnen/savognin-bergbahnen-winter/betriebszeiten)
-  - periode: 2026-12-12–2026-12-18 · „Täglicher Betrieb ab Samstag, 12. Dezember 2026 (bis einschliesslich 18.12.2026 “ (https://www.valsurses.ch/de/bergbahnen/savognin-bergbahnen-winter/betriebszeiten)
-  - periode: 2026-10-12–2026-10-18 · „12.10. – 18.10.2026“ (https://www.valsurses.ch/de/bivio/oeffnungszeiten-infostelle)
-  - revision: 2026-10-19–2026-10-25 · „19.10. – 25.10.2026“ (https://www.valsurses.ch/de/bivio/oeffnungszeiten-infostelle)
 - w29174928 [Cristins](https://www.openstreetmap.org/way/29174928) (Graubünden) – corvatsch-diavolezza.ch
   - periode: 2026-12-05–2027-02-12 · „05.12.2026–12.02.2027“ (https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/betriebszeiten)
   - periode: 2027-02-13–2027-04-11 · „13.02.2027–11.04.2027“ (https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/betriebszeiten)
@@ -794,30 +796,30 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2026-11-26–2026-11-26 · „Die Skisaison startet am Donnerstag, 26. November 2026 und dauert bis Sonntag, 2“ (https://bergbahnen-samnaun.ch/betriebszeiten/)
   - periode: 2027-05-02–2027-05-02 · „Die Skisaison startet am Donnerstag, 26. November 2026 und dauert bis Sonntag, 2“ (https://bergbahnen-samnaun.ch/betriebszeiten/)
   - periode: 2026-11-26–2027-03-27 · „26.11.2026 bis 27.03.2027“ (https://bergbahnen-samnaun.ch/betriebszeiten/)
-- w131114729 [Mayentzet](https://www.openstreetmap.org/way/131114729) (Wallis) – verbier4vallees.ch
-  - periode: 2026-12-05–2027-02-12 · „05.12.26 - 12.02.27 13.02.27 - 25.04.27“ (https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_FR.pdf)
-  - periode: 2027-02-13–2027-04-25 · „05.12.26 - 12.02.27 13.02.27 - 25.04.27“ (https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_FR.pdf)
-  - periode: 2026-12-12–2027-04-18 · „12.12.26 - 18.04.27“ (https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_FR.pdf)
-  - periode: 2026-11-06–2026-11-06 · „hormis du 2 au 6 novembre 2026,“ (https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_FR.pdf)
-  - periode: 2027-04-18–2027-04-18 · „du 12 au 18 avril 2027. Horaires : 08h45-16h30.“ (https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_FR.pdf)
+- w22920534 [Alp Dado - Fil](https://www.openstreetmap.org/way/22920534) (Graubünden) – brigels-bergbahnen.ch
+  - periode: 2027-01-17–2027-01-17 · „Sonntag, 17.01.2027 - 09:30 - 15:00“ (https://www.brigels-bergbahnen.ch/)
+  - periode: 2026-12-06–2026-12-06 · „Wochenendbetrieb 5.+6.12. & 12.+13.12.2026 und täglich ab 19.12.2026 bis 21.03.2“ (https://www.brigels-bergbahnen.ch/betriebszeiten)
+  - periode: 2026-12-13–2026-12-13 · „Wochenendbetrieb 5.+6.12. & 12.+13.12.2026 und täglich ab 19.12.2026 bis 21.03.2“ (https://www.brigels-bergbahnen.ch/betriebszeiten)
+  - periode: 2026-12-19–2027-03-21 · „Wochenendbetrieb 5.+6.12. & 12.+13.12.2026 und täglich ab 19.12.2026 bis 21.03.2“ (https://www.brigels-bergbahnen.ch/betriebszeiten)
+  - periode: 2026-12-19–2027-03-07 · „Vom 19.12.2026 bis 07.03.2027 täglich offen 11:00 - 14:30 Uhr“ (https://www.brigels-bergbahnen.ch/betriebszeiten)
+- r1335550 [Pilatusbahn: Alpnachstad PB → Pilatus Kulm](https://www.openstreetmap.org/relation/1335550) (Obwalden) – cdn.pilatus.ch, pilatus.ch
+  - periode: 2027-05-10–2027-11-21 · „Wichtig: Die Zahnradbahn ist ab 10. Mai 2027 bis 21. November 2027 in Betrieb. D“ (https://pilatus.ch/bahnen/fahrplan)
+  - periode: 2027-10-18–2027-10-18 · „Wichtig: Die Zahnradbahn ist ab 10. Mai 2027 bis 21. November 2027 in Betrieb. D“ (https://pilatus.ch/bahnen/fahrplan)
+  - periode: 2027-05-10–2027-10-30 · „18.42 AA Täglich vom 10. Mai bis 30. Oktober 2027.“ (https://pilatus.ch/bahnen/fahrplan)
+  - periode: 2026-10-19–2027-05-09 · „Der Schiffbetrieb Luzern–Alpnachstad–Luzern ist vom 19.10.2026 bis 09.05.2027 ei“ (https://pilatus.ch/bahnen/fahrplan)
+  - periode: 2027-05-10–2027-10-17 · „17:31 BB Täglich vom 10. Mai – 17. Oktober 2027“ (https://pilatus.ch/bahnen/fahrplan)
+- r20678134 [Pilatusbahn: Pilatus Kulm → Alpnachstad PB](https://www.openstreetmap.org/relation/20678134) (Obwalden) – cdn.pilatus.ch, pilatus.ch
+  - periode: 2027-05-10–2027-11-21 · „Wichtig: Die Zahnradbahn ist ab 10. Mai 2027 bis 21. November 2027 in Betrieb. D“ (https://pilatus.ch/bahnen/fahrplan)
+  - periode: 2027-10-18–2027-10-18 · „Wichtig: Die Zahnradbahn ist ab 10. Mai 2027 bis 21. November 2027 in Betrieb. D“ (https://pilatus.ch/bahnen/fahrplan)
+  - periode: 2027-05-10–2027-10-30 · „18.42 AA Täglich vom 10. Mai bis 30. Oktober 2027.“ (https://pilatus.ch/bahnen/fahrplan)
+  - periode: 2026-10-19–2027-05-09 · „Der Schiffbetrieb Luzern–Alpnachstad–Luzern ist vom 19.10.2026 bis 09.05.2027 ei“ (https://pilatus.ch/bahnen/fahrplan)
+  - periode: 2027-05-10–2027-10-17 · „17:31 BB Täglich vom 10. Mai – 17. Oktober 2027“ (https://pilatus.ch/bahnen/fahrplan)
 - w23105983 [Leukerbad - Rinderhütte](https://www.openstreetmap.org/way/23105983) (Wallis) – leukerbad.ch
-  - periode: 2027-06-01–2027-07-02 · „Sommer 27 Vorsaison: 01.06.27 - 02.07.27“ (https://leukerbad.ch/torrent#fahrplan-kontakt)
-  - periode: 2027-07-03–2027-10-17 · „Sommer 27: 03.07.27 - 17.10.27“ (https://leukerbad.ch/torrent#fahrplan-kontakt)
+  - periode: 2026-12-05–2026-12-06 · „Winter 26/27 Vorsaison: 05.12.26 - 06.12.26“ (https://leukerbad.ch/anlagen)
+  - periode: 2026-12-12–2027-04-04 · „Winter 26/27: 12.12.26 - 04.04.27“ (https://leukerbad.ch/anlagen)
+  - periode: 2027-06-01–2027-06-25 · „Sommer 27 Vorsaison: 01.06.27 - 25.06.27“ (https://leukerbad.ch/anlagen)
+  - periode: 2027-06-26–2027-11-01 · „Sommer 27: 26.06.27 - 01.11.27“ (https://leukerbad.ch/anlagen)
   - periode: 2026-12-18–2027-04-04 · „Winter 26/27: 18.12.26 - 04.04.27“ (https://leukerbad.ch/anlagen)
-  - periode: 2027-06-01–2027-07-02 · „Sommer 27 Vorsaison: 01.06.27 - 02.07.27“ (https://leukerbad.ch/anlagen)
-  - periode: 2027-07-03–2027-10-17 · „Sommer 27: 03.07.27 - 17.10.27“ (https://leukerbad.ch/anlagen)
-- w23153684 [Lac des Vaux 2](https://www.openstreetmap.org/way/23153684) (Wallis) – verbier4vallees.ch
-  - periode: 2026-10-31–2027-02-12 · „31.10.26 - 12.02.27“ (https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_FR.pdf)
-  - periode: 2027-02-13–2027-04-18 · „13.02.27 - 18.04.27“ (https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_FR.pdf)
-  - periode: 2026-11-14–2026-11-29 · „14.11.26 - 29.11.26“ (https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_FR.pdf)
-  - periode: 2026-12-05–2027-02-12 · „05.12.26 - 12.02.27“ (https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_FR.pdf)
-  - periode: 2027-02-13–2027-04-18 · „13.02.27 - 18.04.27“ (https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_FR.pdf)
-- w23214322 [Lac des Vaux 1](https://www.openstreetmap.org/way/23214322) (Wallis) – verbier4vallees.ch
-  - periode: 2026-10-31–2027-02-12 · „31.10.26 - 12.02.27“ (https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_FR.pdf)
-  - periode: 2027-02-13–2027-04-18 · „13.02.27 - 18.04.27“ (https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_FR.pdf)
-  - periode: 2026-11-14–2026-11-29 · „14.11.26 - 29.11.26“ (https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_FR.pdf)
-  - periode: 2026-12-05–2027-02-12 · „05.12.26 - 12.02.27“ (https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_FR.pdf)
-  - periode: 2027-02-13–2027-04-18 · „13.02.27 - 18.04.27“ (https://verbier4vallees.ch/V4V-Website/Documents/Horaires-installations/HORAIRES_HIVER_FR.pdf)
 - w60049976 [Chemin de fer Aigle–Ollon–Monthey–Champéry](https://www.openstreetmap.org/way/60049976) (Wallis) – avoriaz.com
   - periode: 2026-12-11–2027-04-18 · „Ouverture de la station: 11 décembre au 18 avril“ (https://www.avoriaz.com/)
   - periode: 2027-06-12–2027-09-13 · „12 juin – 13 septembre“ (https://www.avoriaz.com/activites-ete/a-velo/horaires-et-ouvertures---bike-park-davoriaz-et-portes-du-soleil/)
@@ -836,6 +838,18 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2027-05-04–2027-09-05 · „Cervinia: Skibetrieb offen bis 02.06.2027 / Ski area open until 02.06.2027. Somm“ (https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-sommer/2027/Fahrplan%20Sommer%202027.pdf)
   - periode: 2026-10-24–2027-05-02 · „Cervinia: Skibetrieb offen bis 02.06.2027 / Ski area open until 02.06.2027. Somm“ (https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-sommer/2027/Fahrplan%20Sommer%202027.pdf)
   - periode: 2027-06-11–2027-06-11 · „2a) Offen bis 11.06.2027“ (https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-sommer/2027/Fahrplan%20Sommer%202027.pdf)
+- w33002191 [Gondelbahn Saas-Grund - Kreuzboden](https://www.openstreetmap.org/way/33002191) (Wallis) – saas-fee.ch
+  - periode: 2026-12-19–2027-01-31 · „19.12.2026 -31.01.2027“ (https://www.saas-fee.ch/de/services-informationen/tarife-fahrplaene-bergbahnen/fahrplaene-bergbahnen/fahrplaene-bergbahnen/winter/saas-grund)
+  - periode: 2027-05-27–2027-06-18 · „27.05.2027 - 18.06.2027“ (https://www.saas-fee.ch/de/services-informationen/tarife-fahrplaene-bergbahnen/fahrplaene-bergbahnen/fahrplaene-bergbahnen/sommer/saas-grund)
+  - periode: 2027-06-19–2027-08-29 · „19.06.2027 - 29.08.2027“ (https://www.saas-fee.ch/de/services-informationen/tarife-fahrplaene-bergbahnen/fahrplaene-bergbahnen/fahrplaene-bergbahnen/sommer/saas-grund)
+  - periode: 2027-05-27–2027-06-18 · „27.05.2027 - 18.06.2027“ (https://www.saas-fee.ch/de/services-informationen/tarife-fahrplaene-bergbahnen/fahrplaene-bergbahnen/fahrplaene-bergbahnen/sommer/saas-grund)
+  - periode: 2027-06-19–2027-08-29 · „19.06.2027 - 29.08.2027“ (https://www.saas-fee.ch/de/services-informationen/tarife-fahrplaene-bergbahnen/fahrplaene-bergbahnen/fahrplaene-bergbahnen/sommer/saas-grund)
+- w33041630 [Gondelbahn Kreuzboden - Hohsaas](https://www.openstreetmap.org/way/33041630) (Wallis) – saas-fee.ch
+  - periode: 2026-12-19–2027-01-31 · „19.12.2026 -31.01.2027“ (https://www.saas-fee.ch/de/services-informationen/tarife-fahrplaene-bergbahnen/fahrplaene-bergbahnen/fahrplaene-bergbahnen/winter/saas-grund)
+  - periode: 2026-12-19–2027-01-31 · „19.12.2026 -31.01.2027“ (https://www.saas-fee.ch/de/services-informationen/tarife-fahrplaene-bergbahnen/fahrplaene-bergbahnen/fahrplaene-bergbahnen/winter/saas-grund)
+  - periode: 2027-02-01–2027-04-04 · „01.02.2027 - 04.04.2027“ (https://www.saas-fee.ch/de/services-informationen/tarife-fahrplaene-bergbahnen/fahrplaene-bergbahnen/fahrplaene-bergbahnen/winter/saas-grund)
+  - periode: 2027-05-27–2027-06-18 · „27.05.2027 - 18.06.2027“ (https://www.saas-fee.ch/de/services-informationen/tarife-fahrplaene-bergbahnen/fahrplaene-bergbahnen/fahrplaene-bergbahnen/sommer/saas-grund)
+  - periode: 2027-06-19–2027-08-29 · „19.06.2027 - 29.08.2027“ (https://www.saas-fee.ch/de/services-informationen/tarife-fahrplaene-bergbahnen/fahrplaene-bergbahnen/fahrplaene-bergbahnen/sommer/saas-grund)
 - w44334075 [Plateau Rosa 1](https://www.openstreetmap.org/way/44334075) (Wallis) – matterhornparadise.ch
   - periode: 2027-06-02–2027-06-02 · „Cervinia: Skibetrieb offen bis 02.06.2027 / Ski area open until 02.06.2027. Somm“ (https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-sommer/2027/Fahrplan%20Sommer%202027.pdf)
   - periode: 2027-06-02–2027-06-02 · „Cervinia: Skibetrieb offen bis 02.06.2027 / Ski area open until 02.06.2027. Somm“ (https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-sommer/2027/Fahrplan%20Sommer%202027.pdf)
@@ -843,26 +857,25 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2026-10-24–2027-05-02 · „Cervinia: Skibetrieb offen bis 02.06.2027 / Ski area open until 02.06.2027. Somm“ (https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-sommer/2027/Fahrplan%20Sommer%202027.pdf)
   - periode: 2027-06-11–2027-06-11 · „2a) Offen bis 11.06.2027“ (https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-sommer/2027/Fahrplan%20Sommer%202027.pdf)
 - r3109006 [Merkurbergbahn: Bergfahrt](https://www.openstreetmap.org/relation/3109006) (Baden-Württemberg) – stadtwerke-baden-baden.de
-  - periode: 2026-12-05–2026-12-05 · „Die nächste Sondermüllsammlung findet am 05. Dezember auf dem Betriebsgelände de“ (https://www.stadtwerke-baden-baden.de/de/)
   - periode: 2026-10-05–2027-05-31 · „Vom 05.10.2026 bis 31.05.2027“ (https://www.stadtwerke-baden-baden.de/de/mobilitaet-freizeit/nahverkehr/fahrplanauskunft.php)
   - periode: 2026-08-03–2026-12-12 · „Vom 03.08.2026 bis 12.12.2026“ (https://www.stadtwerke-baden-baden.de/de/mobilitaet-freizeit/nahverkehr/fahrplanauskunft.php)
   - periode: 2026-07-30–2026-12-12 · „Vom 30.07.2026 bis 12.12.2026“ (https://www.stadtwerke-baden-baden.de/de/mobilitaet-freizeit/nahverkehr/fahrplanauskunft.php)
-  - periode: 2026-06-08–2026-11-23 · „Vom 08.06.2026 bis 23.11.2026“ (https://www.stadtwerke-baden-baden.de/de/mobilitaet-freizeit/nahverkehr/fahrplanauskunft.php)
+  - periode: 2026-11-30–2026-12-04 · „Vom 30.11.2026 bis 04.12.2026“ (https://www.stadtwerke-baden-baden.de/de/mobilitaet-freizeit/nahverkehr/fahrplanauskunft.php)
 - w327594324 [(ohne Namen)](https://www.openstreetmap.org/way/327594324) (Bayern) – ferienregion-nationalpark.de
   - periode: 2027-01-09–2027-03-14 · „09.01.27 - 14.03.27“ (https://www.ferienregion-nationalpark.de/)
   - periode: 2026-04-25–2026-11-08 · „Vom 25.04. bis 8.11. wird Freyung zum Zentrum…“ (https://www.ferienregion-nationalpark.de/)
-  - periode: 2027-01-09–2027-03-14 · „09.01.27 - 14.03.27“ (https://www.ferienregion-nationalpark.de/winter)
-  - periode: 2026-11-23–2026-11-30 · „Zeitraum: 23.11.2026 - 30.11.2026“ (https://www.ferienregion-nationalpark.de/uebernachten/pauschalendetail/woidwinter-2027)
+  - periode: 2026-12-04–2026-12-11 · „Zeitraum: 04.12.2026 - 11.12.2026“ (https://www.ferienregion-nationalpark.de/uebernachten/pauschalendetail/woidwinter-2027)
 - w601392843 [Skilift Laubenthal](https://www.openstreetmap.org/way/601392843) (Bayern) – naturpark-altmuehltal.de
   - periode: 2027-03-28–2027-10-31 · „28. März – 31. Oktober“ (https://www.naturpark-altmuehltal.de/service/infozentrum/counter/)
   - periode: 2026-11-01–2027-03-15 · „1. November – 15. März“ (https://www.naturpark-altmuehltal.de/service/infozentrum/counter/)
   - revision: 2026-12-24–2027-01-06 · „24. Dezember 2026 – 6. Januar 2027“ (https://www.naturpark-altmuehltal.de/service/infozentrum/counter/)
   - periode: 2026-03-14–2026-04-30 · „14.03.–30.04.2026“ (https://media.naturpark-altmuehltal.de/timm_dokumente/downloads/fahrplaene/fahrplanschiffahrtkelheim.pdf)
   - periode: 2026-10-05–2026-11-08 · „05.10.–08.11.2026“ (https://media.naturpark-altmuehltal.de/timm_dokumente/downloads/fahrplaene/fahrplanschiffahrtkelheim.pdf)
-- w41382337 [Skiarea Heubach](https://www.openstreetmap.org/way/41382337) (Thüringen) – skiarea-heubach.com
-  - periode: 2026-02-26–2026-03-02 · „26. Februar 2026 – 2. März 2026“ (https://www.skiarea-heubach.com/)
-  - periode: 2026-02-26–2026-03-06 · „26. Februar 2026 – 6. März 2026“ (https://www.skiarea-heubach.com/)
-- w20811380 [Piz Sorega](https://www.openstreetmap.org/way/20811380) (Bozen) – altabadia.org, south-tirol.com
+- w155835298 [Trincerone - Livrio](https://www.openstreetmap.org/way/155835298) (Bozen) – passostelvio.eu
+  - periode: 2026-05-30–2026-05-30 · „Offene Einrichtungen ab dem 30 Mai 2026“ (https://passostelvio.eu/de/home-de/)
+  - periode: 2027-06-01–2027-07-31 · „GEÖFFNET VON JUNI BIS ENDE JULI AB 5 UHR MIT RESERVIERUNG und gegen Gebühr.“ (https://passostelvio.eu/de/home-de/)
+  - periode: 2027-05-01–2027-11-30 · „Der Stelvio-Gletscher ist das größte Sommerskigebiet der Alpen, das von Mai bis “ (https://passostelvio.eu/de/anlagen/)
+- w20811380 [Piz Sorega](https://www.openstreetmap.org/way/20811380) (Bozen) – altabadia.org, south-tirol.com, valgardena.it
   - periode: 2026-12-04–2027-04-04 · „Offen: 04.12.2026 - 04.04.2027“ (https://www.altabadia.org/de/dolomites/unterwegs-im-sommer/freizeitparks-in-den-bergen)
   - periode: 2026-06-13–2026-10-04 · „13.06. - 04.10.2026: 8.30 am to 5.30 pm“ (https://www.south-tirol.com/hiking-holidays-south-tyrol/opening-hours-cableways)
   - periode: 2026-05-30–2026-10-18 · „30.05. - 18.10.2026: 9.00 am to 5.00 pm“ (https://www.south-tirol.com/hiking-holidays-south-tyrol/opening-hours-cableways)
@@ -872,29 +885,35 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - periode: 2026-06-13–2026-09-27 · „13.06.2026 - 27.09.2026“ (https://www.altabadia.org/de/dolomites/unterwegs-im-sommer/aufstiegsanlagen)
   - periode: 2026-06-13–2026-10-04 · „13.06.2026 - 04.10.2026“ (https://www.altabadia.org/de/dolomites/unterwegs-im-sommer/aufstiegsanlagen)
   - periode: 2026-06-13–2026-09-27 · „Pralongiá Sessellift 6 15 13.06.2026 - 27.09.2026 08:30 - 17:30“ (https://www.altabadia.org/de/dolomites/unterwegs-im-sommer/aufstiegsanlagen)
-  - periode: 2026-12-04–2027-04-04 · „Alta Badia: 4 December 2026 – 4 April 2027“ (https://www.south-tirol.com/ski-holidays-south-tyrol/skiing/opening-hours-skiing-areas)
-- w20851186 [Pralongià](https://www.openstreetmap.org/way/20851186) (Bozen) – altabadia.org, south-tirol.com
+  - periode: 2026-12-04–2027-04-04 · „04.12.2026 - 04.04.2027“ (https://www.altabadia.org/de/pistenplan-alta-badia/skilifte-alta-badia)
+  - periode: 2026-12-04–2027-04-04 · „04.12.2026 - 04.04.2027“ (https://www.altabadia.org/de/pistenplan-alta-badia/skilifte-alta-badia)
+- w20851186 [Pralongià](https://www.openstreetmap.org/way/20851186) (Bozen) – altabadia.org, south-tirol.com, valgardena.it
   - periode: 2026-06-13–2026-09-27 · „13.06.2026 - 27.09.2026“ (https://www.altabadia.org/de/dolomites/unterwegs-im-sommer/aufstiegsanlagen)
   - periode: 2026-06-13–2026-10-04 · „13.06.2026 - 04.10.2026“ (https://www.altabadia.org/de/dolomites/unterwegs-im-sommer/aufstiegsanlagen)
   - periode: 2026-06-13–2026-09-27 · „Pralongiá Sessellift 6 15 13.06.2026 - 27.09.2026 08:30 - 17:30“ (https://www.altabadia.org/de/dolomites/unterwegs-im-sommer/aufstiegsanlagen)
-  - periode: 2026-12-04–2027-04-04 · „Alta Badia: 4 December 2026 – 4 April 2027“ (https://www.south-tirol.com/ski-holidays-south-tyrol/skiing/opening-hours-skiing-areas)
+  - periode: 2026-12-04–2027-04-04 · „04.12.2026 - 04.04.2027“ (https://www.altabadia.org/de/pistenplan-alta-badia/skilifte-alta-badia)
+  - periode: 2026-12-04–2027-04-04 · „04.12.2026 - 04.04.2027“ (https://www.altabadia.org/de/pistenplan-alta-badia/skilifte-alta-badia)
 - w28848172 [Taser Seilbahn](https://www.openstreetmap.org/way/28848172) (Bozen) – taseralm.com
   - periode: 2026-12-25–2027-01-02 · „25.12.2026 - 02.01.2027Winter Special auf der Taser Alm 7=6“ (https://www.taseralm.com/de/)
   - periode: 2027-01-02–2027-01-06 · „02.01. - 06.01.2027Neues Jahr, neues Glück! 4=3“ (https://www.taseralm.com/de/)
   - periode: 2027-05-01–2027-05-08 · „01.05. - 08.05.2027Yoga Week 7=5“ (https://www.taseralm.com/de/)
   - periode: 2027-05-01–2027-07-03 · „01.05. - 03.07.2027ALM.AUSZEIT 4=3“ (https://www.taseralm.com/de/)
   - periode: 2027-05-01–2027-05-05 · „01.05. - 05.05.2027“ (https://www.taseralm.com/de/)
-- w30067736 [Pralongià II](https://www.openstreetmap.org/way/30067736) (Bozen) – altabadia.org, south-tirol.com
+- w30067736 [Pralongià II](https://www.openstreetmap.org/way/30067736) (Bozen) – altabadia.org, south-tirol.com, valgardena.it
   - periode: 2026-06-13–2026-09-27 · „13.06.2026 - 27.09.2026“ (https://www.altabadia.org/de/dolomites/unterwegs-im-sommer/aufstiegsanlagen)
   - periode: 2026-06-13–2026-10-04 · „13.06.2026 - 04.10.2026“ (https://www.altabadia.org/de/dolomites/unterwegs-im-sommer/aufstiegsanlagen)
   - periode: 2026-06-13–2026-09-27 · „Pralongiá Sessellift 6 15 13.06.2026 - 27.09.2026 08:30 - 17:30“ (https://www.altabadia.org/de/dolomites/unterwegs-im-sommer/aufstiegsanlagen)
-  - periode: 2026-12-04–2027-04-04 · „Alta Badia: 4 December 2026 – 4 April 2027“ (https://www.south-tirol.com/ski-holidays-south-tyrol/skiing/opening-hours-skiing-areas)
+  - periode: 2026-12-04–2027-04-04 · „04.12.2026 - 04.04.2027“ (https://www.altabadia.org/de/pistenplan-alta-badia/skilifte-alta-badia)
+  - periode: 2026-12-04–2027-04-04 · „04.12.2026 - 04.04.2027“ (https://www.altabadia.org/de/pistenplan-alta-badia/skilifte-alta-badia)
 - w36114517 [Tarscher Alm Sessellift](https://www.openstreetmap.org/way/36114517) (Bozen) – bergbahnen-latsch.com
-  - periode: 2026-10-19–2027-05-05 · „(19.10. - 05.05.2027)“ (https://bergbahnen-latsch.com/de/sessellift-tarscher-alm)
   - periode: 2026-10-19–2027-05-05 · „(19.10. - 05.05.2027)“ (https://bergbahnen-latsch.com/de/)
-  - periode: 2026-10-19–2027-05-05 · „(19.10. - 05.05.2027)“ (https://bergbahnen-latsch.com/de/sessellift-tarscher-alm/betriebszeiten)
-  - periode: 2026-05-09–2026-10-18 · „Saison: 09.05.2026 - 18.10.2026“ (https://bergbahnen-latsch.com/de/sessellift-tarscher-alm/betriebszeiten)
-  - periode: 2026-05-09–2026-06-07 · „09.05.-07.06.2026 & 07.09.-18.10.2026“ (https://bergbahnen-latsch.com/de/sessellift-tarscher-alm/betriebszeiten)
+  - periode: 2026-10-19–2027-05-05 · „(19.10. - 05.05.2027)“ (https://bergbahnen-latsch.com/de/sessellift-tarscher-alm)
+  - periode: 2026-10-19–2027-05-05 · „(19.10. - 05.05.2027)“ (https://bergbahnen-latsch.com/de/seilbahn-st-martin/betriebszeiten)
+  - periode: 2026-11-01–2027-03-31 · „vom 01.11. bis 31.03.“ (https://bergbahnen-latsch.com/de/seilbahn-st-martin/betriebszeiten)
+  - periode: 2027-04-01–2027-10-31 · „vom 01.04. bis 31.10.“ (https://bergbahnen-latsch.com/de/seilbahn-st-martin/betriebszeiten)
+- w41876001 [Monte Piz](https://www.openstreetmap.org/way/41876001) (Bozen) – valgardena.it
+  - periode: 2026-12-04–2027-03-28 · „04.12. - 28.03.2027“ (https://www.valgardena.it/de/winterurlaub-dolomiten/pisten-lifte-groeden/offene-anlagen/)
+  - periode: 2026-12-17–2027-04-04 · „17.12. - 04.04.2027“ (https://www.valgardena.it/de/winterurlaub-dolomiten/pisten-lifte-groeden/offene-anlagen/)
 - w48068313 [Kanzel](https://www.openstreetmap.org/way/48068313) (Bozen) – seilbahnensulden.it
   - periode: 2026-06-13–2026-06-19 · „Vom 13. Juni 2026 bis 19. Juni 2026 Wechselbetrieb (siehe Tabelle)“ (https://seilbahnensulden.it/betriebszeiten/)
   - periode: 2026-09-14–2026-09-27 · „Vom 14. September 2026 bis 27. September 2026 Wechselbetrieb (siehe Tabelle)“ (https://seilbahnensulden.it/betriebszeiten/)
@@ -915,53 +934,55 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 
 ## A3. Abschnitte mit Bahnnamen, die zu keiner Bahn der Kartendaten passen (Zuordnung über "alias")
 
-- **valgardena.it**: „Alba - Ciampac Kabinenbahn“ (2026-12-04–2027-04-04); „Alba - Col dei Rossi Seilbahn“ (2026-12-04–2027-04-04); „Buffaure di sotto Sessellift 4“ (2026-12-04–2027-04-04); „Campo scuola Ciampedie Sessellift 4“ (2026-12-04–2027-03-29); „Canazei - Pecol Kabinenbahn“ (2026-12-04–2027-04-04); „Ciavazes - Grohmann Sessellift 4“ (2026-12-04–2027-04-04); „Cir Sessellift 4“ (2026-12-04–2027-04-04); „Col de Lin Skilift“ (2026-12-20–2027-03-01); „Col de Valvacin Kabinenbahn“ (2026-12-04–2027-04-04); „Delle Baite Skilift“ (2026-12-04–2027-04-04) · Bahnen der Karte: r1257010 Standseilbahn Raschötz, w172645946 Langkofelschartenbahn, w24310102 Piz Seteur 1, w24310104 Città dei Sassi, w24310616 Cir, w26480774 St. Ulrich - Furnes, w28461148 Comici I, w28461149 Piza Pranseies, w29916208 Cisles, w29980415 Saslong, w29980480 Sochers - Ciampinoi, w29980593 Monte Seura, w29980640 Tramans, w29982303 Piz Sella
+- **valgardena.it**: „Abrusé Skilift“ (2026-12-04–2027-04-04); „Alba - Ciampac Kabinenbahn“ (2026-12-04–2027-04-04); „Alba - Col dei Rossi Seilbahn“ (2026-12-04–2027-04-04); „Alpenrose Sessellift 6“ (2026-12-04–2027-04-11); „Antercrëp Sessellift 6“ (2026-12-12–2027-04-04); „Arabba Fly Sessellift 6“ (2026-12-04–2027-04-04); „Armentarola Skilift“ (2026-12-04–2027-03-30); „Boé Kabinenbahn“ (2026-12-04–2027-04-04); „Buffaure di sotto Sessellift 4“ (2026-12-04–2027-04-04); „Burz Sessellift 4“ (2026-12-04–2027-04-04) · Bahnen der Karte: r1257010 Standseilbahn Raschötz, w172645946 Langkofelschartenbahn, w24310102 Piz Seteur 1, w24310104 Città dei Sassi, w24310616 Cir, w26480774 St. Ulrich - Furnes, w28461148 Comici I, w28461149 Piza Pranseies, w29916208 Cisles, w29980415 Saslong, w29980480 Sochers - Ciampinoi, w29980593 Monte Seura, w29980640 Tramans, w29982303 Piz Sella
 - **rinerhorn.ch**: „2er-Sesselbahn Zügenhüttli“ (nur Uhrzeiten); „4er Gondel Madrisa: Klosters Dorf – Saaseralp“ (nur Uhrzeiten); „6er-Sesselbahn Schaffürggli“ (nur Uhrzeiten); „Albeina I (Tellerlift)“ (nur Uhrzeiten); „Albeina II (Bügellift)“ (nur Uhrzeiten); „Bolgen | Tal-Skilift“ (nur Uhrzeiten); „Bräma Jet | 4er Sesselbahn“ (nur Uhrzeiten); „Carjöl – Carjöler Rank | 2er Sesselbahn“ (nur Uhrzeiten); „Carjöler Rank – Fuxägufer | 2er Sesselbahn“ (nur Uhrzeiten); „Clavadeler Bubble | 6er Sesselbahn“ (nur Uhrzeiten) · Bahnen der Karte: w37088200 Rinerhornbahn, w27332718 Gotschnaboden - Gotschnagrat
 - **davosklostersmountains.ch**: „2er-Sesselbahn Zügenhüttli“ (nur Uhrzeiten); „4er Gondel Madrisa: Klosters Dorf – Saaseralp“ (nur Uhrzeiten); „6er-Sesselbahn Schaffürggli“ (nur Uhrzeiten); „Albeina I (Tellerlift)“ (nur Uhrzeiten); „Albeina II (Bügellift)“ (nur Uhrzeiten); „Davos - Ischalp | 1. Sektion Pendelbahn“ (nur Uhrzeiten); „Davos – Höhenweg | 1. Sektion Standseilbahn“ (nur Uhrzeiten); „Dörfji – Pischa | Pendelbahn“ (nur Uhrzeiten); „Glaris – Jatzmeder | 6er Gondelbahn“ (nur Uhrzeiten); „Heidlift“ (nur Uhrzeiten) · Bahnen der Karte: w20011876 Gipfelbahn, r16736255 Parsennbahn, w20011871 Klosters - Gotschnaboden, w20011872 Gruobenalp, w20011874 Totalp, w20011877 Schiferbahn 1, w20011878 Schiferbahn 2, w27332718 Gotschnaboden - Gotschnagrat, w29256538 Parsenn Rapid, w29258980 Parsennhüttenbahn, w29262311 Jakobshornbahn Sektion 1, w29262312 Clavadeler Bubble, w29262320 Jatz Quattro, w29262641 Usser Isch-Express
 - **bergbahnen-samnaun.ch**: „Alp Trider Sattelbahn N6“ (nur Uhrzeiten); „Bodenalpsessellift“ (nur Uhrzeiten); „DOPPELSTÖCKIGE PENDELBAHN (L1)“ (nur Uhrzeiten); „Doppelstockbahn/Zubringerbahnen L1/L2“ (nur Uhrzeiten); „Flimjochbahn“ (nur Uhrzeiten); „Gampenbahn“ (nur Uhrzeiten); „Gratbahn“ (nur Uhrzeiten); „Pardatschgratbahn“ (nur Uhrzeiten); „SILVRETTASEILBAHN AG“ (nur Uhrzeiten); „Schwarzwasserlift“ (nur Uhrzeiten) · Bahnen der Karte: w26385251 Luftseilbahn Samnaun, w306691770 Pardoramabahn, w48045067 Silvretta Bahn, w1547810965 Silvrettabahn II, w22995030 Silvrettabahn I, w22995063 Fimbabahn II, w1547810647 Fimbabahn I
+- **alpenbahnen-spitzingsee.de**: „A Stümpfling-4er-Sesselbahn“ (nur Uhrzeiten); „B Sutten-4er-Sesselbahn“ (nur Uhrzeiten); „I Lyralift“ (nur Uhrzeiten); „J Bayernhanglift“ (nur Uhrzeiten); „K Nordhang Zubringerlift“ (nur Uhrzeiten); „Roßkopf-2er-Sesselbahn“ (nur Uhrzeiten); „Sutten-Sesselbahn“ (nur Uhrzeiten) · Bahnen der Karte: w24311611 Taubensteinbahn, w25189348 Stümpflingbahn, w27516937 Suttenbahn, w86701934 Roßkopfbahn
+- **panoramabahn.at**: „A1 Hahnenkammbahn“ (nur Uhrzeiten); „B1 Fleckalmbahn“ (nur Uhrzeiten); „B2 Maierlbahn“ (nur Uhrzeiten); „G9 Panoramabahn II“ (nur Uhrzeiten); „H1 Hornbahn I“ (nur Uhrzeiten); „H2 Hornbahn II“ (nur Uhrzeiten) · Bahnen der Karte: w30857535 Panoramabahn Kitzbüheler Alpen I, w40912356 Panoramabahn Kitzbüheler Alpen II, w126761597 Panoramabahn Kaiser Maximilian
 - **ischgl.com**: „Alp Trida Ecklift“ (nur Uhrzeiten); „Alp Trider Sattelbahn“ (nur Uhrzeiten); „Bodenalpsessellift“ (nur Uhrzeiten); „Doppelstöckige Pendelbahn und Luftseilbahn“ (nur Uhrzeiten); „Tallift und Förderbänder Musella“ (nur Uhrzeiten); „Übungslift Mathon“ (nur Uhrzeiten) · Bahnen der Karte: w142587944 Sonnenbahn, w142587945 Pardatschgratbahn, w1453169986 Sassgalunbahn, w1453169988 Höllbodenbahn, w1547810647 Fimbabahn I, w1547810965 Silvrettabahn II, w22995030 Silvrettabahn I, w22995063 Fimbabahn II, w22995076 Zeblasbahn, w22995077 Palinkopfbahn, w22995110 Idjochbahn, w22995115 Flimjochbahn, w22995122 Paznauner Thayabahn, w22995123 Bodenalpbahn
 - **hoch-ybrig.ch**: „(Zubringerbahn Unteriberg)“ (nur Uhrzeiten); „3S-Bahn Hoch-Ybrig“ (nur Uhrzeiten); „Skilift Alpstubli“ (nur Uhrzeiten); „Skilift Kulm“ (nur Uhrzeiten); „Skilift Roggen“ (nur Uhrzeiten); „Skilift St. Johannisberg“ (nur Uhrzeiten) · Bahnen der Karte: w22995262 TRI-Line Weglosen-Seebli, w22995264 Sesselbahn Hesisbol, w22995265 Sesselbahn Spirstock, w22995266 Sesselbahn Laucheren, w26800391 Sesselbahn Sternen, w308686014 Sesselbahn Laucherenstöckli
+- **auenfeldjet.at**: „Albonabahn I“ (nur Uhrzeiten); „Bergbahn Oberlech“ (2026-06-27–2026-10-04); „Flexenbahn“ (nur Uhrzeiten); „Hexenbodenbahn“ (nur Uhrzeiten); „Zürs: Übungshang = 3, Babylift = 1“ (2026-12-02–2026-12-02, 2026-12-04–2026-12-04, 2026-12-11–2026-12-11) · Bahnen der Karte: w203110042 Auenfeldjet, w49852997 Sonnenkopfbahn, w29105307 Salober-Jet, w29710303 Galzigbahn, w30765708 Gampenbahn, w23103022 Kapallbahn, w29710874 Vallugabahn II, w29710812 Vallugabahn I, w29713679 Rendlbahn, w105896648 Rüfikopfbahn I, w105896650 Rüfikopfbahn II, w127683356 Petersbodenbahn, w156311727 Zugerbergbahn, w149824162 Seekopfbahn
+- **5schaetze.at**: „ADVENTFAHRPLAN DER SCHAFBERGBAHN“ (2026-11-20–2026-12-20); „Die SchafbergBahn ist wie folgt in Betrieb“ (2026-11-20–2026-12-20, 2026-12-26–2027-01-03); „Frühlingsfahrplan 2026 der SchafbergBahn“ (2026-03-07–2026-04-12, 2026-04-02–2026-04-06, 2026-04-18–2026-04-24); „Schafbergbahn“ (2026-12-06–2026-12-06, 2026-12-07–2026-12-07, 2026-12-08–2026-12-08) · Bahnen der Karte: w1472448623 St. Wolfgang – Schafbergspitze, w25630232 SBB: Schafbergspitze => St. Wolfgang, w25630229 SBB: Schafbergspitze => St. Wolfgang, w262671502 St. Wolfgang – Schafbergspitze, w58379420 Festungsbahn
 - **lifte-graen.com**: „Doppelschlepplift Schachen II“ (2026-12-11–2026-12-13, 2026-12-19–2027-04-29); „Mühlhanglift für Mountainbiker - Zöblen“ (2027-05-16–2027-05-30, 2027-07-04–2027-09-05); „Schlepplift Ressebichl“ (2026-12-25–2027-03-14); „Zöblen - Rohnenspitze“ (2026-12-25–2027-03-14) · Bahnen der Karte: w24740887 Füssener Jöchle, w26296946 Gondelbahn Neunerköpfle, w29705420 Wannenjochbahn
 - **saentisbahn.ch**: „Bahn ausser Betrieb“ (2026-04-30–2026-04-30, 2026-12-17–2026-12-17, 2026-12-18–2026-12-18); „Säntis Schwebebahn“ (2026-12-18–2026-12-18); „Wann fährt die Bahn wieder?“ (2027-12-18–2027-12-18); „Warum wird eine neue Bahn gebaut?“ (2027-04-06–2027-04-06) · Bahnen der Karte: w148273799 Luftseilbahn Schwägalp-Säntis
-- **zugspitze.de**: „GLETSCHERBAHN“ (nur Uhrzeiten); „Gletscherbahn“ (2026-11-23–2026-11-26, 2027-04-12–2027-04-16, 2027-04-19–2027-04-23); „Gletscherbahn cable car“ (2026-11-23–2026-11-26, 2027-04-12–2027-04-16, 2027-04-19–2027-04-23); „Zahnradbahn-Talstrecke“ (2027-05-03–2027-05-14) · Bahnen der Karte: w202429911 Kreuzwankl Ski Express, w202429924 Längenfelderbahn, w205541419 Hexenkesselbahn, w205541420 Kandahar-Express, w23948552 Alpspitzbahn, w23948605 Hochalmbahn, w23948696 Kreuzeckbahn, w24952444 Hausbergbahn, w26186941 Bayerische Zugspitzbahn, w30100450 Sonnenkar, w30100452 Wetterwandeckbahn, w547665876 Seilbahn Zugspitze, w837978514 Zugspitz-Gletscherbahn, w90045693 Bayerische Zugspitzbahn
+- **zugspitze.de**: „GLETSCHERBAHN“ (nur Uhrzeiten); „Gletscherbahn“ (2027-04-12–2027-04-16, 2027-04-19–2027-04-23, 2027-04-26–2027-04-29); „Gletscherbahn cable car“ (2027-04-12–2027-04-16, 2027-04-19–2027-04-23, 2027-04-26–2027-04-29); „Zahnradbahn-Talstrecke“ (2027-05-03–2027-05-14) · Bahnen der Karte: r172233 Bayerische Zugspitzbahn, r3729659 Zugspitzplatt => Garmisch-Partenkirchen, w202429911 Kreuzwankl Ski Express, w202429924 Längenfelderbahn, w205541419 Hexenkesselbahn, w205541420 Kandahar-Express, w23948552 Alpspitzbahn, w23948605 Hochalmbahn, w23948696 Kreuzeckbahn, w24952444 Hausbergbahn, w30100450 Sonnenkar, w30100452 Wetterwandeckbahn, w547665876 Seilbahn Zugspitze, w837978514 Zugspitz-Gletscherbahn
 - **south-tirol.com**: „Chairlift Haunold“ (2026-05-15–2026-11-01, 2026-05-16–2026-11-08, 2026-05-23–2026-06-20); „Chairlift Mittager 🚲“ (2026-05-14–2026-10-04, 2026-05-14–2026-11-07, 2026-05-23–2026-09-06); „Chairlift Obereggen-Oberholz“ (2026-06-06–2026-10-04); „Helmjet Sexten 🚲“ (2026-05-23–2026-10-11, 2026-06-06–2026-10-11, 2026-10-12–2026-11-01) · Bahnen der Karte: w1342952100 La Crusc 1, w20811380 Piz Sorega, w20812150 La Fraina, w20812151 La Brancia, w20812152 Braia Fraida, w20812154 Arlara, w20851186 Pralongià, w20851786 Boè, w20852467 Gardenaccia, w20852469 Doninz, w20853456 Col Alto, w20853458 Costes da l'Ega, w20853461 Col Pradat, w20853463 Forcelles
 - **saalbach.com**: „Übungslift Kreuzkapelle“ (nur Uhrzeiten); „Übungslift Viehhofen“ (nur Uhrzeiten); „Übungslift Vorderglemm“ (nur Uhrzeiten) · Bahnen der Karte: w1339474428 12er NORD, w143200349 Schattberg X-Press II, w143200350 Asitzkogelbahn, w1514822049 Reiterkogelbahn II, w152256443 Almbahn, w172452102 Unterschwarzachbahn, w208040594 Wetterkreuz 6er, w26561944 Schönleitenbahn I, w26561945 Magic 6er (Bergeralm), w26561946 Schönleiten 6er, w26561947 Polten 8er, w26561949 Muldenbahn 8er, w26561950 Asitzbahn I, w29199055 Panorama 6er
-- **5schaetze.at**: „ADVENTFAHRPLAN DER SCHAFBERGBAHN“ (2026-11-20–2026-12-20); „Die SchafbergBahn ist wie folgt in Betrieb“ (2026-11-20–2026-12-20, 2026-12-26–2027-01-03); „Frühlingsfahrplan 2026 der SchafbergBahn“ (2026-03-07–2026-04-12, 2026-04-02–2026-04-06, 2026-04-18–2026-04-24) · Bahnen der Karte: w58379420 Festungsbahn
 - **riesneralm.at**: „Kinderland - Krispini Express“ (nur Uhrzeiten); „Kinderland - Tellerkomfortlift“ (nur Uhrzeiten); „Krispini-JET“ (nur Uhrzeiten) · Bahnen der Karte: w100071732 Panorama-6er, w51103776 Riesnerbahn, w51103777 Krispenbahn
-- **serfaus-fiss-ladis.at**: „Kleinlift Laustal“ (nur Uhrzeiten); „Kleinlift Lazid“ (nur Uhrzeiten); „U-Bahn Serfaus“ (nur Uhrzeiten) · Bahnen der Karte: w1327165896 Scheidbahn, w148619062 Masnerkopfbahn, w156106192 Almbahn, w156106206 Familienbahn Gampen, w156106223 Lazidbahn, w156388942 Laustalbahn, w22329130 Planseggbahn, w22329131 Alpkopf, w22329135 Obere Scheidbahn, w22329136 Scheidbahn, w22329138 Arrezjochbahn, w22329139 Pezidbahn, w22367414 Sunliner, w22367445 Sonnenbahn Ladis-Fiss
-- **grimselwelt.ch**: „Gersteneggbahn“ (2027-06-04–2027-10-24); „Reichenbachfall-Bahn“ (2027-05-01–2027-10-03); „Tällibahn“ (2027-05-08–2027-10-24) · Bahnen der Karte: r2446726 Meiringen => Reichenbachfall, r2446727 Reichenbachfall => Meiringen, w227029330 Oberaarbahn 1, w231867556 Sidelhornbahn, w239228349 Hospizbahn, w263796277 Oberaarbahn 2, w84087137 Tällibahn (Pendelbahn Fuhren - Birchlaui), r21379277 Gelmerbahn
+- **alpbachtal.at**: „Ab Wien Westbahnhof: 5x täglich (Westbahn)“ (2024-12-20–2025-03-23, 2025-02-05–2025-03-16); „Genussgondel“ (nur Uhrzeiten); „Wiedersbergerhornbahn in Alpbach“ (nur Uhrzeiten) · Bahnen der Karte: w36014829 Reitherkogelbahn, w35334503 Wiedersbergerhornbahn (Sektion I), w50594396 Wiedersbergerhornbahn (Sektion II), w50594393 Pöglbahn, w38216160 Schatzbergbahn II, w38216389 Schatzbergbahn I
 - **madrisa.ch**: „4er Gondel Madrisa: Klosters Dorf – Saaseralp“ (nur Uhrzeiten); „Heidlift“ (nur Uhrzeiten); „Skilift Madrisa“ (nur Uhrzeiten) · Bahnen der Karte: w20011871 Klosters - Gotschnaboden, w27332718 Gotschnaboden - Gotschnagrat, w30283377 Madrisabahn, w30283380 Zügenhüttli, w51736898 Schaffürggli
 - **engelberg.ch**: „6er-Sessellift Jochpass-Engstlen“ (2026-06-13–2026-10-25); „Bielen Bahn“ (nur Uhrzeiten); „Rundwanderung Fürenalp + Äbnetbahn“ (nur Uhrzeiten) · Bahnen der Karte: w330526077 Luftseilbahn Grafenort-Brunniswald, w40399282 Trübsee – Jochpass, w14968166 Sessellift Ice Flyer
-- **alpenbahnen-spitzingsee.de**: „A Stümpfling-4er-Sesselbahn“ (nur Uhrzeiten); „Sutten-Sesselbahn“ (nur Uhrzeiten); „Taubenstein-Kabinenbahn“ (nur Uhrzeiten) · Bahnen der Karte: w24311611 Taubensteinbahn, w25189348 Stümpflingbahn, w27516937 Suttenbahn, w86701934 Roßkopfbahn
-- **kampenwand.de**: „Die Bergbahn am Chiemsee“ (2027-07-01–2027-09-14); „Sie befinden sich hier: Kampenwandseilbahn“ (…–2026-11-08); „der Kampenwandseilbahn“ (nur Uhrzeiten) · Bahnen der Karte: w29381026 Kaltwasserlift, w29381028 Roßleitenlift, w8033948 Kampenwandbahn
+- **chaeserrugg.ch**: „Erneuerung Skilift Chäserrugg“ (2026-11-07–2026-11-07, 2026-11-08–2026-11-08); „Sesselbahn Ruestel“ (2026-11-02–2026-12-18, 2026-12-19–2027-03-29, 2026-12-19–2027-04-04); „Skilift Chäserrugg“ (2026-12-19–2027-04-04) · Bahnen der Karte: r15803671 Iltiosbahn: Unterwasser → Iltios, w1526251876 Gondelbahn Stöfeli-Chäserrugg, w207467174 Sesselbahn/Gondelbahn Alt St.Johann-Sellamatt, w221516580 Standseilbahn Unterwasser-Iltios, w22722498 Sesselbahn Zinggen-Ruestel, w22722504 Luftseilbahn Iltios-Chäserrugg, w390223469 Gondelbahn Espel-Stöfeli
+- **kampenwand.de**: „Die Bergbahn am Chiemsee“ (2027-07-01–2027-09-14); „Sie befinden sich hier: Kampenwandseilbahn“ (2026-11-27–2026-11-27, …–2026-11-08); „der Kampenwandseilbahn“ (nur Uhrzeiten) · Bahnen der Karte: w29381026 Kaltwasserlift, w29381028 Roßleitenlift, w8033948 Kampenwandbahn
+- **ahrntal.com**: „BRUGGERLIFT“ (nur Uhrzeiten); „FAMILY SKILIFT WEIßENBACH“ (nur Uhrzeiten); „STEINHAUSLIFT“ (nur Uhrzeiten) · Bahnen der Karte: w51046043 Pichler, w29202499 Speikboden, w29202500 Seenock, w29202662 Sonnklar, w50650081 Alm-Express, w93842867 Bernhard Glück
 - **katrinseilbahn.com**: „Frühjahrsrevision, Seilbahn geschlossen“ (2027-04-03–2027-11-08); „Herbstrevision, Seilbahn geschlossen“ (2026-12-19–2027-02-28) · Bahnen der Karte: w25638436 Katrinseilbahn
 - **duerrnberg.at**: „4. Doppelsessellift“ (nur Uhrzeiten); „Doppelsessellift“ (nur Uhrzeiten) · Bahnen der Karte: w39725510 Zinken
+- **bergbahnen-werfenweng.com**: „Schlepplift Barbarahof“ (nur Uhrzeiten); „Tellerlift Weissacherwiese“ (nur Uhrzeiten) · Bahnen der Karte: w154888271 4er-Sessellift Strussing, w154888273 4er-Sessellift Ladenberg, w247041880 8er-Kabinenbahn Rosnerköpfl, w37108997 8er-Kabinenbahn IKARUS
 - **soelden.com**: „Im Lift rauf, im Flow runter“ (2026-07-03–2026-08-23); „We lift you up“ (2026-06-04–2026-10-04) · Bahnen der Karte: r6204961 Zentrum Shuttle, w140592069 Schwarze Schneid II, w1547800361 Rotkogl I, w24189362 Hainbachkar, w24189364 Silberbrünnl, w24189365 Giggijoch, w24189366 Roßkirplbahn, w24189367 Langeggbahn, w28523287 Tiefenbachbahn, w28523289 Seiterkar, w28523290 Schwarze Schneid I, w29330800 Giggijochbahn, w30247784 Gletscherexpress, w30247788 Schwarzkogl
 - **glungezerbahn.at**: „bei der Talstation der Glungezerbahn,“ (nur Uhrzeiten); „bei der Talstation der Patscherkofelbahn,“ (nur Uhrzeiten) · Bahnen der Karte: w146759719 Glungezerbahn I, w54302055 Schartenkogel-Express, w842247153 Tulfein Express (Glungezerbahn II)
 - **skiwelt.at**: „Bergbahn ErlebnisCard 2027“ (2027-05-01–2027-11-07); „Ein- und MehrtageskarteBergbahn ErlebnisCard“ (2027-09-18–2027-11-07) · Bahnen der Karte: w117122123 Alpenrosenbahn II, w138963419 Filzbodenbahn, w145634136 KiWest, w20457679 Zinsbergbahn, w20457788 Kälbersalvenbahn, w20458020 Muldenbahn, w222877978 Salvenbahn I, w22946445 Schneeberg, w23249316 Hochbrixen, w23443730 Astbergbahn, w23443731 Sonnenlift, w23443732 Jochbahn, w28927158 Foischingbahn, w28927186 Salvenbahn II
 - **tannheimertal.com**: „Bergbahn Grän“ (2026-12-11–2026-12-13); „Zöblen - Rohnenspitze“ (2026-12-25–2027-03-14) · Bahnen der Karte: w24740887 Füssener Jöchle, w26296946 Gondelbahn Neunerköpfle, w28188063 Doppelsessellift Neunerköpfle, w29705420 Wannenjochbahn, w29705435 Rohnenspitzbahn, w47013597 Jochalpe
-- **hintertuxergletscher.at**: „Secco-Gondel“ (2026-10-02–2026-10-02); „Tallift Hinteranger“ (nur Uhrzeiten) · Bahnen der Karte: w1054061897 Lärmstange 1, w1458666414 Tuxer Ferner, w390185349 Lärmstange 2, w4388461 8er Sommerberg, w4388462 Gletscherbus 1, w4388465 Tuxerjoch, w4388468 Sommerberg, w4388469 Gletscherbus 2, w4388470 Fernerhaus, w4388471 Gletscherbus 3, w4388472 Schlegeis, w4388476 Gefrorene Wand, w4388477 Gefrorene Wand 3b
+- **hintertuxergletscher.at**: „Secco-Gondel“ (2026-10-02–2026-10-02); „Tallift Hinteranger“ (nur Uhrzeiten) · Bahnen der Karte: w1054061897 Lärmstange 1, w1458666414 10er Tuxer Ferner, w390185349 Lärmstange 2, w4388461 8er Sommerberg, w4388462 Gletscherbus 1, w4388465 Tuxerjoch, w4388468 Sommerberg, w4388469 Gletscherbus 2, w4388470 4er Fernerhaus, w4388471 Gletscherbus 3, w4388472 Schlegeis, w4388476 Gefrorene Wand, w4388477 Gefrorene Wand 3b
 - **eggalm.com**: „Secco-Gondel“ (2026-10-02–2026-10-02); „Tallift Hinteranger“ (nur Uhrzeiten) · Bahnen der Karte: w47511946 Eggalmbahn
-- **auenfeldjet.at**: „Bergbahn Oberlech“ (2026-06-27–2026-10-04); „Zürs: Übungshang = 3, Babylift = 1“ (2026-12-02–2026-12-02, 2026-12-04–2026-12-04, 2026-12-11–2026-12-11) · Bahnen der Karte: w203110042 Auenfeldjet, w49852997 Sonnenkopfbahn, w29105307 Salober-Jet, w29710303 Galzigbahn, w29710874 Vallugabahn II, w29710812 Vallugabahn I, w30765708 Gampenbahn, w23103022 Kapallbahn, w29713679 Rendlbahn, w105896648 Rüfikopfbahn I, w105896650 Rüfikopfbahn II, w127683356 Petersbodenbahn, w156311727 Zugerbergbahn, w149824162 Seekopfbahn
-- **standseilbahnen.ch**: „Die Gütschbahn hat eine neue Konzession“ (2026-12-31–2026-12-31); „Gelmerbahn feiert 100 Jahre Jubiläum“ (2026-11-11–2026-11-11) · Bahnen der Karte: w702502879 Schrägaufzug Webermühle
-- **kronberg.ch**: „Bobbahn“ (nur Uhrzeiten); „Eisstockbahn“ (nur Uhrzeiten) · Bahnen der Karte: w5571756 Luftseilbahn Jakobsbad-Kronberg
-- **adelboden-lenk.ch**: „Kleinskilift Lurnigegge“ (2026-12-19–2027-01-15, 2027-01-16–2027-04-04); „🍂 Herbst 2026: Gondelbahn Betelberg“ (2026-12-19–2027-04-04) · Bahnen der Karte: w148806183 Boden-Chuenisbärgli, w167162763 Adelboden-Oey, w29569916 Oey-Bergläger, w35037933 Adelboden-Tschentenalp, w388634786 Bergläger - Höchsthorn, w4389264 Geils-Hahnenmoos, w4389265 Geils-Luegli, w4389266 Geils-Lavey, w4389284 Aebi-Sillerenbühl, w446250954 Bergläger-Sillerenbühl, w150786571 Wallegg, w23300776 Bühlberg, w26309383 Wallegg-Mülkerblatten, w29376884 Lenk - Stoss
+- **standseilbahnen.ch**: „Die Gütschbahn hat eine neue Konzession“ (2027-12-31–2027-12-31); „Gelmerbahn feiert 100 Jahre Jubiläum“ (2027-11-11–2027-11-11) · Bahnen der Karte: w702502879 Schrägaufzug Webermühle
 - **elsigen-metsch.ch**: „Einzelfahrten Luftseilbahn“ (2026-05-23–2026-06-30, 2027-07-01–2027-08-16, 2027-08-17–2027-10-18); „Verbindungslift / Kinderlift Elsigenalp“ (nur Uhrzeiten) · Bahnen der Karte: w20016054 Elsigbach-Elsigenalp
 - **soerenberg.ch**: „Mit der Sesselbahn geht es runter zum Eisee.“ (2026-06-13–2026-10-25); „Sesselbahn Eisee“ (nur Uhrzeiten) · Bahnen der Karte: r1335549 Zug 475: Brienz => Rothorn, w48554861 , w48554862 Sessellift Sörenbergplatz-Steinetli, w48923363 Luftseilbahn Sörenberg-Brienzer Rothorn, w49023748 Gondelbahn Rossweid, w80185902 Eisee - Brienzer Rothorn
+- **grimselwelt.ch**: „Reichenbachfall-Bahn“ (2027-05-01–2027-10-03); „Tällibahn“ (2027-05-08–2027-10-24) · Bahnen der Karte: r2446726 Meiringen => Reichenbachfall, r2446727 Reichenbachfall => Meiringen, w227029330 Oberaarbahn 1, w231867556 Sidelhornbahn, w239228349 Hospizbahn, w263796277 Oberaarbahn 2, w84087137 Tällibahn (Pendelbahn Fuhren - Birchlaui), r21379277 Gelmerbahn
 - **sportbahnenelm.ch**: „Sesselbahn Schabell“ (nur Uhrzeiten); „Skilift Bischof & Sesselbahn Pleus“ (nur Uhrzeiten) · Bahnen der Karte: w294283214 Gondelbahn Elm-Ämpächli, w43256457 Sesselbahn Kerenzerberg, w48829572 Schabellbahn, w67090808 Tschinglenbahn
 - **rigi.ch**: „Luftseilbahn Obergschwend - Rigi Burggeist“ (2026-11-16–2026-12-03, …–2026-12-12); „Zahnradbahn Goldau - Rigi Kulm“ (2026-10-19–2026-12-12, 2027-04-05–2027-04-23, 2027-04-24–2027-05-20) · Bahnen der Karte: r1662307 Vitznau → Rigi Kulm, w1234671920 Private-CableCar, w299835891 Luftseilbahn Hinterbergen, w33148105 Luftseilbahn Weggis-Rigi Kaltbad, w61332274 Luftseilbahn Vitznau –Wissifluh, w614302259 Oberschwend-Rigi Burggeist, w33181600 Luftseilbahn Küssnacht-Seebodenalp, r1662013 Arth-Goldau RB → Rigi Kulm, r20678169 Rigi Kulm → Arth-Goldau RB, w33196048 Luftseilbahn Kräbel-Rigi Scheidegg, w33168003 Luftseilbahn Brunnen-Urmiberg
 - **bannalp.ch**: „15 Personen Pendelbahn“ (2026-09-21–2026-11-01, 2026-12-04–2027-06-04, 2027-04-05–2027-04-30); „8 Personen Pendelbahn“ (2026-09-21–2026-10-18, 2027-05-15–2027-06-04, 2027-05-15–2027-10-15) · Bahnen der Karte: w173321438 Luftseilbahn Fell-Chrüzhütte, w292300750 Luftseilbahn Post-Schmidsboden, w292300752 Luftseilbahn Post-Haldiwald, w308794551 Luftseilbahn Fell-Spis, w64260600 Luftseilbahn Fellboden-Bannalpsee
 - **skiliftbrunni.ch**: „Bügellift“ (nur Uhrzeiten); „Skilift-Schlitteln“ (nur Uhrzeiten) · Bahnen der Karte: w26679287 Brunni-Holzegg
-- **chaeserrugg.ch**: „Sesselbahn Ruestel“ (2026-11-02–2026-12-18, 2026-12-19–2027-03-29, 2026-12-19–2027-04-04); „Skilift Chäserrugg“ (2026-12-19–2027-04-04) · Bahnen der Karte: r15803671 Iltiosbahn: Unterwasser → Iltios, w1526251876 Gondelbahn Stöfeli-Chäserrugg, w207467174 Sesselbahn/Gondelbahn Alt St.Johann-Sellamatt, w221516580 Standseilbahn Unterwasser-Iltios, w22722498 Sesselbahn Zinggen-Ruestel, w22722504 Luftseilbahn Iltios-Chäserrugg, w390223469 Gondelbahn Espel-Stöfeli
-- **ortsgemeinde-buchs.ch**: „Für den Skilift im Einsatz“ (nur Uhrzeiten); „Skilift – Busbetrieb – Berghaus“ (2024-12-14–2024-12-14, 2025-12-13–2025-12-13) · Bahnen der Karte: 
+- **ortsgemeinde-buchs.ch**: „Für den Skilift im Einsatz“ (nur Uhrzeiten); „Skilift – Busbetrieb – Berghaus“ (2026-12-12–2026-12-12) · Bahnen der Karte: 
 - **oberaxen.ch**: „Seilbahn Fahrplan“ (nur Uhrzeiten); „Seilbahn bedient“ (nur Uhrzeiten) · Bahnen der Karte: w170250232 Flüelen-Oberaxen
-- **televerbier.ch**: „Sessellift - 4 Personen“ (nur Uhrzeiten); „Sessellift - 6 Personen“ (nur Uhrzeiten) · Bahnen der Karte: w23153686 Tortin-Chassoure, w23154699 Mont-Fort, w23154703 Tortin - Col des Gentianes, w1284777345 Les Esserts-Les Planards, w1284777346 TMX Savoleyres, w131114729 Mayentzet, w217973825 Châble - Mayens de Bruson, w23153665 Attelas, w23153694 Chaux 2, w23153703 Chaux Express, w23154697 Jumbo, w23154704 Savoleyres, w23154712 Châble - Verbier, w23154713 Médran 4
-- **saint-bernard.ch**: „Quanto costano gli skilift per principianti?“ (2026-12-19–2027-04-03, 2027-02-08–2027-03-05); „Skilift La Lorette (Bourg-Saint-Pierre)“ (2026-12-19–2027-04-03, 2026-12-19–2027-04-04, 2026-12-19–2027-04-11) · Bahnen der Karte: w146719515 La Breya 2, w27386624 La Breya 1, w52040043 Le Chapelet, w29553826 Col
+- **televerbier.ch**: „Sessellift - 4 Personen“ (2026-12-04–2026-12-04); „Sessellift - 6 Personen“ (nur Uhrzeiten) · Bahnen der Karte: w23153686 Tortin-Chassoure, w23154699 Mont-Fort, w23154703 Tortin - Col des Gentianes, w1284777345 Les Esserts-Les Planards, w1284777346 TMX Savoleyres, w131114729 Mayentzet, w217973825 Châble - Mayens de Bruson, w23153665 Attelas, w23153694 Chaux 2, w23153703 Chaux Express, w23154697 Jumbo, w23154704 Savoleyres, w23154712 Châble - Verbier, w23154713 Médran 4
+- **saint-bernard.ch**: „Quanto costano gli skilift per principianti?“ (2026-12-19–2027-04-03, 2027-02-08–2027-03-05); „Skilift La Lorette (Bourg-Saint-Pierre)“ (2026-12-05–2026-12-09, 2026-12-13–2026-12-13, 2026-12-16–2026-12-16) · Bahnen der Karte: w146719515 La Breya 2, w27386624 La Breya 1, w52040043 Le Chapelet, w29553826 Col
 - **lauchernalp.ch**: „15er Gondelbahn Gandegg-Hockenhorngrat“ (nur Uhrzeiten); „Skilift Märwig-Gandegg“ (nur Uhrzeiten) · Bahnen der Karte: w2571657 Luftseilbahn Wiler-Lauchernalp, w504618611 Lauchernalp - Stafel
-- **aletscharena.ch**: „Alternative: Aletsch Express“ (2026-06-06–2026-10-25, 2026-12-05–2027-04-03, 2027-06-05–2027-10-24); „Fonduegondel Bettmerhorn“ (2026-11-23–2026-11-23, 2026-11-24–2026-11-24) · Bahnen der Karte: w23364268 Bettmeralp - Bettmerhorn, w27952796 Schräglift Alpmatten, w29330953 Bettmeralp-Schönbiel, w29330954 Wurzenbord, w29330959 Blausee
+- **aletscharena.ch**: „Alternative: Aletsch Express“ (2026-06-06–2026-10-25, 2026-12-05–2027-04-03, 2027-06-05–2027-10-24); „Fonduegondel Bettmerhorn“ (2026-12-04–2026-12-04) · Bahnen der Karte: w23364268 Bettmeralp - Bettmerhorn, w27952796 Schräglift Alpmatten, w29330953 Bettmeralp-Schönbiel, w29330954 Wurzenbord, w29330959 Blausee
+- **liftverbund-feldberg.de**: „Feldbergbahn“ (2026-05-01–2026-06-30, 2026-07-01–2026-08-31, 2026-09-01–2026-11-01); „Resilift & Förderband in Betrieb“ (nur Uhrzeiten) · Bahnen der Karte: w149654097 Feldbergbahn-Seebuck
 - **sudelfeld.de**: „Anzahl der Sessel: 44“ (nur Uhrzeiten); „Anzahl der Sessel: 60“ (nur Uhrzeiten) · Bahnen der Karte: w30054118 Schwebelift Bayrischzell, w30054119 Kitzlahner-4er-Sesselbahn, w19802581 6er-Sessel-Waldkopfbahn, w329337334 Schöngrat-3er-Sesselbahn, w543889359 Sudelfeldkopf 8er-Sessel
-- **hocheck.com**: „Bergbahn an Ostern 2026 in Betrieb !“ (…–2020-11-15); „Bergbahn wegen Revision geschlossen.“ (2024-09-16–2024-10-06, 2024-10-07–2024-10-07, 2024-10-21–2024-10-21) · Bahnen der Karte: w30053575 Hocheck-Express
 - **seilbahn-koblenz.de**: „Sky-Wine-Tasting in der Seilbahn“ (nur Uhrzeiten); „https://www.seilbahn-koblenz.de/events.html“ (nur Uhrzeiten) · Bahnen der Karte: r3134668 Festungsaufzug, w170857755 Rheinseilbahn
+- **dreizinnen.com**: „EUB (Einseil-Umlauf-Bahn)“ (nur Uhrzeiten); „Helmjet“ (nur Uhrzeiten) · Bahnen der Karte: w1233496282 Stiergarten, w1323926009 Porzen, w23224246 Monte Baranci, w25999818 Rotwand, w303677814 Drei Zinnen, w54237696 Mittelstation, w54237697 Übungslift, w54237930 Vierschach-Helm, w54239042 Signaue, w54359829 Hasenköpfl, w776522170 Stiergarten, w831281054 Helmjet Sexten, w89114409 Raut
 - **heiligenblut.at**: „Tellerlift“ (nur Uhrzeiten) · Bahnen der Karte: w1287390141 Tunnelbahn Fleißalm, w1287390142 Tunnelbahn Fleißalm, w25675749 Schareck, w4697517 Rossbach, w52304764 Tunnelbahn Fleißalm, w52305799 Fleißbahn, w52314938 Panoramabahn
 - **badkleinkirchheimer.com**: „24 Skischullift St. Oswald“ (2026-12-04–2027-03-29) · Bahnen der Karte: w29361396 Strohsackbahn, w26703389 Kaiserburgbahn I, w29361400 Kaiserburgbahn II, w26710665 Maibrunnbahn, w29359843 Sonnwiesenbahn II, w29361395 Sonnwiesenbahn I, w248905939 Nockalmbahn, w26710673 Wiesernockbahn, w26710674 Schartenbahn, w26710675 Spitzeckbahn, w244854314 Millstätter See Bahn, w26710676 Biosphärenparkbahn Brunnach
 - **jauerling.at**: „lift@jauerling.at“ (nur Uhrzeiten) · Bahnen der Karte: 
@@ -972,13 +993,11 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 - **postalm.ski**: „1er Skischullift“ (2027-03-08–2027-03-08) · Bahnen der Karte: w166280130 Gschlößlbahn
 - **zwoelferhorn.at**: „Punsch-Gondel-Fahrt“ (nur Uhrzeiten) · Bahnen der Karte: w949623652 Zwölferhornseilbahn
 - **filzmoos.ski**: „Verbindungslift Halseggoffengeschlossen“ (nur Uhrzeiten) · Bahnen der Karte: w23370561 Papagenobahn
-- **panoramabahn.at**: „G9 Panoramabahn II“ (nur Uhrzeiten) · Bahnen der Karte: w30857535 Panoramabahn Kitzbüheler Alpen I, w40912356 Panoramabahn Kitzbüheler Alpen II, w126761597 Panoramabahn Kaiser Maximilian
 - **piesendorf.at**: „SnowTubing mit Lift“ (nur Uhrzeiten) · Bahnen der Karte: 
 - **brunnalm-hoheveitsch.at**: „die Mugl’s Holzkugelbahn.“ (…–2025-10-26) · Bahnen der Karte: w94230658 Panorama 4er Sesselift
 - **hauser-kaibling.at**: „8er-Gondelbahn Bergstation (Mittelstation)“ (2026-09-13–2026-09-13) · Bahnen der Karte: w147948708 Alm 6er, w32654778 Hauser Kaiblingbahn, w32654780 Kaiblinggrat, w32654791 Kaibling 6er, w32654798 Gipfelbahn, w32654802 Höfi-Express I, w32654805 Höfi-Express II, w32654817 Senderbahn, w41773492 Schladminger Tauern Seilbahn
-- **planneralm.at**: „Seillift“ (2026-11-02–2026-11-02) · Bahnen der Karte: w124355168 Rotbühelbahn (Planner-Jet), w30186247 Plannereckbahn
+- **planneralm.at**: „Seillift“ (2026-12-03–2026-12-03) · Bahnen der Karte: w124355168 Rotbühelbahn (Planner-Jet), w30186247 Plannereckbahn
 - **ramsau.com**: „Anreise mit der Deutschen Bahn“ (2027-02-08–2027-07-09) · Bahnen der Karte: w35552713 Rittisbergbahn
-- **kaiserau.at**: „Tellerlift“ (nur Uhrzeiten) · Bahnen der Karte: 
 - **kreischberg.at**: „Alte Sessel für zu Hause!“ (nur Uhrzeiten) · Bahnen der Karte: w1526157269 Kreischberg 10er II, w211788971 Vierersesselbahn Schopfart, w232424022 Kreischberg 10er I, w263118569 Riegleralm 10er, w29426249 Sixpack, w29426351 Rosenkranz 8er
 - **oetz.com**: „Hochoetz - Acherkoglbahn Mountain“ (2026-12-04–2026-12-13) · Bahnen der Karte: w150275370 Wetterkreuzbahn, w27755623 Acherkogelbahn, w30816450 Ochsengartenbahn, w30816451 Kühtaile, w30816521 Mohrenkopf, w30816522 Balbach, w30816523 Brunnenkopf, w93716244 Acherkogel Sektion II
 - **imster-bergbahnen.at**: „Übungslift Frühjahr“ (2026-12-25–2027-01-03, 2026-12-30–2027-02-24, 2027-02-05–2027-02-28) · Bahnen der Karte: w26154200 UAlm-Bahn, w26154201 Alpjochbahn
@@ -989,27 +1008,36 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 - **kitzbueheler-alpen.com**: „Bergbahn ErlebnisCard 2027“ (2027-05-01–2027-11-07) · Bahnen der Karte: w842240900 Salvistabahn, w104975076 Buchensteinwand, w22888177 Gondelbahn Steinplatte
 - **naturerlebnis-kaisergebirge.at**: „Fährt der Lift auch bei schlechter Witterung?“ (2027-05-01–2027-10-31) · Bahnen der Karte: w1531410650 Kaiserlift, w25736572 Kaiserlift I, w25736578 Kaiserlift II
 - **kaiserlift.at**: „Fährt der Lift auch bei schlechter Witterung?“ (2027-05-01–2027-10-31) · Bahnen der Karte: w1531410650 Kaiserlift, w25736572 Kaiserlift I, w25736578 Kaiserlift II
+- **serfaus-fiss-ladis.at**: „U-Bahn Serfaus“ (nur Uhrzeiten) · Bahnen der Karte: w1327165896 Scheidbahn, w148619062 Masnerkopfbahn, w156106192 Almbahn, w156106206 Familienbahn Gampen, w156106223 Lazidbahn, w156388942 Laustalbahn, w22329130 Planseggbahn, w22329131 Alpkopf, w22329135 Obere Scheidbahn, w22329136 Scheidbahn, w22329138 Arrezjochbahn, w22329139 Pezidbahn, w22367414 Sunliner, w22367445 Sonnenbahn Ladis-Fiss
 - **kaunertaler-gletscher.at**: „Bibilift“ (nur Uhrzeiten) · Bahnen der Karte: w1526165266 Ochsenalmbahn 1, w44800656 Ochsenalmbahn 2, w60522832 Sattelbodenbahn, w60522834 Fendels-Ried-Bahn, w60925598 Karlesjochbahn, w740374955 Falginjochbahn, w954007493 Weißseejochbahn
+- **seilbahntechnik.net**: „Lift-World Neuigkeiten“ (2026-12-02–2026-12-02) · Bahnen der Karte: w1527662909 Thurntaler II, w26600291 Thurntaler I, w52923476 Sesselbahn Gadein
 - **berwang.tirol**: „Mit der Bahn rasch auf den Berg“ (2026-05-23–2026-07-05, 2026-07-06–2026-09-13, 2026-09-14–2026-10-11) · Bahnen der Karte: w125745584 Rastkopfbahn, w29044207 Almkopfbahn, w29044208 Berwanger SunnAlmBahn, w30087155 Egghof Sun Jet, w740374954 Obere Karbahn I, w750694545 Obere Karbahn II, w842254185 Thanellerbahn
 - **warth-schroecken.at**: „Bergbahn Oberlech.“ (2026-06-18–2026-10-04) · Bahnen der Karte: w127674171 Bergbahn Lech - Oberlech, w26072430 Steffisalp-Express, w27122715 Uga-Express, w105896648 Rüfikopfbahn I, w105896650 Rüfikopfbahn II, w149824162 Seekopfbahn, w156311727 Zugerbergbahn, w9195709 Seilbahn Bezau, w30477553 Jöchelspitzbahn
 - **silvretta-montafon.at**: „Lange Nacht der Seilbahn“ (2027-03-06–2027-03-21, 2027-03-10–2027-03-14, 2027-03-12–2027-03-20) · Bahnen der Karte: w129310849 Hochjoch Bahn II, w137219011 Hochalpilabahn, w137241266 Versettla II, w201237184 Kropfen Bahn, w201270737 Sennigrat Bahn II, w201325868 Valiserabahn I, w201325869 Grasjochbahn, w23402097 Madrisella, w23402098 Schwarzköpfle, w23402099 Nova, w26978582 Zamang Bahn, w30249201 Jöchle Bahn, w30249202 Rinderhütte, w306594719 Panorama Bahn
 - **seilbahnen-faschina.at**: „Übungslift Faschina“ (nur Uhrzeiten) · Bahnen der Karte: w144830665 Stafelalpe, w144830931 Glatthorn
 - **ok-bergbahnen.com**: „Ifenbahn“ (2026-12-11–2027-04-04, 2027-06-25–2027-10-26) · Bahnen der Karte: w23347385 Kanzelwandbahn, w23347386 Zwerenalpbahn, w23364499 Doppelsessellift Walmendingerhorn, w23364500 Muttelberg, w23364501 Walmendingerhornbahn, w33072205 Heubergbahn, w33236838 Parsennbahn, w391109043 Olympiabahn, w536664322 Ifen I, w536664323 Ifen II, w8051134 Zafernabahn, w144546166 Schrattenwangbahn, w1482124475 Söllereckbahn I, w1549246474 Fellhornbahn II Lower
+- **kronberg.ch**: „Eisstockbahn“ (nur Uhrzeiten) · Bahnen der Karte: w5571756 Luftseilbahn Jakobsbad-Kronberg
 - **region-wasserfallen.ch**: „Vor der Bahn kam der Tunnel“ (2027-03-03–2027-03-03) · Bahnen der Karte: w26311736 Luftseilbahn Reigoldswil-Wasserfallen
 - **widgets.oev-info.ch**: „Willigen (Reichenbachfallbahn)“ (2027-05-02–2027-10-04) · Bahnen der Karte: r20670082 Funic Leubringenbahn: Leubringen -> Biel, r3554348 Funic Leubringenbahn: Biel -> Leubringen, r2446726 Meiringen => Reichenbachfall, r2446727 Reichenbachfall => Meiringen, r3529343 Braunwaldbahn: Braunwald → Linthal, w25950863 Gumenbahn, w26214977 Sessellift Grotzenbüel - Seblengrat, w26214978 Sessellift Bächital - Seblengrat, w26215793 Gondelbahn Niederschlacht - Hüttenberg, w718786648 Braunwaldbahn, w7832695 Gondelbahn Hüttenberg - Grotzenbüel, r20678095 Crans-Montana => Sierre/Siders, w114193863 Sierre/Siders => Crans-Montana, w207900155 Sierre/Siders => Crans-Montana
 - **vb-tpb.ch**: „Leubringenbahn“ (2026-09-07–2026-12-11, 2026-10-28–2026-12-22, 2026-11-16–2027-06-25) · Bahnen der Karte: r20670082 Funic Leubringenbahn: Leubringen -> Biel, r3554347 FUNIC Magglingen, r3554348 Funic Leubringenbahn: Biel -> Leubringen
+- **weissenberge.ch**: „Die Luftseilbahn fährt täglich nach Fahrplan.“ (2026-12-06–2026-12-06) · Bahnen der Karte: r3529343 Braunwaldbahn: Braunwald → Linthal, w172011368 Brunnenbergbahn, w25489542 Luftseilbahn Niederurnen - Morgenholz, w25950863 Gumenbahn, w26214977 Sessellift Grotzenbüel - Seblengrat, w26214978 Sessellift Bächital - Seblengrat, w26215793 Gondelbahn Niederschlacht - Hüttenberg, w294283214 Gondelbahn Elm-Ämpächli, w43256457 Sesselbahn Kerenzerberg, w48829572 Schabellbahn, w48830810 Pleusbahn, w52253463 Luftseilbahn Matt-Weissenberge, w718786648 Braunwaldbahn, w73968285 Aeugstenbahn
+- **adelboden-lenk.ch**: „Kleinskilift Lurnigegge“ (2026-12-19–2027-01-15, 2027-01-16–2027-04-04) · Bahnen der Karte: w148806183 Boden-Chuenisbärgli, w167162763 Adelboden-Oey, w29569916 Oey-Bergläger, w35037933 Adelboden-Tschentenalp, w388634786 Bergläger - Höchsthorn, w4389264 Geils-Hahnenmoos, w4389265 Geils-Luegli, w4389266 Geils-Lavey, w4389284 Aebi-Sillerenbühl, w446250954 Bergläger-Sillerenbühl, w150786571 Wallegg, w23300776 Bühlberg, w26309383 Wallegg-Mülkerblatten, w29376884 Lenk - Stoss
 - **skilift-faltschen.ch**: „Kinderlift: Geschlossen“ (2025-11-28–2025-11-28, 2026-12-24–2026-12-24, 2026-12-25–2026-12-25) · Bahnen der Karte: 
 - **oeschinensee.ch**: „Einzelfahrt mit der Gondelbahn ins Tal“ (2026-05-09–2026-06-14, 2026-06-15–2026-09-21, 2026-09-22–2026-11-09) · Bahnen der Karte: w2573562 Luftseilbahn Kandersteg-Sunnbüel, w2573724 Gondelbahn Oeschinensee, w34657201 Luftseilbahn Kandersteg-Allmenalp
 - **tschentenalp.ch**: „Die Bahn fährt alle 15 Minuten.“ (2027-05-17–2027-10-17) · Bahnen der Karte: w332344835 Möser-Tschentenegg, w35037933 Adelboden-Tschentenalp, w307206289 Stand-Xpress I
+- **kaisereggbahnen-schwarzsee.ch**: „ohne Sesselbahn“ (nur Uhrzeiten) · Bahnen der Karte: w29986908 Riggisalp, w138010060 Kaiseregg, w22341536 Furgg - Sandiger Boden, w333301450 Matterhorn Express 4, w333301451 Matterhorn Express 3, w46715051 Matterhorn Express 2
 - **aeugstenbahn.ch**: „Die Bahn fährt täglich“ (2023-05-01–2023-10-31) · Bahnen der Karte: w73968285 Aeugstenbahn
 - **berguen-filisur.ch**: „Skilift Darlux - offen“ (nur Uhrzeiten) · Bahnen der Karte: w22987111 Sesselbahn Bergün
+- **skilift-lenz.ch**: „Skilift derzeit ausser Betrieb“ (nur Uhrzeiten) · Bahnen der Karte: 
 - **corvatsch-diavolezza.ch**: „Ponylift Diavolezza“ (nur Uhrzeiten) · Bahnen der Karte: w118282687 Surlej-Murtèl, w29174917 Alp Surlej, w29174922 Mandras, w29183922 Murtèl-Corvatsch, w29183929 Giand' Alva, w29212018 Curtinella, w29212021 Rabgiusa, w29212033 Furtschellas, w29212062 Sils-Furtschellas, w29389746 Luftseilbahn Bernina-Diavolezza, w29389767 Luftseilbahn Lagalb, w30215222 Diavolezzafirn
 - **corvatsch.ch**: „Ponylift Diavolezza“ (nur Uhrzeiten) · Bahnen der Karte: w118282687 Surlej-Murtèl, w29174917 Alp Surlej, w29174922 Mandras, w29183922 Murtèl-Corvatsch, w29183929 Giand' Alva
 - **zuozski.ch**: „Lift: geöffnet“ (2021-12-18–2022-03-20, 2026-12-19–2027-03-14) · Bahnen der Karte: w331237066 Albanas, w50537912 Chastlatsch, w50537913 Pizzet
 - **pradaschier.ch**: „Skilift Windegga“ (2026-12-12–2026-12-12, 2026-12-13–2026-12-13) · Bahnen der Karte: w32045114 Panoramabahn Heidbüel, w32045116 Pradaschier
 - **skiliftselfranga.ch**: „Ponylift“ (nur Uhrzeiten) · Bahnen der Karte: 
 - **bergbahnen-scuol.ch**: „Gondelbahn Scuol“ (2027-06-05–2027-11-01) · Bahnen der Karte: w19749948 Mot da Ri, w20107978 Naluns, w20108021 Clünas, w396752194 Prui, w48557521 Ftan, w48557525 Salaniva, w50006027 Motta Naluns
-- **matterhorngotthardbahn.ch**: „E-Mail: info@mgbahn.ch“ (nur Uhrzeiten) · Bahnen der Karte: w23856344 Disentis => Andermatt, w92485009 Disentis => Andermatt, r12252698 Andermatt => Göschenen, r12252705 Göschenen => Andermatt, w92485008 Disentis => Andermatt, r12267802 Visp => Andermatt, w102454580 Talegga, w23384616 Heimatt, w23384640 Fiescheralp - Eggishorn, w23384721 Flesch, w23384907 Fiesch-Fiescheralp, r12263341 Zermatt => Fiesch, w23364268 Bettmeralp - Bettmerhorn, w23384596 Gletscherbahn Moosfluh
+- **brigels-bergbahnen.ch**: „Sesselbahn - noch offen“ (2027-06-26–2027-10-24) · Bahnen der Karte: w22920533 Crest Falla - La Cauma, w22920534 Alp Dado - Fil, w22920536 Waltensburg - Alp Dado, w36141660 Lac la Cauma
+- **matterhorngotthardbahn.ch**: „E-Mail: info@mgbahn.ch“ (nur Uhrzeiten) · Bahnen der Karte: w23856344 Disentis => Andermatt, w92485009 Disentis => Andermatt, r12252698 Andermatt => Göschenen, r12252705 Göschenen => Andermatt, w92485008 Disentis => Andermatt, r12267802 Visp => Andermatt, w102454580 Talegga, w23384616 Heimatt, w23384640 Fiescheralp - Eggishorn, w23384721 Flesch, w23384907 Fiesch-Fiescheralp, r12263341 Zermatt => Fiesch, w1518765250 Mörel - Ried Mörel, w23364268 Bettmeralp - Bettmerhorn
+- **runalpera.ch**: „11Skilift geschlossen - Skilift geschlossen -“ (nur Uhrzeiten) · Bahnen der Karte: 
 - **pilatus.ch**: „Fräkmüntegg - Kriens“ (nur Uhrzeiten) · Bahnen der Karte: w28147252 , w23561540 Luftseilbahn Fräkmüntegg-Pilatus Kulm, r1335550 Pilatusbahn: Alpnachstad PB → Pilatus Kulm, r20678134 Pilatusbahn: Pilatus Kulm → Alpnachstad PB
 - **marbachegg.ch**: „Kinderskilift Tal“ (2026-12-19–2027-02-28, 2027-03-01–2027-03-21) · Bahnen der Karte: w29389400 Gondelbahn Marbach-Marbachegg
 - **berghof.ch**: „Anreise mit der Seilbahn“ (2027-01-01–2027-04-30) · Bahnen der Karte: w126134049 Luftseilbahn Wolfenschiessen-Brändlen
@@ -1018,13 +1046,12 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 - **holzegg.ch**: „Bahnbetrieb Luftseilbahn“ (nur Uhrzeiten) · Bahnen der Karte: w66099100 Sessellift Eschbach
 - **glattalp.ch**: „Die Bahn fährt von Juni bis Oktober“ (2026-06-03–2026-10-25, 2027-06-01–2027-10-31) · Bahnen der Karte: w38162134 Luftseilbahn Sahli-Glattalp
 - **seilbahn-weissenstein.ch**: „Seilbahn - Fahrplan“ (2026-08-01–2026-08-01, 2026-12-25–2026-12-25, 2026-12-31–2026-12-31) · Bahnen der Karte: w27776072 Weissensteinbahn
-- **flumserberg.ch**: „A1 + A2 - 8er-Gondelbahn SeeJet“ (2026-10-19–2026-11-27, 2026-11-28–2026-12-11) · Bahnen der Karte: w22747699 Tannenboden - Chrüz, w22747700 Prodalp-Express, w22747701 Prodkamm, w22747702 BergJet (Tannenboden - Maschgenkamm), w22747703 Chrüz - Stelli, w22747704 Arve - Maschgenkamm, w22747707 Twärchamm, w22747708 SeeJet Sektion 1 (Unterterzen - Oberterzen), w23517906 Leist, w23517922 Seeben, w269280099 Panüöl, w329603484 SeeJet Sektion 2 (Oberterzen - Tannenboden)
-- **atzmaennig.ch**: „Schlittelbahn“ (nur Uhrzeiten) · Bahnen der Karte: w43102173 Sesselbahn Atzmännig
 - **nara.ch**: „Seggiovia Leontica-Cancorì“ (nur Uhrzeiten) · Bahnen der Karte: w93928063 B - Cancorì-Pian Nara
 - **bosco-gurin.ch**: „Sesselbahn Ritzberg“ (nur Uhrzeiten) · Bahnen der Karte: w54911925 Bosco-Gurin-Rossboda, w54911966 Rossboda-Sonnenberg
 - **seelisberg.com**: „Bahn Treib Tal ab“ (2026-10-19–2026-11-04, 2027-03-08–2027-04-16, 2027-03-26–2027-04-16) · Bahnen der Karte: r20254366 Seelisberg → Treib, w1078160755 Treib Seelisberg Bahn, w38666726 Luftseilbahn Seelisberg-Alp Weid
 - **biel-kinzigag.ch**: „Die Seilbahn fährt im 20 Minuten Takt.“ (nur Uhrzeiten) · Bahnen der Karte: w1134228527 Luftseilbahn Brügg-Eierschwand, w30708113 Luftseilbahn Brügg-Riedlig, w30708115 Luftseilbahn Riedlig-Kinzig, w307652185 Zopfen - Eggen, w331321590 Luftseilbahn Acherberg-Kessel, w33186046 Luftseilbahn Schattdorf-Haldi, w37674362 Luftseilbahn Eierschwand-Ruogig
 - **lsb-golzern.ch**: „Seilbahn-Zyytig“ (2027-05-14–2027-05-14) · Bahnen der Karte: w118052591 Schwandibahn, w25868964 Luftseilbahn Golzern, w25966721 Luftseilbahn Bristen-Waldiberg, w331459840 Luftseilbahn Steinmatt-Breitlaui
+- **haldi-uri.ch**: „Webcam Skilift Kellerberg“ (nur Uhrzeiten) · Bahnen der Karte: w33186046 Luftseilbahn Schattdorf-Haldi
 - **erstfeld.ch**: „Seilbahn fährt neu im Automatikbetrieb“ (2026-11-01–2027-03-31) · Bahnen der Karte: w331457881 Luftseilbahn Hofstetten-Wilerli
 - **leukerbad.ch**: „Eisbahn*“ (nur Uhrzeiten) · Bahnen der Karte: w1526156670 Flaschen - Torrentalp, w23105983 Leukerbad - Rinderhütte, w28091606 Torrentalp - Rinderhütte, w30666574 Schwalbennest
 - **avoriaz.com**: „1 trajet = une montée ou une descente“ (2026-06-12–2026-09-13) · Bahnen der Karte: w60049976 Chemin de fer Aigle–Ollon–Monthey–Champéry
@@ -1032,14 +1059,14 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 - **unterbaech.ch**: „Kinderzug Ginals-Express“ (2026-07-11–2026-08-16) · Bahnen der Karte: w115086555 Luftseilbahn Raron – Eischoll, w85489106 Luftseilbahn Raron - Unterbäch, w85489948 Sesselbahn Unterbäch - Brandalp, w85611127 Sesselbahn Brandalp - Breitensteg
 - **schauinslandbahn.de**: „Neu: Adventszauber bei der Schauinslandbahn“ (2026-12-05–2027-01-06) · Bahnen der Karte: w4040490 Schauinslandbahn
 - **skilifte-haldenkoepfle.de**: „Lift: +49 (0) 7602 218“ (nur Uhrzeiten) · Bahnen der Karte: 
-- **liftverbund-feldberg.de**: „Feldbergbahn“ (2026-05-01–2026-06-30, 2026-07-01–2026-08-31, 2026-09-01–2026-11-01) · Bahnen der Karte: w149654097 Feldbergbahn-Seebuck
 - **skilifte-stollenbach.de**: „Gastgeber am Lift“ (nur Uhrzeiten) · Bahnen der Karte: 
 - **skilifte-kaltenbronn.de**: „Lift 1 & Lift 2 (je nach Auslastung)“ (nur Uhrzeiten) · Bahnen der Karte: 
+- **skiclub-ewattingen.de**: „mehr Infos zum Skilift“ (2027-02-12–2027-02-14) · Bahnen der Karte: 
 - **wasserski-stleon.de**: „Große Bahn“ (nur Uhrzeiten) · Bahnen der Karte: 
 - **skilift-kalte-herberge.de**: „Skilift (Inkl. Förderbänder)“ (nur Uhrzeiten) · Bahnen der Karte: 
 - **skischule-messstetten.de**: „🔴 Skilift GESCHLOSSEN“ (2027-03-20–2027-03-21) · Bahnen der Karte: 
-- **skiclub-neubau.de**: „Beleuchtung Skirollerbahn“ (2026-09-18–2026-09-20) · Bahnen der Karte: 
-- **predigtstuhlbahn.de**: „Bahn Montag & Dienstag: Ruhetag“ (nur Uhrzeiten) · Bahnen der Karte: w26621485 Hochschlegel Sessellift, w26625310 Predigtstuhlbahn, w374586662 Schlegelalm Sessellift
+- **skiclub-neubau.de**: „Beleuchtung Skirollerbahn“ (2026-11-26–2026-11-29) · Bahnen der Karte: 
+- **predigtstuhlbahn.de**: „Die Bahn ist in Betrieb.“ (nur Uhrzeiten) · Bahnen der Karte: w26621485 Hochschlegel Sessellift, w26625310 Predigtstuhlbahn, w374586662 Schlegelalm Sessellift
 - **laber-bergbahn.de**: „Bergbahn täglich: Januar - März“ (nur Uhrzeiten) · Bahnen der Karte: w176076149 Laber-Bergbahn
 - **familienparadies-kranzberg.de**: „Kranzberg-Sessellift“ (nur Uhrzeiten) · Bahnen der Karte: w27285844 Kranzbergbahn
 - **wallbergbahn.de**: „Wallberg-Kabinenbahn“ (nur Uhrzeiten) · Bahnen der Karte: w19038453 Wallbergbahn
@@ -1057,29 +1084,18 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 - **winterwelt-rehefeld.de**: „Sessellift: Normalbetrieb: (keine Ferien)“ (nur Uhrzeiten) · Bahnen der Karte: w227216175 Doppelsesselbahn
 - **skilift-rotterhang.de**: „Wann der Lift läuft“ (nur Uhrzeiten) · Bahnen der Karte: 
 - **oberweissbacher-bergbahn.com**: „Schwarzatalbahn (OBS)“ (2026-11-01–2027-03-31) · Bahnen der Karte: r3109297 RB 61a: Lichtenhain => Obstfelderschmiede, Güterbühne, r4010089 KBS 563 Oberweißbacher Bergbahn, w139058845 Oberweißbacher Bergbahn
-- **snowpark-oberhof.de**: „Vierersessellift“ (nur Uhrzeiten) · Bahnen der Karte: w29383656 Fallbachlift
-- **reinswald.com**: „Cabinovia Reinswald“ (nur Uhrzeiten) · Bahnen der Karte: w142396188 Sattele, w28167475 Reinswald
-- **latemar.it**: „KABINENBAHN LATEMAR + SESSELLIFT AGNELLO“ (nur Uhrzeiten) · Bahnen der Karte: w145214663 Campanil, w29494582 Ochsenweide, w29494632 Obereggen - Oberholz, w29494792 Telemix Laner, w29494857 Absam - Maierl, w29495115 Obereggen, w29496041 Latemar, w51646825 Campo Scuola Latemar, w741116579 Reiterjoch
-- **seilbahn-hochmuth.it**: „Sessellift (Meran - Dorf Tirol)“ (2027-04-01–2027-10-24, 2027-07-01–2027-09-15, 2027-10-25–2027-10-31) · Bahnen der Karte: w27166910 Hochmuth
-- **valdifassalift.it**: „Seilbahn Trifune“ (nur Uhrzeiten) · Bahnen der Karte: w28461144 Sasso Levante
-- **verdins.it**: „Die Seilbahn fährt im Viertelstundentakt.“ (2026-12-26–2027-01-06) · Bahnen der Karte: w36990566 Seilbahn Verdins - Tall, w71550106 Sessellift Grube
-- **ciampinoi.it**: „PRANSEIES SESSELLIFT“ (2026-12-04–2027-01-30, 2027-01-31–2027-04-04) · Bahnen der Karte: w41990867 Ciampinoi
-- **dantercepies.it**: „Sessellift Costabella : mit Skiern“ (nur Uhrzeiten) · Bahnen der Karte: w428982792 Dantercëpies I, w688623161 Dantercëpies II, w30425559 Costabella, w26480927 Panorama
 
 ## B. Zeiten ohne Jahreszeit (z. B. ganzjährig mit Revision?)
 
+- w39323357 [Burglift](https://www.openstreetmap.org/way/39323357) (Burgenland, Güssing)
+  - zeiten:  10:00–17:00 · „Öffnungszeiten: März & Oktober: täglich 10-17 Uhr“ (https://www.dieriegersburg.at/preise-und-oeffnungszeiten/)
+  - zeiten:  09:00–18:00 · „April bis September: täglich 9-18 Uhr“ (https://www.dieriegersburg.at/preise-und-oeffnungszeiten/)
+  - zeiten:  10:00–17:00 · „Öffnungszeiten: März & Oktober: täglich 10-17 Uhr“ (https://www.dieriegersburg.at/en/preise-und-oeffnungszeiten/)
+  - zeiten:  09:00–18:00 · „April bis September: täglich 9-18 Uhr“ (https://www.dieriegersburg.at/en/preise-und-oeffnungszeiten/)
 - w204911102 [4er Sesselbahn Sonnlift](https://www.openstreetmap.org/way/204911102) (Kärnten, Albeck)
   - zeiten:  08:00–20:00 · „Von 08.00 Uhr bis 20.00 Uhr“ (https://www.hochrindl.at/hochrindl-winter/skifahren/anreise/)
-- w156077437 [Goldeckbahn](https://www.openstreetmap.org/way/156077437) (Kärnten, Baldramsdorf)
-  - zeiten:  08:30–16:15 · „Öffnungszeiten ab 18.12: täglich von 08.30 bis 16.00 Uhr. Letzte Talfahrt der Goldeckbahn “ (https://www.sportberg-goldeck.com/)
-  - zeiten:  09:00–16:30 · „Mittwoch-Freitag 09.00-16.30 Uhr“ (https://www.sportberg-goldeck.com/goldeck-bergbahnen/bergsommer/anlagen/)
-  - zeiten:  09:00–16:30 · „Mittwoch-Freitag 09.00-16.30 Uhr“ (https://www.sportberg-goldeck.com/)
 - w4697517 [Rossbach](https://www.openstreetmap.org/way/4697517) (Kärnten, Heiligenblut am Großglockner)
   - zeiten:  09:30–16:00 · „Sommer: 09:30-16:00 Uhr“ (https://heiligenblut.at/winter/skigebiet-grossglockner-heiligenblut/)
-- w156077432 [6er SB Bärnbiss](https://www.openstreetmap.org/way/156077432) (Kärnten, Stockenboi)
-  - zeiten:  09:00–16:30 · „Mittwoch-Freitag 09.00-16.30 Uhr“ (https://www.sportberg-goldeck.com/)
-- w156077435 [6er SB Gipfelbahn "Skyliner"](https://www.openstreetmap.org/way/156077435) (Kärnten, Stockenboi)
-  - zeiten:  09:00–16:30 · „Mittwoch-Freitag 09.00-16.30 Uhr“ (https://www.sportberg-goldeck.com/)
 - w30268242 [4er Sesselbahn Hennesteck](https://www.openstreetmap.org/way/30268242) (Niederösterreich, Annaberg)
   - zeiten:  09:00–16:00 · „Bei geeigneter Schneelage sind unsere Anlagen im Winter täglich von 09:00 - 16:00 Uhr in B“ (https://www.annaberg.info/betriebszeiten)
   - zeiten:  09:00–14:00 · „Ausnahme Hl. Abend: 09:00 - 14:00 Uhr“ (https://www.annaberg.info/betriebszeiten)
@@ -1100,6 +1116,8 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 - w48231263 [Grünberg-Seilbahn](https://www.openstreetmap.org/way/48231263) (Oberösterreich, Gmunden)
   - revision: 2026-11-26–2027-01-10  · „Nach einer kurzen Revisionszeit starten wir bereits Ende November mit dem Winterbetrieb. V“ (https://www.gruenberg.info/de/aktuelles/betriebszeiten)
   - revision: 2026-11-26–2027-01-10  · „Nach einer kurzen Revisionszeit starten wir bereits Ende November mit dem Winterbetrieb. V“ (https://www.gruenberg.info/de/aktuelles/betriebszeiten)
+- w26378061 [Höss-Express](https://www.openstreetmap.org/way/26378061) (Oberösterreich, Hinterstoder)
+  - zeiten:  09:15–16:15 · „Betriebszeiten Sessellift Höss-Express: 09:15 - 16:15 Uhr“ (https://skisport.com/hinterstoder/de/sommer/oeffnungszeiten)
 - w91226821 [Sternstein Express](https://www.openstreetmap.org/way/91226821) (Oberösterreich, Vorderweißenbach)
   - zeiten:  08:30–16:15 · „Betriebszeiten (nur im Winter): täglich von 8.30-16.15 Uhr“ (https://sternstein.at/sommer-am-sternstein/)
   - zeiten:  08:30–16:15 · „Betriebszeiten (nur im Winter): täglich von 8.30-16.15 Uhr“ (https://sternstein.at/sommer-am-sternstein/)
@@ -1152,6 +1170,11 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - zeiten:  09:00–16:00 · „09:00 - 16:00 Uhr“ (https://www.schmitten.at/de/Winter-Bergerlebnis/Skifahren/Geoeffnete-Anlagen-und-Pisten)
 - w5217380 [Sonnenalmbahn](https://www.openstreetmap.org/way/5217380) (Salzburg, Zell am See)
   - zeiten:  08:30–16:30 · „08:30 - 16:30 Uhr“ (https://www.schmitten.at/de/Winter-Bergerlebnis/Skifahren/Geoeffnete-Anlagen-und-Pisten)
+- w58379420 [Festungsbahn](https://www.openstreetmap.org/way/58379420) (Salzburg, )
+  - zeiten:  08:00–19:00 · „Mo: 08.00 - 19.00 Uhr“ (https://www.5schaetze.at/)
+  - zeiten:  08:00–21:00 · „Di-So: 08.00 - 21.00 Uhr“ (https://www.5schaetze.at/)
+  - revision: 2026-01-12–2026-01-30  · „Während der Revision vom 12.01.2026 bis 30.01.2026 ist die FestungsBahn geschlossen.“ (https://www.5schaetze.at/de/festungsbahn/oeffnungszeiten.html)
+  - zeiten:  09:30–17:00 · „09.30 - 17.00 Uhr“ (https://www.5schaetze.at/de/festungsbahn/oeffnungszeiten.html)
 - w90674473 [Niederalplbahn](https://www.openstreetmap.org/way/90674473) (Steiermark, Mariazell)
   - zeiten:  09:00–16:00 · „09:00–16:00“ (https://www.niederalpl.at/)
 - w94230658 [Panorama 4er Sesselift](https://www.openstreetmap.org/way/94230658) (Steiermark, St. Barbara im Mürztal)
@@ -1160,15 +1183,15 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - zeiten:  11:00–17:00 · „Mai - Juni 2025 SA und SO 11-17 Uhr“ (https://www.brunnalm-hoheveitsch.at/sommer/)
   - zeiten:  11:00–17:00 · „Juli – August 2025 von DO-SO 11-17 Uhr“ (https://www.brunnalm-hoheveitsch.at/sommer/)
 - w35552713 [Rittisbergbahn](https://www.openstreetmap.org/way/35552713) (Steiermark, Ramsau am Dachstein)
-  - zeiten:  09:00–18:00 · „09:00 - 18:00“ (https://www.schladming-dachstein.at/de/schladming-dachstein-entdecken/erlebniszentren/ramsau-am-dachstein)
-  - zeiten:  09:00–18:00 · „09:00 - 18:00“ (https://www.schladming-dachstein.at/de/schladming-dachstein-entdecken/erlebniszentren/ramsau-am-dachstein)
-  - zeiten:  09:00–18:00 · „09:00 - 18:00“ (https://www.schladming-dachstein.at/de/schladming-dachstein-entdecken/erlebniszentren/ramsau-am-dachstein)
-  - zeiten:  09:00–18:00 · „09:00 - 18:00“ (https://www.schladming-dachstein.at/de/schladming-dachstein-entdecken/erlebniszentren/ramsau-am-dachstein)
-- w27354179 [Kornockbahn](https://www.openstreetmap.org/way/27354179) (Steiermark, Stadl-Predlitz)
-  - zeiten:  09:00–16:00 · „täglich 09:00 - 16:00 Uhr“ (https://www.turracherhoehe.at/de/sommer/bergbahnen)
-  - zeiten:  09:00–16:00 · „Sa & So 09:00 - 16:00 Uhr“ (https://www.turracherhoehe.at/de/sommer/bergbahnen)
-  - zeiten:  08:00–16:00 · „8:00 bis 16:00 Uhr“ (https://www.turracherhoehe.at/de/sommer/bergbahnen)
-  - zeiten:  09:00–16:00 · „täglich 09:00 - 16:00 Uhr“ (https://www.turracherhoehe.at/de/sommer/wanderparadies)
+  - zeiten:  09:00–13:00 · „09:00 - 13:00“ (https://www.schladming-dachstein.at/de/schladming-dachstein-entdecken/erlebniszentren/ramsau-am-dachstein)
+  - zeiten:  09:00–13:00 · „09:00 - 13:00“ (https://www.schladming-dachstein.at/de/schladming-dachstein-entdecken/erlebniszentren/ramsau-am-dachstein)
+  - zeiten:  09:00–13:00 · „09:00 - 13:00“ (https://www.schladming-dachstein.at/de/schladming-dachstein-entdecken/erlebniszentren/ramsau-am-dachstein)
+  - zeiten:  09:00–12:00 · „09:00 - 12:00“ (https://www.schladming-dachstein.at/de/schladming-dachstein-entdecken/erlebniszentren/ramsau-am-dachstein)
+- w854035108 [Hopsi Express](https://www.openstreetmap.org/way/854035108) (Steiermark, Schladming)
+  - zeiten:  08:30–16:15 · „08:30 - 16:15“ (https://www.planai.at/de/info-service/bergbericht/planai_resort_6324)
+  - zeiten:  08:30–16:00 · „08:30 - 16:00“ (https://www.planai.at/de/info-service/bergbericht/planai_resort_6324)
+  - zeiten:  08:30–16:00 · „08:30 - 16:00“ (https://www.planai.at/de/info-service/bergbericht/planai_resort_6324)
+  - zeiten:  09:00–16:00 · „09:00 - 16:00“ (https://www.planai.at/de/info-service/bergbericht/planai_resort_6324)
 - w29426351 [Rosenkranz 8er](https://www.openstreetmap.org/way/29426351) (Steiermark, Stadl-Predlitz)
   - zeiten:  08:00–16:00 · „jeweils von 8.00 bis 16.00 Uhr direkt bei der Talstation Kreischberg. De…“ (https://www.kreischberg.at/aktuelles/schlagwort/8sb-rosenkranz/)
 - w23431389 [Roßkarbahn](https://www.openstreetmap.org/way/23431389) (Tirol, Sölden)
@@ -1189,8 +1212,6 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - zeiten:  09:30–16:00 · „Die Liftanlagen Schlepplift Gampen, Doppelsesselbahn Wildspitze und 6er-Sesselbahn Wildes “ (https://www.oetztal.com/de/aktivitaeten/winter/skifahren-snowboarden/skigebiet-vent/skipasspreise)
 - w91758763 [Roßkarbahn](https://www.openstreetmap.org/way/91758763) (Tirol, Sölden)
   - zeiten:   · „Rosskarbahn fährt von 18:30 - 22:00 Uhr (letzte Bergfahrt um 21:30 Uhr)“ (https://www.gurgl.com/de/aktivitaeten/winter/skifahren-snowboarden/highlights-im-skigebiet/nachtskilauf)
-- w146138349 [Gschwandtkopf](https://www.openstreetmap.org/way/146138349) (Tirol, Reith bei Seefeld)
-  - zeiten:  09:00–17:00 · „Öffnungszeiten: Täglich von 09:00 - 17:00 Uhr“ (https://skigebiet-seefeld.at/winter/skigebiet_appartement_seefeld-2/skigebiet/skischule_skiverleih_seefeld/)
 - w25298607 [Birgitzköpfl](https://www.openstreetmap.org/way/25298607) (Tirol, Axams)
   - zeiten:  08:30–16:00 · „Die Sommersaison startet voraussichtlich Mitte Juni. Unsere Bahnen fahren täglich von 08:3“ (https://www.axamer-lizum.at/sommer)
 - w27174764 [6er Sesselbahn Fernau](https://www.openstreetmap.org/way/27174764) (Tirol, Neustift im Stubaital)
@@ -1198,20 +1219,41 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - zeiten:  08:00–16:30 · „08:00 - 16:30 Uhr“ (https://www.stubaier-gletscher.com/sommer/klettern/)
 - w30854288 [Fleckalmbahn](https://www.openstreetmap.org/way/30854288) (Tirol, Kirchberg in Tirol)
   - zeiten:  08:30–17:00 · „08:30 – 17:00 Uhr“ (https://www.kitzski.at/media/kitzski-fahrplan-sommer-2026-a2-420x594-de-web-1.pdf)
+- w36014829 [Reitherkogelbahn](https://www.openstreetmap.org/way/36014829) (Tirol, Reith im Alpbachtal)
+  - zeiten:   · „Die Reitherkogelbahn startet bereits im Mai in den Betrieb. Wer den Tag optimal nutzen möc“ (https://www.alpbachtal.at/de/aktivitaeten/sommerbergbahnen/reitherkogelbahn)
 - w1526165266 [Ochsenalmbahn 1](https://www.openstreetmap.org/way/1526165266) (Tirol, Kaunertal)
   - zeiten:  09:00–16:00 · „09:00 - 16:00“ (https://www.kaunertaler-gletscher.at/kaunertaler-gletscher/service-und-infos/betriebszeiten.html)
   - zeiten:  09:00–16:00 · „09:00 - 16:00“ (https://www.kaunertaler-gletscher.at/kaunertaler-gletscher/service-und-infos/betriebszeiten.html)
+- w156106192 [Almbahn](https://www.openstreetmap.org/way/156106192) (Tirol, Fiss)
+  - zeiten:  09:30–16:00 · „9.30 - 16.00 Uhr“ (https://www.serfaus-fiss-ladis.at/de/sommerurlaub/oeffnungszeiten-preise)
+  - zeiten:  08:30–17:00 · „8.30 - 17.00 Uhr“ (https://www.serfaus-fiss-ladis.at/de/sommerurlaub/oeffnungszeiten-preise)
+- w156106223 [Lazidbahn](https://www.openstreetmap.org/way/156106223) (Tirol, Serfaus)
+  - zeiten:  08:30–16:30 · „8.30 - 16.30 Uhr“ (https://www.serfaus-fiss-ladis.at/de/sommerurlaub/oeffnungszeiten-preise)
+- w22329131 [Alpkopf](https://www.openstreetmap.org/way/22329131) (Tirol, Serfaus)
+  - zeiten:  08:30–17:00 · „8.30 - 17.00 Uhr“ (https://www.serfaus-fiss-ladis.at/de/sommerurlaub/oeffnungszeiten-preise)
+- w22367445 [Sonnenbahn Ladis-Fiss](https://www.openstreetmap.org/way/22367445) (Tirol, Fiss)
+  - zeiten:  08:30–17:00 · „8.30 - 17.00 Uhr“ (https://www.serfaus-fiss-ladis.at/de/sommerurlaub/oeffnungszeiten-preise)
+- w23264141 [Möseralmbahn](https://www.openstreetmap.org/way/23264141) (Tirol, Fiss)
+  - zeiten:  08:30–17:00 · „8.30 - 17.00 Uhr“ (https://www.serfaus-fiss-ladis.at/de/sommerurlaub/oeffnungszeiten-preise)
+- w23264143 [Schönjochbahn I](https://www.openstreetmap.org/way/23264143) (Tirol, Fiss)
+  - zeiten:  08:30–16:30 · „8.30 - 16.30 Uhr“ (https://www.serfaus-fiss-ladis.at/de/sommerurlaub/oeffnungszeiten-preise)
+  - zeiten:  08:30–16:30 · „8.30 - 16.30 Uhr“ (https://www.serfaus-fiss-ladis.at/de/sommerurlaub/oeffnungszeiten-preise)
+- w24403282 [Alpkopfbahn](https://www.openstreetmap.org/way/24403282) (Tirol, Serfaus)
+  - zeiten:  08:30–17:00 · „8.30 - 17.00 Uhr“ (https://www.serfaus-fiss-ladis.at/de/sommerurlaub/oeffnungszeiten-preise)
 - w44800656 [Ochsenalmbahn 2](https://www.openstreetmap.org/way/44800656) (Tirol, Kaunertal)
   - zeiten:  09:00–16:00 · „09:00 - 16:00“ (https://www.kaunertaler-gletscher.at/kaunertaler-gletscher/service-und-infos/betriebszeiten.html)
   - zeiten:  09:00–16:00 · „09:00 - 16:00“ (https://www.kaunertaler-gletscher.at/kaunertaler-gletscher/service-und-infos/betriebszeiten.html)
+- w52917114 [Schönjochbahn II](https://www.openstreetmap.org/way/52917114) (Tirol, Fiss)
+  - zeiten:  08:30–16:30 · „8.30 - 16.30 Uhr“ (https://www.serfaus-fiss-ladis.at/de/sommerurlaub/oeffnungszeiten-preise)
+  - zeiten:  08:30–16:30 · „8.30 - 16.30 Uhr“ (https://www.serfaus-fiss-ladis.at/de/sommerurlaub/oeffnungszeiten-preise)
 - w60925598 [Karlesjochbahn](https://www.openstreetmap.org/way/60925598) (Tirol, Kaunertal)
   - revision: 2026-05-11–2026-06-19  · „Revision Karlesjochbahn 3.108 m: Montag, 11.05.2026 – Freitag, 19.06.2026“ (https://www.kaunertaler-gletscher.at/kaunertaler-gletscher/tickets-und-preise/sommer-einzeltickets.html)
   - zeiten:  09:00–16:00 · „09:00 - 16:00“ (https://www.kaunertaler-gletscher.at/kaunertaler-gletscher/service-und-infos/betriebszeiten.html)
 - w740374955 [Falginjochbahn](https://www.openstreetmap.org/way/740374955) (Tirol, Kaunertal)
   - zeiten:  09:00–16:00 · „09:00 - 16:00“ (https://www.kaunertaler-gletscher.at/kaunertaler-gletscher/service-und-infos/betriebszeiten.html)
   - zeiten:  09:00–16:00 · „09:00 - 16:00“ (https://www.kaunertaler-gletscher.at/kaunertaler-gletscher/service-und-infos/betriebszeiten.html)
-- w954007493 [Weißseejochbahn](https://www.openstreetmap.org/way/954007493) (Tirol, Kaunertal)
-  - zeiten:  09:00–16:00 · „09:00 - 16:00“ (https://www.kaunertaler-gletscher.at/kaunertaler-gletscher/service-und-infos/betriebszeiten.html)
+- w895701675 [Komperdellbahn](https://www.openstreetmap.org/way/895701675) (Tirol, Serfaus)
+  - zeiten:  08:30–17:00 · „8.30 - 17.00 Uhr“ (https://www.serfaus-fiss-ladis.at/de/sommerurlaub/oeffnungszeiten-preise)
 - w19803223 [Wartschenbrunn](https://www.openstreetmap.org/way/19803223) (Tirol, Gaimberg)
   - zeiten:  09:00–16:00 · „Betriebszeit: 09:00 - 16:00“ (https://www.lienzer-bergbahnen.at/liftstatus-betriebszeiten/)
   - zeiten:  09:00–16:00 · „09:00 - 16:00“ (https://www.lienzer-bergbahnen.at/liftstatus-betriebszeiten/)
@@ -1225,14 +1267,10 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 - w19844106 [Hochstein 2](https://www.openstreetmap.org/way/19844106) (Tirol, Lienz)
   - zeiten:  09:15–16:30 · „09:15 - 16:30“ (https://www.lienzer-bergbahnen.at/liftstatus-betriebszeiten/)
   - zeiten:  09:15–16:30 · „09:15 - 16:30“ (https://www.lienzer-bergbahnen.at/it/stato-impianti-orari-apertura/)
-- w116493747 [Hahnenkammbahn Höfen](https://www.openstreetmap.org/way/116493747) (Tirol, Höfen)
-  - zeiten:  08:30–16:00 · „Täglich von 8.30 – 16.00 Uhr bringt die 8er-Hahnenkammbahn in nur 10 Minuten unsere Winter“ (https://bergwelt-hahnenkamm.at/)
 - w29044207 [Almkopfbahn](https://www.openstreetmap.org/way/29044207) (Tirol, Bichlbach)
   - zeiten:  08:30–16:15 · „Almkopfbahn Bichlbach täglich von 8:30 - 16:15 Uhr“ (https://www.berwang.tirol)
   - zeiten:  08:30–16:15 · „Almkopfbahn Bichlbach täglich von 8:30 - 16:15 Uhr“ (https://www.berwang.tirol/)
   - zeiten:  08:30–16:15 · „Almkopfbahn Bichlbach täglich von 8:30 - 16:15 Uhr“ (https://www.berwang.tirol/geoeffnete-anlagen)
-- w29069650 [Höfener Almbahn](https://www.openstreetmap.org/way/29069650) (Tirol, Höfen)
-  - zeiten:  08:30–16:00 · „Täglich von 8.30 – 16.00 Uhr bringt die 8er-Hahnenkammbahn in nur 10 Minuten unsere Winter“ (https://bergwelt-hahnenkamm.at/)
 - w48479534 [Sonnenhangbahn Sunracer](https://www.openstreetmap.org/way/48479534) (Tirol, Ehrwald)
   - zeiten:  08:30–16:30 · „08:30 - 16:30“ (https://www.wetterstein-bahnen.at/)
   - zeiten:  08:30–16:30 · „08:30 - 16:30“ (https://www.wetterstein-bahnen.at/winter/preise-zeiten/betriebszeiten)
@@ -1242,6 +1280,8 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - zeiten:  08:30–16:00 · „6KSB Holzalm: 08:30 – 16:00 Uhr“ (https://www.hochfuegenski.com/live-aktuelles/geoeffnete-lifte-pisten/)
 - w31263294 [2er Pfaffenbühel](https://www.openstreetmap.org/way/31263294) (Tirol, Fügenberg)
   - zeiten:  08:15–16:00 · „SL Pfaffenbühel 3 (RacePoint): 08:15 – 16:00 Uhr“ (https://www.hochfuegenski.com/live-aktuelles/geoeffnete-lifte-pisten/)
+- w31269057 [8er Jet](https://www.openstreetmap.org/way/31269057) (Tirol, Fügenberg)
+  - zeiten:  08:15–16:00 · „EUB 8er Jet Hochfügen: 08:15 – 16:00 Uhr“ (https://www.hochfuegenski.com/live-aktuelles/geoeffnete-lifte-pisten/)
 - w8283966 [Hüttenkopfbahn](https://www.openstreetmap.org/way/8283966) (Vorarlberg, Tschagguns)
   - zeiten:  08:30–16:00 · „Täglicher Betrieb: 08:30 - 16:00 Uhr“ (https://www.golm.at/de/preise-service/oeffnungszeiten)
   - zeiten:  09:00–16:00 · „- Außergolm und Schlepplift Innerbach (Vandans): 09:00 - 16:00 Uhr“ (https://www.golm.at/de/preise-service/oeffnungszeiten)
@@ -1254,21 +1294,36 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 - w98506582 [Außergolmbahn](https://www.openstreetmap.org/way/98506582) (Vorarlberg, Tschagguns)
   - zeiten:  08:30–16:00 · „Täglicher Betrieb: 08:30 - 16:00 Uhr“ (https://www.golm.at/de/preise-service/oeffnungszeiten)
   - zeiten:  09:00–16:00 · „- Außergolm und Schlepplift Innerbach (Vandans): 09:00 - 16:00 Uhr“ (https://www.golm.at/de/preise-service/oeffnungszeiten)
+- w23347386 [Zwerenalpbahn](https://www.openstreetmap.org/way/23347386) (Vorarlberg, Mittelberg)
+  - zeiten:  09:00–16:00 · „9:00 Uhr - 16:00 Uhr“ (https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/)
+- w23364499 [Doppelsessellift Walmendingerhorn](https://www.openstreetmap.org/way/23364499) (Vorarlberg, Mittelberg)
+  - zeiten:  09:00–16:00 · „9:00 Uhr - 16:00 Uhr“ (https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/)
+- w23364500 [Muttelberg](https://www.openstreetmap.org/way/23364500) (Vorarlberg, Mittelberg)
+  - zeiten:  09:00–16:00 · „9:00 Uhr - 16:00 Uhr“ (https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/)
 - w30014821 [Lanklift](https://www.openstreetmap.org/way/30014821) (Vorarlberg, Schwarzenberg)
   - zeiten:  09:00–16:15 · „*) Vormittag 9.00 – 13.30 Uhr oder Nachmittag 11.30 – 16.15 Uhr“ (https://www.boedele.info/)
   - zeiten:  09:00–16:15 · „Montag – Sonntag von 9:00 bis 16:15 Uhr“ (https://www.boedele.info/skigebietsinfos/betriebszeiten)
+- w391109043 [Olympiabahn](https://www.openstreetmap.org/way/391109043) (Vorarlberg, Mittelberg)
+  - zeiten:  09:00–16:00 · „9:00 Uhr - 16:00 Uhr“ (https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/)
+- w536664322 [Ifen I](https://www.openstreetmap.org/way/536664322) (Vorarlberg, Mittelberg)
+  - zeiten:  09:00–16:00 · „9:00 Uhr - 16:00 Uhr“ (https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/)
+- w536664323 [Ifen II](https://www.openstreetmap.org/way/536664323) (Vorarlberg, Mittelberg)
+  - zeiten:  09:00–16:00 · „9:00 Uhr - 16:00 Uhr“ (https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/)
 - w25526735 [Karrenseilbahn](https://www.openstreetmap.org/way/25526735) (Vorarlberg, Dornbirn)
-  - revision: 2026-11-15–2026-11-27  · „Start Revision: Sonntag, 15. November 2026 ab 18 Uhr“ (https://www.karren.at/karrenseilbahn/betriebszeiten)
+  - zeiten:  09:00–23:00 · „9 - 23 Uhr“ (https://www.karren.at/karrenseilbahn/betriebszeiten)
+  - zeiten:  10:00–23:00 · „10 - 23 Uhr*“ (https://www.karren.at/karrenseilbahn/betriebszeiten)
   - zeiten:  09:00–23:00 · „9 - 23 Uhr“ (https://www.karren.at/karrenseilbahn/betriebszeiten)
   - zeiten:  09:00–23:00 · „9 - 23 Uhr“ (https://www.karren.at/karrenseilbahn/betriebszeiten)
-  - zeiten:  09:00–21:00 · „9 - 21 Uhr“ (https://www.karren.at/karrenseilbahn/betriebszeiten)
-- w38995394 [Sesselbahn Nob](https://www.openstreetmap.org/way/38995394) (Vorarlberg, Laterns)
-  - zeiten:  08:45–16:15 · „täglich von 08.45 – 16.15 Uhr“ (https://www.laterns.net/winter/tarife-betriebszeiten)
 - w702502879 [Schrägaufzug Webermühle](https://www.openstreetmap.org/way/702502879) (Aargau, Wettingen)
   - zeiten:  06:00–20:00 · „Es handelt sich um die erste öffentliche Standseilbahn im Kanton Aargau. Sie ist täglich v“ (https://www.standseilbahnen.ch/wettingen-webermuehle)
 - w148273799 [Luftseilbahn Schwägalp-Säntis](https://www.openstreetmap.org/way/148273799) (Appenzell Ausserrhoden, Hundwil)
-  - zeiten:  10:00–16:00 · „November bis April: täglich von 10.00 bis 16.00 Uhr (bei schönem Wetter)“ (https://saentisbahn.ch/erlebnis/saentis-aktivitaeten/alpschaukaeserei/)
-  - revision: 2027-02-19–2027-02-21  · „Säntis Yoga Winter Retreat Weekend | 19.–21. Februar 2027“ (https://saentisbahn.ch/pauschalen/saentis-yoga-winter-retreat/)
+  - zeiten:  10:00–16:00 · „November bis April: täglich von 10.00 bis 16.00 Uhr (bei schönem Wetter)“ (https://saentis.swiss/erlebnis/saentis-aktivitaeten/alpschaukaeserei/)
+  - revision: 2027-02-19–2027-02-21  · „Säntis Yoga Winter Retreat Weekend | 19.–21. Februar 2027“ (https://saentis.swiss/pauschalen/saentis-yoga-winter-retreat/)
+- r1444441 [Rheineck → Walzenhausen](https://www.openstreetmap.org/relation/1444441) (Appenzell Ausserrhoden, Walzenhausen)
+  - zeiten:  08:30–11:30 · „Montag-Donnerstag: 08.30 - 11.30 Uhr“ (https://www.rheineck.ch/)
+  - zeiten:  08:30–11:30 · „Freitag: 08.30 - 11.30 Uhr“ (https://www.rheineck.ch/)
+  - zeiten:  08:30–17:00 · „Montag - Donnerstag: 08.30 - 11.30 Uhr / 13.30 - 17.00 Uhr“ (https://www.rheineck.ch/oeffnungszeiten)
+  - zeiten:  08:30–11:30 · „Freitag: 08.30 - 11.30 Uhr / Nachmittag geschlossen“ (https://www.rheineck.ch/oeffnungszeiten)
 - w27417721 [Stockhornbahn](https://www.openstreetmap.org/way/27417721) (Bern, Erlenbach im Simmental)
   - zeiten:  06:00–18:00 · „Das Fischerpatent kann nur in Kombination mit einer Bahnfahrt an der Talstation der Stockh“ (https://stockhorn.ch/sommer/aktivitaeten/fischen)
 - w4809574 [Sesselbahn Kiental-Ramslauenen](https://www.openstreetmap.org/way/4809574) (Bern, Reichenbach im Kandertal)
@@ -1278,50 +1333,31 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 - r2446258 [Allmendhubel => Mürren](https://www.openstreetmap.org/relation/2446258) (Bern, Lauterbrunnen)
   - revision: 2026-04-07–2026-05-22  · „wegen Revision eingestellt: 07.04. – 22.05.2026 / 19.10. – 11.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
   - revision: 2026-10-19–2026-12-11  · „wegen Revision eingestellt: 07.04. – 22.05.2026 / 19.10. – 11.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
-- w1526161604 [Firstbahn](https://www.openstreetmap.org/way/1526161604) (Bern, Grindelwald)
-  - revision: 2026-10-27–2026-11-27  · „Berggasthaus First geschlossen vom 27.10. bis 27.11.26“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/D_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=085c5e75d0f88dec)
-  - revision: 2026-10-26–2026-11-27  · „BFG Firstbahn geschlossen vom 26.10. bis 27.11.2026 Revision“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/D_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=085c5e75d0f88dec)
-  - revision: 2026-10-27–2026-11-27  · „Berggasthaus First geschlossen vom 27.10. bis 27.11.26“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/E_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=88c08743cef6d2b4)
-  - revision: 2026-10-26–2026-11-27  · „BFG Firstbahn geschlossen vom 26.10. bis 27.11.2026 Re“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/E_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=88c08743cef6d2b4)
+  - revision: 2027-04-05–2027-05-28  · „wegen Revision eingestellt: 05.04. – 28.05.2027 / 25.10. – 11.12.2027“ (https://schilthorn.ch/de/Infos/cmsfiles/Fahrplan_2027_1.pdf)
+  - revision: 2027-10-25–2027-12-11  · „wegen Revision eingestellt: 05.04. – 28.05.2027 / 25.10. – 11.12.2027“ (https://schilthorn.ch/de/Infos/cmsfiles/Fahrplan_2027_1.pdf)
 - w154475630 [Allmendhubel](https://www.openstreetmap.org/way/154475630) (Bern, Lauterbrunnen)
   - revision: 2026-04-07–2026-05-22  · „wegen Revision eingestellt: 07.04. – 22.05.2026 / 19.10. – 11.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
   - revision: 2026-10-19–2026-12-11  · „wegen Revision eingestellt: 07.04. – 22.05.2026 / 19.10. – 11.12.2026“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
+  - revision: 2027-04-05–2027-05-28  · „wegen Revision eingestellt: 05.04. – 28.05.2027 / 25.10. – 11.12.2027“ (https://schilthorn.ch/de/Infos/cmsfiles/Fahrplan_2027_1.pdf)
+  - revision: 2027-10-25–2027-12-11  · „wegen Revision eingestellt: 05.04. – 28.05.2027 / 25.10. – 11.12.2027“ (https://schilthorn.ch/de/Infos/cmsfiles/Fahrplan_2027_1.pdf)
 - w25076446 [Mürrenbahn](https://www.openstreetmap.org/way/25076446) (Bern, Lauterbrunnen)
   - revision: 2025-12-20–2026-04-12  · „7 20.12.2025 – 12.04.2026 Betrieb Lauterbrunnen – Grütschalp – Mürren wegen Revision einge“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
   - revision: 2026-04-13–2026-07-10  · „7 20.12.2025 – 12.04.2026 Betrieb Lauterbrunnen – Grütschalp – Mürren wegen Revision einge“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
   - revision: 2026-10-26–2026-11-06  · „7 20.12.2025 – 12.04.2026 Betrieb Lauterbrunnen – Grütschalp – Mürren wegen Revision einge“ (https://schilthorn.ch/de/Infos/cmsfiles/fahrplan_ab_29_10_2026.pdf)
-  - revision: 2026-10-26–2026-11-06  · „BLM Lauterbrunnen - Grütschalp - Mürren geschlossen vom 26.10. bis 06.11.26 Revision“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/D_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=085c5e75d0f88dec)
-- w25076686 [Firstbahn](https://www.openstreetmap.org/way/25076686) (Bern, Grindelwald)
-  - revision: 2026-10-27–2026-11-27  · „Berggasthaus First geschlossen vom 27.10. bis 27.11.26“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/D_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=085c5e75d0f88dec)
-  - revision: 2026-10-26–2026-11-27  · „BFG Firstbahn geschlossen vom 26.10. bis 27.11.2026 Revision“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/D_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=085c5e75d0f88dec)
-  - revision: 2026-10-27–2026-11-27  · „Berggasthaus First geschlossen vom 27.10. bis 27.11.26“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/E_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=88c08743cef6d2b4)
-  - revision: 2026-10-26–2026-11-27  · „BFG Firstbahn geschlossen vom 26.10. bis 27.11.2026 Re“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/E_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=88c08743cef6d2b4)
+  - revision: 2027-04-19–2027-04-30  · „Betrieb Lauterbrunnen – Grütschalp – Mürren wegen Revision eingestellt: 19.04. – 30.04.202“ (https://schilthorn.ch/de/Infos/cmsfiles/Fahrplan_2027_1.pdf)
 - w25936973 [Sesselbahn Windegg](https://www.openstreetmap.org/way/25936973) (Bern, Brienz (BE))
   - zeiten:  09:30–16:30 · „9.30 - 16.15 Uhr / ab Februar 9.15 - 16.30 Uhr“ (https://www.axalp.ch/besucherinfo/%C3%B6ffnungszeiten/)
-- w27869869 [Luftseilbahn Meiringen-Reuti](https://www.openstreetmap.org/way/27869869) (Bern, Hasliberg)
-  - zeiten:  08:00–17:00 · „Die Gondelbahnen Hasliberg Reuti-Bidmi-Mägisalp und Hasliberg Twing-Käserstatt sind jeweil“ (https://meiringen-hasliberg.ch/Infos/betriebszeiten)
-  - zeiten:   · „Letzte Bergfahrt ab Reuti um 16.45 Uhr“ (https://meiringen-hasliberg.ch/Infos/betriebszeiten)
-  - revision: 2027-04-26–2027-04-30  · „infolge Revision: 26. – 30. April 2027“ (https://meiringen-hasliberg.ch/cmsfiles/a6_fahrplan_meiringen-reuti_2026-2027_druck_winter.pdf)
-  - revision: 2026-05-04–2026-05-08  · „infolge Revision: 4. – 8. Mai 2026“ (https://meiringen-hasliberg.ch/cmsfiles/a6_fahrplan_meiringen-reuti_2026-2027_druck_sommer.pdf)
-- w52329528 [Eigernordwand](https://www.openstreetmap.org/way/52329528) (Bern, Grindelwald)
-  - revision: 2026-10-27–2026-11-30  · „Eigernordwand geschlossen vom 27.10. bis 30.11.26 09.30h-16.00h“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/D_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=085c5e75d0f88dec)
-  - revision: 2026-12-17–2026-12-17  · „Eigernordwand geschlossen bis 17.12.26, Wintersaison vom 18.12.26 bis 06.04.26“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/D_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=085c5e75d0f88dec)
-  - revision: 2026-10-27–2026-11-30  · „Eigernordwand geschlossen vom 27.10. bis 30.11.26 09.“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/E_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=88c08743cef6d2b4)
-  - revision: 2026-12-17–2026-12-17  · „Eigernordwand geschlossen bis 17.12.26, Wintersaison vom 18.12.26 bis 06.04.26“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/E_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=88c08743cef6d2b4)
-- w675817101 [Firstbahn](https://www.openstreetmap.org/way/675817101) (Bern, Grindelwald)
-  - revision: 2026-10-27–2026-11-27  · „Berggasthaus First geschlossen vom 27.10. bis 27.11.26“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/D_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=085c5e75d0f88dec)
-  - revision: 2026-10-26–2026-11-27  · „BFG Firstbahn geschlossen vom 26.10. bis 27.11.2026 Revision“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/D_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=085c5e75d0f88dec)
-  - revision: 2026-10-27–2026-11-27  · „Berggasthaus First geschlossen vom 27.10. bis 27.11.26“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/E_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=88c08743cef6d2b4)
-  - revision: 2026-10-26–2026-11-27  · „BFG Firstbahn geschlossen vom 26.10. bis 27.11.2026 Re“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/E_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=88c08743cef6d2b4)
-- w799042591 [Eiger Express](https://www.openstreetmap.org/way/799042591) (Bern, Grindelwald)
-  - revision: 2026-11-21–2026-11-21  · „Eiger Express geöffnet ab 21.11.26 Revision“ (https://grindelwald.swiss/files/_OpenFrontend/websites/grindelwald.swiss/Documents/Betriebszeiten%20LT/D_Betriebsdaten%20Leistungstr%C3%A4ger.pdf?version=085c5e75d0f88dec)
 - w29986908 [Riggisalp](https://www.openstreetmap.org/way/29986908) (Freiburg, Jaun)
   - zeiten:  08:30–17:00 · „Mo – Fr: Sa – So: 08:30 – 17:00“ (https://kaisereggbahnen-schwarzsee.ch/anlagen-und-attraktionen/)
   - zeiten:  08:00–17:00 · „08:00 – 17:00“ (https://kaisereggbahnen-schwarzsee.ch/anlagen-und-attraktionen/)
   - zeiten:  08:30–16:30 · „Mo – So: 08:30 – 16:30“ (https://kaisereggbahnen-schwarzsee.ch/anlagen-und-attraktionen/)
+  - zeiten:  08:00–11:00 · „Zeit: 08:00 – 11:00 Uhr“ (https://kaisereggbahnen-schwarzsee.ch/gastronomie/barghuus-riggisalp-sommer/)
 - w29212018 [Curtinella](https://www.openstreetmap.org/way/29212018) (Graubünden, Silvaplana)
   - zeiten:  08:50–16:00 · „08:50-16:00B/1“ (https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/anlagen-und-pisten)
   - zeiten:  08:50–16:00 · „08:50-16:00B/1“ (https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/anlagen-und-pisten?infosnow=pisten)
+- w29212021 [Rabgiusa](https://www.openstreetmap.org/way/29212021) (Graubünden, Silvaplana)
+  - zeiten:  08:45–16:00 · „08:45-16:00B/1“ (https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/anlagen-und-pisten)
+  - zeiten:  08:45–16:00 · „08:45-16:00B/1“ (https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/anlagen-und-pisten?infosnow=pisten)
 - w30215222 [Diavolezzafirn](https://www.openstreetmap.org/way/30215222) (Graubünden, Pontresina)
   - zeiten:  09:00–16:00 · „09:00-16:00B/1“ (https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/anlagen-und-pisten)
   - zeiten:  09:00–16:00 · „09:00-16:00“ (https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/anlagen-und-pisten)
@@ -1330,7 +1366,10 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 - w31725767 [Fracch-Confin](https://www.openstreetmap.org/way/31725767) (Graubünden, Misox)
   - zeiten:   · „Ultima Corsa: 16:15 / 22.30 (per aperture serali)“ (https://sanbernardino-swissalps.com/cabinovia)
 - w304455122 [Fatschel-Triemel](https://www.openstreetmap.org/way/304455122) (Graubünden, Arosa)
-  - zeiten:  08:30–16:30 · „Betriebszeiten: 8:30 – 16:30“ (https://www.hochwang.ch/tarife)
+  - zeiten:  09:00–16:00 · „Sesselbahn 9:00 bis 16:00“ (https://www.hochwang.ch)
+  - zeiten:  09:00–16:00 · „Skilift 9:00 bis 16:00“ (https://www.hochwang.ch)
+  - zeiten:  08:30–16:30 · „Betriebszeiten: 8:30 bis 16:30“ (https://www.hochwang.ch)
+  - zeiten:  09:00–16:00 · „Sesselbahn 9:00 bis 16:00“ (https://www.hochwang.ch/)
 - w20011872 [Gruobenalp](https://www.openstreetmap.org/way/20011872) (Graubünden, Davos)
   - zeiten:  08:30–16:00 · „08:30 Uhr - 16:00 Uhr“ (https://www.davosklostersmountains.ch/de/mountains/winter/live-info/aktuelle-betriebsinfos)
   - zeiten:  08:30–16:00 · „08:30 Uhr - 16:00 Uhr“ (https://www.davosklostersmountains.ch/de/mountains/winter/live-info/aktuelle-betriebsinfos?active=facilities)
@@ -1381,38 +1420,20 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
   - zeiten:  08:30–16:30 · „täglich von 08:30 bis 16:30 Uhr“ (https://bergbahnen-samnaun.ch/betriebszeiten/)
   - zeiten:  08:30–16:30 · „in der Sommersaison täglich von 8.30 bis 16.30 Uhr gemietet werden. Bei“ (https://bergbahnen-samnaun.ch/sommer/oset-bikes/)
   - zeiten:  09:00–11:00 · „Zmorgat's am Berg (von 9:00 bis 11:00 Uhr)​“ (https://bergbahnen-samnaun.ch/restaurant-sattel-sommer/)
+- w22920533 [Crest Falla - La Cauma](https://www.openstreetmap.org/way/22920533) (Graubünden, Breil/Brigels)
+  - zeiten:  08:30–16:00 · „Täglich von 08:30 bis 16:00 Uhr“ (https://www.brigels-bergbahnen.ch/betriebszeiten)
+  - zeiten:  08:30–16:00 · „Täglich von 08:30 bis 16:00 Uhr“ (https://www.brigels-bergbahnen.ch/betriebszeiten)
+- w22920534 [Alp Dado - Fil](https://www.openstreetmap.org/way/22920534) (Graubünden, Breil/Brigels)
+  - zeiten:  08:30–16:00 · „Täglich von 08:30 bis 16:00 Uhr“ (https://www.brigels-bergbahnen.ch/betriebszeiten)
+  - zeiten:  08:30–16:00 · „Täglich von 08:30 bis 16:00 Uhr“ (https://www.brigels-bergbahnen.ch/betriebszeiten)
+- w22920536 [Waltensburg - Alp Dado](https://www.openstreetmap.org/way/22920536) (Graubünden, Breil/Brigels)
+  - zeiten:  08:30–16:00 · „Täglich von 08:30 bis 16:00 Uhr“ (https://www.brigels-bergbahnen.ch/betriebszeiten)
+  - zeiten:  08:30–16:00 · „Täglich von 08:30 bis 16:00 Uhr“ (https://www.brigels-bergbahnen.ch/betriebszeiten)
 - w137166964 [Luftseilbahn Dallenwil-Niederrickenbach](https://www.openstreetmap.org/way/137166964) (Nidwalden, Oberdorf (NW))
   - revision: 2026-11-02–2026-11-18  · „Revision Herbst 2026: 2.11. bis 18.11.2026“ (https://maria-rickenbach.ch/dallenwil-niederrickenbach/)
   - zeiten:  07:10–11:40 · „07:10-11:40 Uhr, alle 30 Min.“ (https://maria-rickenbach.ch/dallenwil-niederrickenbach/)
-- w66099100 [Sessellift Eschbach](https://www.openstreetmap.org/way/66099100) (Schwyz, Einsiedeln)
-  - zeiten:  08:30– · „5 Minuten dauert die Fahrt zur Holzegg. Die erste Fahrt um 08.30 Uhr, die letzte um 16.30 “ (https://holzegg.ch/luftseilbahn/)
-- w22995264 [Sesselbahn Hesisbol](https://www.openstreetmap.org/way/22995264) (Schwyz, Oberiberg)
-  - zeiten:  09:00–16:15 · „Täglich 09.00 bis 16.15 Uhr“ (https://www.hoch-ybrig.ch/winter/gebiet/betriebszeiten-anlagen/)
-- w22995266 [Sesselbahn Laucheren](https://www.openstreetmap.org/way/22995266) (Schwyz, Oberiberg)
-  - zeiten:  08:45–16:30 · „Täglich 08.45 bis 16.30 Uhr“ (https://www.hoch-ybrig.ch/winter/gebiet/betriebszeiten-anlagen/)
-  - zeiten:  09:00–16:15 · „Täglich 09.00 bis 16.15 Uhr“ (https://www.hoch-ybrig.ch/winter/gebiet/betriebszeiten-anlagen/)
-- w308686014 [Sesselbahn Laucherenstöckli](https://www.openstreetmap.org/way/308686014) (Schwyz, Oberiberg)
-  - zeiten:  09:00–16:15 · „Täglich 09.00 bis 16.15 Uhr“ (https://www.hoch-ybrig.ch/winter/gebiet/betriebszeiten-anlagen/)
-- w190289826 [Gondelbahn Saxli-Schönhalden](https://www.openstreetmap.org/way/190289826) (St. Gallen, Flums)
-  - zeiten:  08:00–20:00 · „ab 8.00h bis 20.00h (bei Reservation auch später)“ (https://www.kleinberg.ch/gondelbahn/)
-- r15803671 [Iltiosbahn: Unterwasser → Iltios](https://www.openstreetmap.org/relation/15803671) (St. Gallen, Wildhaus-Alt St. Johann)
-  - zeiten:  08:15–17:30 · „Täglich geöffnet von 08.15 – 17.30 Uhr“ (https://www.chaeserrugg.ch/de/oeffnungszeiten)
-- w22722498 [Sesselbahn Zinggen-Ruestel](https://www.openstreetmap.org/way/22722498) (St. Gallen, Wildhaus-Alt St. Johann)
-  - zeiten:  08:15–17:30 · „Täglich geöffnet von 08.15 – 17.30 Uhr“ (https://www.chaeserrugg.ch/de/oeffnungszeiten)
-- w46948529 [Funivia Monte Carasso-Mornera](https://www.openstreetmap.org/way/46948529) (Tessin, Bellinzona)
-  - zeiten:  09:00–13:00 · „Lunedì-Domenica 09.00-13.00 (le presenze possono variare durante i mesi invernali)“ (https://www.mornera.ch/)
-  - zeiten:  09:00–13:00 · „Lunedì-Domenica 09.00-13.00 (le presenze possono variare durante i mesi invernali)“ (https://www.mornera.ch/my-product/mornera-con-racchette-da-neve-inverno/)
-  - zeiten:  09:00–13:00 · „Lunedì-Domenica 09.00-13.00 (le presenze possono variare durante i mesi invernali)“ (https://www.mornera.ch/my-product/mornera/)
-  - zeiten:  09:00–13:00 · „Lunedì-Domenica 09.00-13.00 (le presenze possono variare durante i mesi invernali)“ (https://www.mornera.ch/my-product/laghetto-mornera/)
-- w93928063 [B - Cancorì-Pian Nara](https://www.openstreetmap.org/way/93928063) (Tessin, Acquarossa)
-  - zeiten:  09:00–16:00 · „09.00–16.00“ (https://nara.ch/aperture-impianti-estate/)
-- r8972935 [Piora → Piotta Centrale](https://www.openstreetmap.org/relation/8972935) (Tessin, Quinto)
-  - revision: 2026-09-04–2026-09-05  · „Das Consorzio manutenzione strada Alpe Piora teilt gemeinsam mit dem Consorzio manutenzion“ (https://www.ritom.ch/de/strassensperrung-altanca-piora-2/)
-- w215854248 [Funivia Brusino Arsizio-Serpiano](https://www.openstreetmap.org/way/215854248) (Tessin, Brusino Arsizio)
-  - zeiten:  10:00–18:45 · „In funzione tutti i giorni, dalle 10:00 alle 18:45, corse ogni 45 minuti.“ (https://www.serpiano.ch/funivia/)
-  - zeiten:  10:00–18:45 · „In funzione tutti i giorni, dalle 10:00 alle 18:45, corse ogni 45 minuti.“ (https://www.serpiano.ch/funivia/)
-- w244000978 [Luftseilbahn Spiringen-Chipfen](https://www.openstreetmap.org/way/244000978) (Uri, Spiringen)
-  - zeiten:  06:30–12:00 · „Öffnungszeiten Mo-Fr 06.30 - 12.00 / 14.30-18.30, Sa 06.30-12.00“ (https://www.chipfen-tristel.ch/)
+- w26736544 [Luftseilbahn Engelberg-Ristis](https://www.openstreetmap.org/way/26736544) (Obwalden, Engelberg)
+  - zeiten:  08:30–16:30 · „geöffnet von 8.30 bis 16.30 Uhr“ (https://brunni.ch/de/Detail/berglodge-restaurant-ristis)
 
 ## C. Unsichere Zuordnung (Webseite nur über Nachbarbahn/Ort gefunden)
 
@@ -1434,6 +1455,10 @@ Beispiele: {"w123": {"sommer": [{"von": "2027-05-15", "bis": "2027-10-17"}], "ze
 - w92316368 [Klewenstock](https://www.openstreetmap.org/way/92316368) (Nidwalden): https://www.klewenalp.ch/informationen/fahrplan (Webseite einer Nachbarbahn (mehrere Betreiber))
 - w23154730 [Distelboden - Bonistock](https://www.openstreetmap.org/way/23154730) (Obwalden): https://www.melchsee-frutt.ch/ (Webseite der Anlage (Nachbarbahn))
 - w26974485 [Stöckalp - Melchsee-Frutt](https://www.openstreetmap.org/way/26974485) (Obwalden): https://www.melchsee-frutt.ch/ (Webseite der Anlage (Nachbarbahn))
+- w22747708 [SeeJet Sektion 1 (Unterterzen - Oberterzen)](https://www.openstreetmap.org/way/22747708) (St. Gallen): https://www.flumserberg.ch (Webseite einer Nachbarbahn (mehrere Betreiber))
 - w49118764 [Skilift Malbun](https://www.openstreetmap.org/way/49118764) (St. Gallen): https://www.ortsgemeinde-buchs.ch/freizeit/skilift/ (Webseite der Bahn (Kartendaten)), https://www.schoenhalden.ch (Seilbahnen Schweiz: Seilbahn und Hotel Schönhalden AG)
+- w1134228527 [Luftseilbahn Brügg-Eierschwand](https://www.openstreetmap.org/way/1134228527) (Uri): https://www.biel-kinzigag.ch/ (Webseite einer Nachbarbahn (mehrere Betreiber))
 - w331318846 [Waldnacht-Brüsti](https://www.openstreetmap.org/way/331318846) (Uri): https://www.attinghausen-tourismus.ch/seilbahn-skilift/attinghausen-bruesti/ (Webseite einer Nachbarbahn (mehrere Betreiber))
+- w331321590 [Luftseilbahn Acherberg-Kessel](https://www.openstreetmap.org/way/331321590) (Uri): https://www.biel-kinzigag.ch/ (Webseite einer Nachbarbahn (mehrere Betreiber))
+- w37674362 [Luftseilbahn Eierschwand-Ruogig](https://www.openstreetmap.org/way/37674362) (Uri): https://www.biel-kinzigag.ch/ (Webseite einer Nachbarbahn (mehrere Betreiber))
 - w35824506 [Meran–Dorf Tirol](https://www.openstreetmap.org/way/35824506) (Bozen): https://www.merano-suedtirol.it/de/dorf-tirol.html (Gefunden: Wikipedia: Tirolo (comune))

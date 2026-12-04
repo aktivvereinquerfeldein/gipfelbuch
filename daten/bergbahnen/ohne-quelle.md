@@ -1,4 +1,4 @@
-# Bergbahnen ohne Betreiberquelle – Stand 2026-11-23
+# Bergbahnen ohne Betreiberquelle – Stand 2026-12-04
 
 Hauptbahnen (ohne Schlepplifte), für die weder Kartendaten noch Wikidata noch die Quellenliste eine Webseite liefern.
 Ergänzen in karte/bb_quellen.txt: Land;Region;Betreiber;lat,lon;Radius km;Adresse
@@ -7,10 +7,8 @@ Ergänzen in karte/bb_quellen.txt: Land;Region;Betreiber;lat,lon;Radius km;Adres
 - Österreich · Kärnten · Reißeck: [Kreuzeck Standseilbahn](https://www.openstreetmap.org/way/40016494) · 46.8656,13.3063
 - Österreich · Kärnten · Micheldorf: [Oasenbadbahn](https://www.openstreetmap.org/way/644733546) · 46.9178,14.4205
 - Österreich · Kärnten · Villach: [Sprungschanze](https://www.openstreetmap.org/way/95792967) · 46.6024,13.8102
-- Österreich · Oberösterreich · St. Wolfgang im Salzkammergut: [St. Wolfgang – Schafbergspitze](https://www.openstreetmap.org/way/1472448623), [SBB: Schafbergspitze => St. Wolfgang](https://www.openstreetmap.org/way/25630232) · 47.7395,13.4399
 - Österreich · Oberösterreich · Hallstatt: [Salzbergbahn](https://www.openstreetmap.org/way/3012119) · 47.5584,13.6441
 - Österreich · Oberösterreich · Haag am Hausruck: [Bergbahn](https://www.openstreetmap.org/way/1181852823) · 48.1847,13.6278
-- Österreich · Salzburg · Sankt Gilgen: [SBB: Schafbergspitze => St. Wolfgang](https://www.openstreetmap.org/way/25630229), [St. Wolfgang – Schafbergspitze](https://www.openstreetmap.org/way/262671502) · 47.7572,13.4372
 - Österreich · Salzburg · Hintersee: [3 SL Hintersee](https://www.openstreetmap.org/way/23555289) · 47.7205,13.2638
 - Österreich · Salzburg · Werfen: [(ohne Namen)](https://www.openstreetmap.org/way/26185363) · 47.5051,13.1913
 - Österreich · Salzburg · Kaprun: [Schrägaufzug Möllpumpwerk](https://www.openstreetmap.org/way/1265656051) · 47.1675,12.7267
@@ -22,10 +20,8 @@ Ergänzen in karte/bb_quellen.txt: Land;Region;Betreiber;lat,lon;Radius km;Adres
 - Österreich · Steiermark · Bad Mitterndorf: [Kulmlift](https://www.openstreetmap.org/way/133632205) · 47.5464,13.9949
 - Österreich · Steiermark · Ramsau am Dachstein: [(ohne Namen)](https://www.openstreetmap.org/way/990281932) · 47.4164,13.6548
 - Österreich · Steiermark · Köflach: [Thermenexpress](https://www.openstreetmap.org/way/418321292) · 47.0709,15.0890
-- Österreich · Tirol · Kappl: [Furglerblick](https://www.openstreetmap.org/way/1016649548), [Versingbahn](https://www.openstreetmap.org/way/302156628) · 47.0616,10.5026
 - Österreich · Tirol · Hopfgarten in Defereggen: [(ohne Namen)](https://www.openstreetmap.org/way/1134272414), [Seilbahn Ratzell](https://www.openstreetmap.org/way/228455018) · 46.9336,12.5458
 - Österreich · Tirol · Stams: [Schanzenlift Brunnental](https://www.openstreetmap.org/way/776227466) · 47.2752,10.9907
-- Österreich · Tirol · Reith im Alpbachtal: [Reitherkogelbahn](https://www.openstreetmap.org/way/36014829) · 47.4061,11.8775
 - Österreich · Tirol · Matrei in Osttirol: [Hotel Goldried](https://www.openstreetmap.org/way/669435007) · 47.0007,12.5432
 - Österreich · Tirol · Sankt Johann im Walde: [Seilbahn Oberleibnig](https://www.openstreetmap.org/way/674180561) · 46.9081,12.6336
 - Österreich · Vorarlberg · Tschagguns: [Übungsgelände Bergrettung](https://www.openstreetmap.org/way/1106772516) · 47.0650,9.9133
@@ -35,7 +31,6 @@ Ergänzen in karte/bb_quellen.txt: Land;Region;Betreiber;lat,lon;Radius km;Adres
 - Schweiz · Aargau · Auenstein: [Bootstransportbahn](https://www.openstreetmap.org/way/624378872) · 47.4121,8.1142
 - Schweiz · Aargau · Rothrist: [Boot-Umsetzanlage](https://www.openstreetmap.org/way/32062712) · 47.3114,7.8777
 - Schweiz · Appenzell Ausserrhoden · Heiden: [Rorschach Hafen → Heiden](https://www.openstreetmap.org/relation/1436204) · 47.4622,9.5254
-- Schweiz · Appenzell Ausserrhoden · Walzenhausen: [Rheineck → Walzenhausen](https://www.openstreetmap.org/relation/1444441) · 47.4566,9.5982
 - Schweiz · Bern · Saint-Imier: [St-Imier → Mont Soleil](https://www.openstreetmap.org/relation/19376012) · 47.1557,6.9936
 - Schweiz · Bern · Ligerz: [Ligerz → Prêles](https://www.openstreetmap.org/relation/5690848) · 47.0884,7.1328
 - Schweiz · Bern · Diemtigen: [(ohne Namen)](https://www.openstreetmap.org/way/235899171) · 46.5625,7.4853
@@ -46,12 +41,9 @@ Ergänzen in karte/bb_quellen.txt: Land;Region;Betreiber;lat,lon;Radius km;Adres
 - Schweiz · Bern · Ringgenberg (BE): [Behinderten-Lift Kirche Ringgenberg](https://www.openstreetmap.org/way/476053846) · 46.7008,7.8963
 - Schweiz · Bern · Meiringen: [Luzern-Interlaken Express (to Interlaken)](https://www.openstreetmap.org/way/54293885) · 46.7365,8.1719
 - Schweiz · Freiburg · Gruyères: [Télésiège des Joux](https://www.openstreetmap.org/way/1216805402) · 46.5577,7.0191
-- Schweiz · Glarus · Glarus Süd: [Luftseilbahn Kies-Mettmen](https://www.openstreetmap.org/way/151091625) · 46.9633,9.0934
 - Schweiz · Glarus · Glarus Süd: [Seilbahn Tierfehd-Kalktrittli](https://www.openstreetmap.org/way/793444453) · 46.8737,8.9880
 - Schweiz · Graubünden · Obersaxen-Mundaun: [Meierhof - Kartitscha](https://www.openstreetmap.org/way/30705354), [Wali - Stein](https://www.openstreetmap.org/way/30705357), [Wali - Piz Sezner](https://www.openstreetmap.org/way/30705358), [Untermatt-Stein](https://www.openstreetmap.org/way/30705359), [Valata - Cuolm Sura](https://www.openstreetmap.org/way/30705360), [Cuolm Sura - Piz Mundaun](https://www.openstreetmap.org/way/30705363) (+3) · 46.7423,9.1099
-- Schweiz · Graubünden · Breil/Brigels: [Crest Falla - La Cauma](https://www.openstreetmap.org/way/22920533), [Alp Dado - Fil](https://www.openstreetmap.org/way/22920534), [Waltensburg - Alp Dado](https://www.openstreetmap.org/way/22920536) · 46.7920,9.0669
 - Schweiz · Graubünden · Bergün Filisur: [Sesselbahn Darlux](https://www.openstreetmap.org/way/38135726) · 46.6235,9.7755
-- Schweiz · Graubünden · Flims: [Lac la Cauma](https://www.openstreetmap.org/way/36141660) · 46.8224,9.2952
 - Schweiz · Graubünden · Samedan: [Punt Muragl (Talstation) → Muottas Muragl](https://www.openstreetmap.org/relation/15428042) · 46.5154,9.8923
 - Schweiz · Graubünden · Samedan: [Muottas Muragl → Punt Muragl (Talstation)](https://www.openstreetmap.org/relation/16405163) · 46.5155,9.8931
 - Schweiz · Graubünden · Bergell: [Pranzaira-Albigna](https://www.openstreetmap.org/way/39344321) · 46.3479,9.6448
@@ -76,7 +68,6 @@ Ergänzen in karte/bb_quellen.txt: Land;Region;Betreiber;lat,lon;Radius km;Adres
 - Schweiz · Tessin · Lumino: [Funivia Lumino - Monti Saurù](https://www.openstreetmap.org/way/222871769) · 46.2406,9.0640
 - Schweiz · Tessin · Bellinzona: [Funivia Camorino-Alpe Croveggia](https://www.openstreetmap.org/way/223472388) · 46.1591,9.0161
 - Schweiz · Tessin · Bellinzona: [(ohne Namen)](https://www.openstreetmap.org/way/305634391) · 46.2559,9.0342
-- Schweiz · Tessin · Serravalle: [Filovia Malvaglia-Dagro](https://www.openstreetmap.org/way/120344692) · 46.4224,8.9872
 - Schweiz · Tessin · Acquarossa: [A - Leontica-Cancorì](https://www.openstreetmap.org/way/62874378) · 46.4608,8.9090
 - Schweiz · Tessin · Airolo: [(ohne Namen)](https://www.openstreetmap.org/way/387670382) · 46.5376,8.5934
 - Schweiz · Tessin · Quinto: [Teleferica Rodì-Fiesso – Tremorgio](https://www.openstreetmap.org/way/40691660) · 46.4861,8.7310
@@ -103,7 +94,6 @@ Ergänzen in karte/bb_quellen.txt: Land;Region;Betreiber;lat,lon;Radius km;Adres
 - Schweiz · Wallis · St. Niklaus: [Luftseilbahn St. Niklaus - Jungen](https://www.openstreetmap.org/way/122149699), [St. Niklaus - Sparren](https://www.openstreetmap.org/way/334110731) · 46.1869,7.8016
 - Schweiz · Wallis · St. Niklaus: [140](https://www.openstreetmap.org/way/22325050), [140](https://www.openstreetmap.org/way/548811044) · 46.1811,7.8088
 - Schweiz · Wallis · Wiler (Lötschen): [Stafel-Gandegg](https://www.openstreetmap.org/way/48477693), [Gandegg-Hockenhorngrat](https://www.openstreetmap.org/way/48477695) · 46.4201,7.7636
-- Schweiz · Wallis · Mörel-Filet: [Mörel - Ried Mörel](https://www.openstreetmap.org/way/1518765250), [Betten - Bettmeralp](https://www.openstreetmap.org/way/27470654) · 46.3584,8.0401
 - Schweiz · Wallis · Bourg-Saint-Pierre: [(ohne Namen)](https://www.openstreetmap.org/way/1093148125) · 45.8904,7.2016
 - Schweiz · Wallis · Val de Bagnes: [Fionnay-Plan du Tsenau](https://www.openstreetmap.org/way/230580920) · 46.0377,7.3057
 - Schweiz · Wallis · Orsières: [Arpalle 1](https://www.openstreetmap.org/way/67386651) · 45.9307,7.1035
@@ -126,13 +116,11 @@ Ergänzen in karte/bb_quellen.txt: Land;Region;Betreiber;lat,lon;Radius km;Adres
 - Deutschland · Baden-Württemberg · Westerheim: [(ohne Namen)](https://www.openstreetmap.org/way/169529602) · 48.5167,9.6092
 - Deutschland · Baden-Württemberg · Eberhardzell: [(ohne Namen)](https://www.openstreetmap.org/way/105865426) · 48.0199,9.8286
 - Deutschland · Baden-Württemberg · Oberried: [(ohne Namen)](https://www.openstreetmap.org/way/169643527) · 47.9014,7.9218
-- Deutschland · Baden-Württemberg · Bad Wildbad: [Sommerbergbahn](https://www.openstreetmap.org/way/26607038) · 48.7505,8.5442
 - Deutschland · Baden-Württemberg · Todtnau: [Hasenhorn-Sessellift](https://www.openstreetmap.org/way/28436489) · 47.8252,7.9503
 - Deutschland · Baden-Württemberg · Jestetten: [Boottransportanlage Rheinau - Stauwehr](https://www.openstreetmap.org/way/1425997395) · 47.6393,8.6043
 - Deutschland · Bayern · Garmisch-Partenkirchen: [(ohne Namen)](https://www.openstreetmap.org/way/1307110218) · 47.4683,11.1198
 - Deutschland · Bayern · Ammersee: [Wicking-Slip-Schienen](https://www.openstreetmap.org/way/1428512139) · 48.0030,11.1659
 - Deutschland · Bayern · Neukirchen: [Standseilbahn "WieLi"](https://www.openstreetmap.org/way/1296735952) · 48.9755,12.7763
-- Deutschland · Hessen · Wiesbaden: [Nerobergbahn: Nerotal => Neroberg](https://www.openstreetmap.org/relation/284321), [Nerobergbahn](https://www.openstreetmap.org/way/144909156) · 50.0963,8.2273
 - Deutschland · Hessen · Frankfurt am Main: [Squaire Metro](https://www.openstreetmap.org/way/138025723) · 50.0521,8.5640
 - Deutschland · Hessen · Edertal: [Peterskopfbahn: Bergfahrt](https://www.openstreetmap.org/relation/3109365) · 51.1636,9.0404
 - Deutschland · Hessen · Morschen: [(ohne Namen)](https://www.openstreetmap.org/way/121259740) · 51.0726,9.5561
