@@ -1,4 +1,4 @@
-# Sperren – Prüfliste (2026-12-04)
+# Sperren – Prüfliste (2026-12-05)
 
 Für den Abgleich mit Claude (April/Oktober) oder zwischendurch. Entscheidungen in daten/sperren/entscheidungen.json.
 
@@ -29,6 +29,9 @@ Für den Abgleich mit Claude (April/Oktober) oder zwischendurch. Entscheidungen 
 - (Zeilen entfernt oder geändert)
 
 ### Tirol: https://www.kitzbueheler-alpen.com/de/hosa/so/wandern/gesperrte-wege.html
+- (Zeilen entfernt oder geändert)
+
+### Steiermark: https://www.steiermark.com/de/Ausseerland-Salzkammergut/Wegsperren-im-Ausseerland
 - (Zeilen entfernt oder geändert)
 
 
