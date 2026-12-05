@@ -14,7 +14,7 @@
   "vorl": true
  },
  {
-  "bis": "2026-12-11",
+  "bis": "2027-01-04",
   "g": "Sonstiges",
   "id": "dtp-s:c9a779aa-276e-48be-ad57-42bb094492c1",
   "ll": [
@@ -3118,20 +3118,6 @@
   "n": "Nendaz: Bisse de Vex - Planchouet - Verrey",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Wallis",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2027-06-30",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:9457e01d-674f-4254-b6a6-d20e79bc7a28",
-  "ll": [
-   46.63207,
-   10.190482
-  ],
-  "n": "Punt Perviv - Punt dal Gall",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Graubünden",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -8806,20 +8792,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-04",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:2627b6e2-5d62-4301-b24d-23f441cacedd",
-  "ll": [
-   47.317695,
-   8.588243
-  ],
-  "n": "Küsnacht / Mülirain",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Zürich",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-25",
   "g": "Baumaßnahmen",
   "id": "dtp-s:fb6d1e05-8fa2-46c6-a50d-92ee99b559ff",
@@ -9604,20 +9576,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-04",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:568fc01c-7ba1-4ef5-bca0-b50f87dc376e",
-  "ll": [
-   46.033689,
-   8.885927
-  ],
-  "n": "Carocc - Torcion",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Tessin",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-18",
   "g": "Holzeinschlag",
   "id": "dtp-s:6e4cfdf0-53d3-48ed-8877-8319c1674b7d",
@@ -9712,20 +9670,6 @@
   "n": "Wichelsee bis Eichibrücke III neu",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Obwalden",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2027-06-30",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:dbb20f47-432d-4a49-b1a4-b7949eec912b",
-  "ll": [
-   46.646489,
-   10.172638
-  ],
-  "n": "Plan Praspöl - Charbunera",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Graubünden",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -10067,20 +10011,6 @@
  },
  {
   "bis": "2026-12-11",
-  "g": "Sonstiges",
-  "id": "dtp-s:a41ac7c7-81c8-4a23-9c8b-319f6369b626",
-  "ll": [
-   47.395219,
-   13.699268
-  ],
-  "n": "Coburgstraße im Bereich der Osteinfahrt",
-  "q": "Schladming-Dachstein",
-  "r": "Steiermark",
-  "v": "Betretungsverbot",
-  "vorl": true
- },
- {
-  "bis": "2026-12-11",
   "g": "Holzeinschlag",
   "id": "dtp-s:d9661e2f-8c18-48ca-977a-917418c32187",
   "ll": [
@@ -10148,6 +10078,20 @@
   "r": "Tirol",
   "v": "Betretungsverbot",
   "vorl": false
+ },
+ {
+  "bis": "2027-01-04",
+  "g": "Sonstiges",
+  "id": "dtp-s:a41ac7c7-81c8-4a23-9c8b-319f6369b626",
+  "ll": [
+   47.395219,
+   13.699268
+  ],
+  "n": "Coburgstraße im Bereich der Osteinfahrt",
+  "q": "Schladming-Dachstein",
+  "r": "Steiermark",
+  "v": "Betretungsverbot",
+  "vorl": true
  },
  {
   "bis": "2027-02-07",
@@ -11928,20 +11872,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-04",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:181d0b28-268a-41f8-8a51-428c8dc0789b",
-  "ll": [
-   46.504755,
-   9.624701
-  ],
-  "n": "Marmorera / La Motta - Staudamm",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Graubünden",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-06",
   "g": "Baumaßnahmen",
   "id": "dtp-s:9132f649-9e1f-4187-a25b-9a743f3aadef",
@@ -12236,7 +12166,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-10",
+  "bis": "2027-01-03",
   "g": "Sonstiges",
   "id": "dtp-s:a4c74cca-ee3c-4b2e-909d-028b2daa2c8d",
   "ll": [
@@ -12572,20 +12502,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-04",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:1bb3e709-272a-4f6c-80f5-65f957746325",
-  "ll": [
-   46.798907,
-   10.208453
-  ],
-  "n": "Via da Tasna",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Graubünden",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-14",
   "g": "Sonstiges",
   "id": "dtp-s:320dc8c5-1964-4a6f-b947-bb02447cb567",
@@ -12708,20 +12624,6 @@
   "n": "«chemin militaire»",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Waadt",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-04",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:654ac878-7fc9-4d68-bb55-05aa1cf23d26",
-  "ll": [
-   46.202572,
-   8.813102
-  ],
-  "n": "Fontai",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Tessin",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -13062,20 +12964,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-31",
-  "g": "Beschädigter Weg",
-  "id": "dtp-s:a7511318-8fc4-47e3-bd8f-99c254306238",
-  "ll": [
-   47.19152,
-   8.592781
-  ],
-  "n": "Gemeinde Neuheim: Erlenbach-Hinterbüel",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Zug",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2027-01-31",
   "g": "Holzeinschlag",
   "id": "dtp-s:7fe8e038-a9c7-492b-9f22-1fe33e882ed2",
@@ -13114,6 +13002,20 @@
   "n": "Val d'Illiez: secteur Tour des dents du Midi II",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Wallis",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-05-31",
+  "g": "Beschädigter Weg",
+  "id": "dtp-s:a7511318-8fc4-47e3-bd8f-99c254306238",
+  "ll": [
+   47.19152,
+   8.592781
+  ],
+  "n": "Gemeinde Neuheim: Erlenbach-Hinterbüel",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Zug",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -13496,62 +13398,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-04",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:1cf24a78-5bf1-40fb-9e46-45f3337966b5",
-  "ll": [
-   47.274406,
-   8.653808
-  ],
-  "n": "Meilen / Zwetschgenweg-Hohenegg",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Zürich",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-04",
-  "g": "Sonstiges",
-  "id": "dtp-s:2085bcf6-e555-4997-a1e4-87d98e8415c3",
-  "ll": [
-   47.335029,
-   11.169121
-  ],
-  "n": "Sperre Fahrweg zur Wildmoosalm",
-  "q": "Region Seefeld – Tirols Hochplateau",
-  "r": "Tirol",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-04",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:f58bde14-7fa4-4a17-b635-9def53b839fa",
-  "ll": [
-   46.629699,
-   10.3547
-  ],
-  "n": "Aua da Laider - Lü",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Graubünden",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-04",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:f5c22830-10a5-46ad-b240-64912f7404d2",
-  "ll": [
-   47.577524,
-   9.120156
-  ],
-  "n": "Straussberg, Weinfelden",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Thurgau",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-18",
   "g": "Sonstiges",
   "id": "dtp-s:12fa06cf-f30c-4817-832e-0ddcb8a9aa09",
@@ -13888,20 +13734,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-03",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:efca4fb9-8db3-4926-b67b-40336bffbd3f",
-  "ll": [
-   47.324156,
-   7.255598
-  ],
-  "n": "Bassecourt - Côte sous Vialon",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Jura",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2027-01-24",
   "g": "Sonstiges",
   "id": "dtp-s:1b8f85bb-842a-4acc-8758-b2d58726fb55",
@@ -14014,20 +13846,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-04",
-  "g": "Sonstiges",
-  "id": "dtp-s:99fba45e-8eee-4071-bd51-0e5a94d1a26a",
-  "ll": [
-   46.361623,
-   7.621951
-  ],
-  "n": "Albinen: Albinenleitern",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Wallis",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-23",
   "g": "Sonstiges",
   "id": "dtp-s:04525699-374e-48eb-958f-97681d301c82",
@@ -14052,6 +13870,20 @@
   "n": "Übergang Modereck-Aschlreitalm",
   "q": "Österreichischer Alpenverein",
   "r": "Salzburg",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:99fba45e-8eee-4071-bd51-0e5a94d1a26a",
+  "ll": [
+   46.361623,
+   7.621951
+  ],
+  "n": "Albinen: Albinenleitern",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Wallis",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -14124,76 +13956,6 @@
   "r": null,
   "v": "Betretungsverbot",
   "vorl": false
- },
- {
-  "bis": "2026-12-04",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:2b604c12-ad08-4206-ae2d-bd9cad06d1eb",
-  "ll": [
-   46.030052,
-   8.893317
-  ],
-  "n": "Cademario - Monte Cervello",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Tessin",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-04",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:a317f8c2-474e-46a6-8f98-fceaa8466d0b",
-  "ll": [
-   46.028861,
-   8.894135
-  ],
-  "n": "Cademario - Monte Cervello",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Tessin",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-04",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:c2de5081-fde9-4340-9f8e-e74cc45b32af",
-  "ll": [
-   46.031557,
-   8.895109
-  ],
-  "n": "Agra",
-  "q": "SchweizMobil / Kantonale Fachstelle",
-  "r": "Tessin",
-  "v": "Fahrverbot Rad",
-  "vorl": false
- },
- {
-  "bis": "2026-12-04",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:db8a12b0-f267-4f28-bc01-5bc357970bb6",
-  "ll": [
-   47.401595,
-   7.87911
-  ],
-  "n": "Wiesenberg",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Basel-Landschaft",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-11",
-  "g": "Beschädigter Weg",
-  "id": "dtp-s:35591523-7c53-4fad-95c1-1347a7f0485f",
-  "ll": [
-   50.911676,
-   14.206905
-  ],
-  "n": "Wildschützensteig vorübergehend gesperrt",
-  "q": "Nationalpark- und Forstverwaltung Sächsische Schweiz",
-  "r": null,
-  "v": "Betretungsverbot",
-  "vorl": true
  },
  {
   "bis": "2026-12-18",
@@ -14292,6 +14054,20 @@
   "r": "Luzern",
   "v": "Betretungsverbot",
   "vorl": false
+ },
+ {
+  "bis": "2027-01-04",
+  "g": "Beschädigter Weg",
+  "id": "dtp-s:35591523-7c53-4fad-95c1-1347a7f0485f",
+  "ll": [
+   50.911676,
+   14.206905
+  ],
+  "n": "Wildschützensteig vorübergehend gesperrt",
+  "q": "Nationalpark- und Forstverwaltung Sächsische Schweiz",
+  "r": null,
+  "v": "Betretungsverbot",
+  "vorl": true
  },
  {
   "bis": "2027-04-11",
@@ -14420,7 +14196,21 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-11",
+  "bis": "2026-12-15",
+  "g": "Sonstiges",
+  "id": "dtp-s:d7c75649-a088-44e5-8167-8a62fb8fbff5",
+  "ll": [
+   47.034818,
+   14.321271
+  ],
+  "n": "Sperre Almstraße Dreiwiesenhütte und Pfaffentritt - St. Lambrecht",
+  "q": "Erlebnisregion Murau",
+  "r": "Steiermark",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-01-04",
   "g": "Sonstiges",
   "id": "dtp-s:a1e5a80b-3d00-4b86-a10e-0fa907d868ec",
   "ll": [
@@ -14434,7 +14224,7 @@
   "vorl": true
  },
  {
-  "bis": "2026-12-11",
+  "bis": "2027-01-04",
   "g": "Sonstiges",
   "id": "dtp-s:f3de247a-e27d-4242-8f39-a5d99e8bb290",
   "ll": [
@@ -14446,20 +14236,6 @@
   "r": "Südtirol",
   "v": "Betretungsverbot",
   "vorl": true
- },
- {
-  "bis": "2026-12-15",
-  "g": "Sonstiges",
-  "id": "dtp-s:d7c75649-a088-44e5-8167-8a62fb8fbff5",
-  "ll": [
-   47.034818,
-   14.321271
-  ],
-  "n": "Sperre Almstraße Dreiwiesenhütte und Pfaffentritt - St. Lambrecht",
-  "q": "Erlebnisregion Murau",
-  "r": "Steiermark",
-  "v": "Betretungsverbot",
-  "vorl": false
  },
  {
   "bis": "2027-02-28",
@@ -14542,48 +14318,6 @@
   "n": "Gommer Waldweg",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Wallis",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-04",
-  "g": "Beschädigter Weg",
-  "id": "dtp-s:57d51b77-2eb8-4ef4-a349-83453aaf352b",
-  "ll": [
-   46.684648,
-   7.784444
-  ],
-  "n": "Unterseen - Merligen / Beatushöhlen",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-04",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:7a386e2b-25b9-4a9e-9969-391eae910d70",
-  "ll": [
-   47.66179,
-   8.847622
-  ],
-  "n": "Wagenhausen, Propstei",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Thurgau",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-04",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:bb6d5a73-3f97-4060-9893-9d5eb0f6eb68",
-  "ll": [
-   46.529738,
-   6.357093
-  ],
-  "n": "Aubonne-Weg",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Waadt",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -14752,20 +14486,6 @@
   "n": "Gratweg Stoos",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Schwyz",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-04",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:3597dc11-e757-4ee0-8c3f-f94964104f06",
-  "ll": [
-   47.426625,
-   7.265373
-  ],
-  "n": "Lucelle - Ufer der Lucelle",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": null,
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -15232,20 +14952,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-04",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:34640f9b-2014-446c-8b99-ad0283d1d2cf",
-  "ll": [
-   46.350363,
-   7.049474
-  ],
-  "n": "Les Faveires - Les Planches",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Waadt",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-16",
   "g": "Baumaßnahmen",
   "id": "dtp-s:04823092-c8b6-4c06-a04e-9e07ccb086a6",
@@ -15512,20 +15218,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-04",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:35827ffa-6f4f-40bc-8d79-e1b235d4b141",
-  "ll": [
-   46.673321,
-   7.824336
-  ],
-  "n": "Unterseen / Weissenau",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-08",
   "g": "Baumaßnahmen",
   "id": "dtp-s:02c312da-83e0-46ba-a6bb-8e54a97a921f",
@@ -15550,20 +15242,6 @@
   "n": "Belp: Weid-Chutze",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Bern",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-11",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:742dcb77-f754-4759-914d-bdb904aadc34",
-  "ll": [
-   46.20005,
-   7.023788
-  ],
-  "n": "La Source",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Waadt",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -16002,20 +15680,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-04",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:85c8ab5b-4643-47e4-82d5-87374aae6f0e",
-  "ll": [
-   47.156057,
-   7.265139
-  ],
-  "n": "Biel : Taubenlochschlucht II",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-05",
   "g": "Holzeinschlag",
   "id": "dtp-s:6439b792-35d5-4e3e-b747-638cb667d458",
@@ -16195,6 +15859,20 @@
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Appenzell Innerrhoden",
   "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2028-11-30",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:f678766d-9033-4d39-bd92-eb4a450b3a72",
+  "ll": [
+   46.772916,
+   6.499004
+  ],
+  "n": "Six-Fontaines",
+  "q": "SchweizMobil / Kantonale Fachstelle",
+  "r": "Waadt",
+  "v": "Fahrverbot Rad",
   "vorl": false
  },
  {
@@ -17206,20 +16884,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-04",
-  "g": "Sturmschäden",
-  "id": "dtp-s:8d804737-1c17-462f-b20a-6ef258e00e3e",
-  "ll": [
-   49.095995,
-   13.225475
-  ],
-  "n": "Schwellsteig gesperrt",
-  "q": "Nationalpark Bayerischer Wald",
-  "r": null,
-  "v": "Betretungsverbot",
-  "vorl": true
- },
- {
   "bis": "2026-12-23",
   "g": "Holzeinschlag",
   "id": "dtp-s:53642cab-210f-40e8-a51e-e35251781004",
@@ -17230,6 +16894,76 @@
   "n": "Vilters Targön",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "St. Gallen",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-26",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:20c7ad68-c8c5-4d94-93e2-4acd43a0cec6",
+  "ll": [
+   47.420637,
+   7.06054
+  ],
+  "n": "Porrentruy, Le Fahy – Champ Monsieur",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Jura",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-02-27",
+  "g": "Beschädigter Weg",
+  "id": "dtp-s:85541a3a-c7e0-4e48-8774-bf81609ec210",
+  "ll": [
+   46.199157,
+   7.025371
+  ],
+  "n": "La Source",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Waadt",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Beschädigter Weg",
+  "id": "dtp-s:209e8edd-c6b2-4db0-b9a7-894e5a7e4335",
+  "ll": [
+   46.353679,
+   8.000136
+  ],
+  "n": "Bitsch: Massaweg",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Wallis",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:21fcea2f-3443-4aaf-8d33-9d5b6eac7eb8",
+  "ll": [
+   46.358698,
+   8.004764
+  ],
+  "n": "Bitsch: Knebelbrückenweg",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Wallis",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-30",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:fcde1464-6226-4480-8e2e-b96c6562eb68",
+  "ll": [
+   46.748566,
+   7.655868
+  ],
+  "n": "Hünibach, Hartschere Wald",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Bern",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -17301,6 +17035,48 @@
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Luzern",
   "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-03-28",
+  "g": "Sonstiges",
+  "id": "dtp-s:aa1f3776-22e4-45f1-9117-c7e7ce9a7ae9",
+  "ll": [
+   46.999923,
+   8.393917
+  ],
+  "n": "Felsenweg",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Nidwalden",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-01-08",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:0e7ab5dd-0ba7-410e-a473-7c156fe27176",
+  "ll": [
+   47.517616,
+   8.243995
+  ],
+  "n": "Untersiggenthal, Waldweg",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Aargau",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-18",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:d4663fa4-e9f5-4599-b6bb-5d6d16b8a9e7",
+  "ll": [
+   46.978012,
+   7.093661
+  ],
+  "n": "Lindergut",
+  "q": "SchweizMobil / Kantonale Fachstelle",
+  "r": "Bern",
+  "v": "Fahrverbot Rad",
   "vorl": false
  },
  {
