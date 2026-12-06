@@ -1,8 +1,8 @@
-# Vorschläge berechnen Niederösterreich (2026-11-17-1037)
+# Vorschläge berechnen Niederösterreich (2026-12-06-0926)
 
-- Kartenstücke berechnet: 310 von 315, ohne Ergebnis: 157_485, 158_487, 161_479, 166_486, 170_476
-- Ziele: 5512, davon ohne Tour: 2151
-- Touren: 5809 (bergsteigen: 723, bh: 66, laufen: 2472, rad: 258, wandern: 2290)
-- Routenberechnungen: 7573
-- Letzter Lauf (2026-11-16-2345): 5814 Touren
+- Kartenstücke berechnet: 314 von 315, ohne Ergebnis: 165_478
+- Ziele: 5562, davon ohne Tour: 2149
+- Touren: 5871 (bergsteigen: 727, bh: 70, laufen: 2498, rad: 262, wandern: 2314)
+- Routenberechnungen: 7572
+- Letzter Lauf (2026-11-17-1037): 5882 Touren
 - Ergebnis: freigeschaltet

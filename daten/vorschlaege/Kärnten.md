@@ -1,8 +1,8 @@
-# Vorschläge berechnen Kärnten (2026-11-17-1037)
+# Vorschläge berechnen Kärnten (2026-12-06-0926)
 
-- Kartenstücke berechnet: 161 von 171, ohne Ergebnis: 131_468, 137_467, 141_469, 142_463, 145_469, 147_466, 149_464, 149_471, 150_463, 150_467
-- Ziele: 5132, davon ohne Tour: 1541
-- Touren: 17337 (bergsteigen: 4231, bh: 551, klettersteig: 24, laufen: 5962, rad: 377, wandern: 6192)
-- Routenberechnungen: 34007
-- Letzter Lauf (2026-11-16-2345): 17715 Touren
+- Kartenstücke berechnet: 171 von 171
+- Ziele: 5449, davon ohne Tour: 1617
+- Touren: 18258 (bergsteigen: 4432, bh: 577, klettersteig: 24, laufen: 6310, rad: 394, wandern: 6521)
+- Routenberechnungen: 33977
+- Letzter Lauf (2026-11-17-1037): 18279 Touren
 - Ergebnis: freigeschaltet
