@@ -5754,20 +5754,6 @@
   "vorl": false
  },
  {
-  "bis": "2027-05-31",
-  "g": "Gefahrenstelle",
-  "id": "dtp-s:03191018-3f1f-4f14-a44b-4a35b73c19b2",
-  "ll": [
-   46.407731,
-   8.065405
-  ],
-  "n": "Bettmeralp - Riederalp: Uf de Setzu",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Wallis",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2029-11-04",
   "g": "Sonstiges",
   "id": "dtp-s:0d905ff4-db59-402a-a0b6-b6f9f44f3f5a",
@@ -6342,20 +6328,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-12",
-  "g": "Sonstiges",
-  "id": "dtp-s:df7bf0c2-a29e-42df-9e69-980b6ae24749",
-  "ll": [
-   47.517858,
-   14.13873
-  ],
-  "n": "Wanderweg Puttererschlössl - Putterersee",
-  "q": "Schladming-Dachstein",
-  "r": "Steiermark",
-  "v": "Betretungsverbot",
-  "vorl": true
- },
- {
   "bis": "2026-12-14",
   "g": "Baumaßnahmen",
   "id": "dtp-s:308cf52a-0244-4265-8a77-645442dfee23",
@@ -6367,6 +6339,20 @@
   "q": "Naturpark Ammergauer Alpen",
   "r": null,
   "v": "Fahrverbot Rad; Betretungsverbot",
+  "vorl": true
+ },
+ {
+  "bis": "2027-01-05",
+  "g": "Sonstiges",
+  "id": "dtp-s:df7bf0c2-a29e-42df-9e69-980b6ae24749",
+  "ll": [
+   47.517858,
+   14.13873
+  ],
+  "n": "Wanderweg Puttererschlössl - Putterersee",
+  "q": "Schladming-Dachstein",
+  "r": "Steiermark",
+  "v": "Betretungsverbot",
   "vorl": true
  },
  {
@@ -10318,20 +10304,6 @@
   "vorl": true
  },
  {
-  "bis": "2026-12-11",
-  "g": "Sturmschäden",
-  "id": "dtp-s:26f06f55-b877-4534-9572-4b23d6d23a5e",
-  "ll": [
-   47.14855,
-   7.185899
-  ],
-  "n": "Orvin: La Bragarde-Le Jorat",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-14",
   "g": "Sonstiges",
   "id": "dtp-s:abf16beb-b236-40c4-8d0d-43012dcc1d48",
@@ -10370,6 +10342,20 @@
   "n": "Rives de la Venoge",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Waadt",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-01-29",
+  "g": "Sturmschäden",
+  "id": "dtp-s:26f06f55-b877-4534-9572-4b23d6d23a5e",
+  "ll": [
+   47.14855,
+   7.185899
+  ],
+  "n": "Orvin: La Bragarde-Le Jorat",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Bern",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -11564,20 +11550,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-05",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:d6938296-a4be-46d4-8153-61806fc28a88",
-  "ll": [
-   46.158263,
-   8.716273
-  ],
-  "n": "Survi-Cortone",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Tessin",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-31",
   "g": "Sonstiges",
   "id": "dtp-s:25693c24-8875-4abc-9a64-0f69715231bd",
@@ -11630,20 +11602,6 @@
   "n": "Hinwil / Girenbad-Hörnlistrasse",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Zürich",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-31",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:e387d8c1-e47f-4e15-b005-8452793555b6",
-  "ll": [
-   46.729093,
-   7.437781
-  ],
-  "n": "Rüschegg: Wasserscheidi-Chaltweh",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -13790,20 +13748,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-05",
-  "g": "Sonstiges",
-  "id": "dtp-s:123ad27b-2416-4e5c-916e-40e7cb547fb7",
-  "ll": [
-   47.449472,
-   14.133369
-  ],
-  "n": "Teilsperre Donnersbachklamm",
-  "q": "Schladming-Dachstein",
-  "r": "Steiermark",
-  "v": "Betretungsverbot",
-  "vorl": true
- },
- {
   "bis": "2027-04-30",
   "g": "Sonstiges",
   "id": "dtp-s:5d196bcf-dbf3-4747-8f47-d58ec033b886",
@@ -15260,7 +15204,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-11",
+  "bis": "2026-12-17",
   "g": "Gefahrenstelle",
   "id": "dtp-s:df2b77cf-892a-41d5-9156-62b43d6122ab",
   "ll": [
@@ -15676,34 +15620,6 @@
   "n": "Auengatter -Wintersperre-",
   "q": "Kleinwalsertal",
   "r": "Vorarlberg",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-05",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:6439b792-35d5-4e3e-b747-638cb667d458",
-  "ll": [
-   47.47234,
-   7.623414
-  ],
-  "n": "Dornach, Hochwald/Woll",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Solothurn",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-05",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:d3ca84b4-4b9c-4e41-8f9c-93329e405342",
-  "ll": [
-   46.894372,
-   8.232032
-  ],
-  "n": "Buechetsmatt-Breitholz",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Obwalden",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -16968,6 +16884,48 @@
   "vorl": false
  },
  {
+  "bis": "2026-12-23",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:d8bf596b-197e-4820-9b03-3f10d218f1e3",
+  "ll": [
+   46.292954,
+   7.918023
+  ],
+  "n": "Eyholz: Brumatta - Bäruschwenti",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Wallis",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-24",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:741699b7-5e60-4300-8f1e-e73be75f425b",
+  "ll": [
+   46.977403,
+   7.946448
+  ],
+  "n": "Trub: Champechnubel",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Luzern",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-02-27",
+  "g": "Beschädigter Weg",
+  "id": "dtp-s:5e02112c-cf26-4a47-a070-ca55059577ab",
+  "ll": [
+   46.737496,
+   6.433951
+  ],
+  "n": "Sentier du Creux au Loup",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Waadt",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
   "bis": "2027-04-04",
   "g": "Sonstiges",
   "id": "dtp-s:57554c27-b1b4-43b4-8b4e-d24c59d0f2cd",
@@ -17020,6 +16978,20 @@
   "n": "Beatenberg - Grön",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Bern",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-06-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:8db96153-74b2-4a94-ae1c-f2933e165e11",
+  "ll": [
+   47.528277,
+   7.621631
+  ],
+  "n": "Holzbrücke aus Sicherheitsgründen gesperrt",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Basel-Landschaft",
   "v": "Betretungsverbot",
   "vorl": false
  },
