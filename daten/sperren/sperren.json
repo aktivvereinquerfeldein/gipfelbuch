@@ -1876,20 +1876,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-06",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:d45339dc-ca53-4719-837c-124b479dbcdd",
-  "ll": [
-   47.119516,
-   7.257281
-  ],
-  "n": "WKW Brügg",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-31",
   "g": "Gefahrenstelle",
   "id": "dtp-s:20db61b3-660b-44ea-aaf0-b680fdd257f8",
@@ -10962,7 +10948,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-13",
+  "bis": "2027-01-06",
   "g": "Sonstiges",
   "id": "dtp-s:b83eb58d-66d7-4ab1-90fa-3c6c7145eb53",
   "ll": [
@@ -11826,20 +11812,6 @@
   "n": "Obere Walmendingeralpe in Richtung Obere Lüchlealpe",
   "q": "Kleinwalsertal",
   "r": "Vorarlberg",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-06",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:9132f649-9e1f-4187-a25b-9a743f3aadef",
-  "ll": [
-   46.925803,
-   8.01542
-  ],
-  "n": "Lammschlucht Schüpfheim",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Luzern",
   "v": "Betretungsverbot",
   "vorl": false
  },
