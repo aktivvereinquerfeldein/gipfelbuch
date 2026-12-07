@@ -1,4 +1,4 @@
-# Sperren-Abgleich – Stand 2026-12-06
+# Sperren-Abgleich – Stand 2026-12-07
 
 Automatisch erzeugt von karte/sperren.py (ohne KI). Quelle der Schutzgebiete und befristeten Sperren: Digitize the Planet (offene Schnittstelle, wie bei Outdooractive), dazu Landesdaten Vorarlberg und Tirol.
 
@@ -6,27 +6,27 @@ Automatisch erzeugt von karte/sperren.py (ohne KI). Quelle der Schutzgebiete und
 
 | Region | Gebiete | neu | geändert | Fehler | Stand |
 |---|---|---|---|---|---|
-| Vorarlberg | 0 | 0 | 0 | 0 | 2026-12-06 |
-| Tirol | 0 | 0 | 0 | 0 | 2026-12-06 |
-| Südtirol | 0 | 0 | 0 | 0 | 2026-12-06 |
-| Salzburg | 0 | 0 | 0 | 0 | 2026-12-06 |
-| Kärnten | 0 | 0 | 0 | 0 | 2026-12-06 |
-| Steiermark | 0 | 0 | 0 | 0 | 2026-12-06 |
-| Oberösterreich | 0 | 0 | 0 | 0 | 2026-12-06 |
-| Niederösterreich | 0 | 0 | 0 | 0 | 2026-12-06 |
-| Wien | 0 | 0 | 0 | 0 | 2026-12-06 |
-| Burgenland | 0 | 0 | 0 | 0 | 2026-12-06 |
-| Liechtenstein | 0 | 0 | 0 | 0 | 2026-12-06 |
-| Schweiz | 0 | 0 | 0 | 0 | 2026-12-06 |
-| Bayern | 0 | 0 | 0 | 0 | 2026-12-06 |
-| Baden-Württemberg | 0 | 0 | 0 | 0 | 2026-12-06 |
-| Deutschland | 0 | 0 | 0 | 0 | 2026-12-06 |
+| Vorarlberg | 0 | 0 | 0 | 0 | 2026-12-07 |
+| Tirol | 0 | 0 | 0 | 0 | 2026-12-07 |
+| Südtirol | 0 | 0 | 0 | 0 | 2026-12-07 |
+| Salzburg | 0 | 0 | 0 | 0 | 2026-12-07 |
+| Kärnten | 0 | 0 | 0 | 0 | 2026-12-07 |
+| Steiermark | 0 | 0 | 0 | 0 | 2026-12-07 |
+| Oberösterreich | 0 | 0 | 0 | 0 | 2026-12-07 |
+| Niederösterreich | 0 | 0 | 0 | 0 | 2026-12-07 |
+| Wien | 0 | 0 | 0 | 0 | 2026-12-07 |
+| Burgenland | 0 | 0 | 0 | 0 | 2026-12-07 |
+| Liechtenstein | 0 | 0 | 0 | 0 | 2026-12-07 |
+| Schweiz | 0 | 0 | 0 | 0 | 2026-12-07 |
+| Bayern | 0 | 0 | 0 | 0 | 2026-12-07 |
+| Baden-Württemberg | 0 | 0 | 0 | 0 | 2026-12-07 |
+| Deutschland | 13 | 12 | 1 | 0 | 2026-12-07 |
 
 ## Befristete Sperren (täglich)
 
-Stand 2026-12-06: 1226 aktive oder angekündigte Sperren/Hinweise eingetragen, 4 neu seit dem letzten Lauf. Zählung: {'eingetragen': 1226}
+Stand 2026-12-07: 1224 aktive oder angekündigte Sperren/Hinweise eingetragen, 0 neu seit dem letzten Lauf. Zählung: {'eingetragen': 1224}
 
-Herausgeber (Top 15): Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen 708, Deutscher Alpenverein e.V. 185, SchweizMobil / Kantonale Fachstelle 102, Österreichischer Alpenverein 41, Schladming-Dachstein 33, Nationalpark- und Forstverwaltung Sächsische Schweiz 15, Kleinwalsertal 14, Nationalpark Harz 9, TVB Kufsteinerland 8, Land Tirol Mountainbike 8, TVB Silberregion Karwendel 8, Kitzbüheler Alpen Management GmbH 7, TVB Osttirol 7, Zillertal Tourismus GmbH (ZTG) 4, Erlebnisregion Murau 4
+Herausgeber (Top 15): Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen 706, Deutscher Alpenverein e.V. 185, SchweizMobil / Kantonale Fachstelle 102, Österreichischer Alpenverein 41, Schladming-Dachstein 33, Nationalpark- und Forstverwaltung Sächsische Schweiz 15, Kleinwalsertal 14, Nationalpark Harz 9, TVB Kufsteinerland 8, Land Tirol Mountainbike 8, TVB Silberregion Karwendel 8, Kitzbüheler Alpen Management GmbH 7, TVB Osttirol 7, Zillertal Tourismus GmbH (ZTG) 4, Erlebnisregion Murau 4
 
 ## Freigegebene Mountainbike-Strecken (Positivliste)
 
