@@ -9550,6 +9550,20 @@
  {
   "bis": "2026-12-18",
   "g": "Holzeinschlag",
+  "id": "dtp-s:5edfaffd-b6d2-4abc-acbd-ff669fd68811",
+  "ll": [
+   46.033689,
+   8.885927
+  ],
+  "n": "Carocc - Torcion",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Tessin",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-18",
+  "g": "Holzeinschlag",
   "id": "dtp-s:6e4cfdf0-53d3-48ed-8877-8319c1674b7d",
   "ll": [
    46.982017,
@@ -10178,7 +10192,21 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-14",
+  "bis": "2026-12-31",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:4c50e22e-120b-41c3-84f9-1eadfcccc421",
+  "ll": [
+   47.067506,
+   9.387205
+  ],
+  "n": "Mels",
+  "q": "SchweizMobil / Kantonale Fachstelle",
+  "r": "St. Gallen",
+  "v": "Fahrverbot Rad",
+  "vorl": false
+ },
+ {
+  "bis": "2027-01-07",
   "g": "Sonstiges",
   "id": "dtp-s:07ef35a5-8698-4f08-aae0-000f0d363890",
   "ll": [
@@ -10192,7 +10220,7 @@
   "vorl": true
  },
  {
-  "bis": "2026-12-14",
+  "bis": "2027-01-07",
   "g": "Sonstiges",
   "id": "dtp-s:e6f7495b-a50c-43e5-b126-6bd7ed83ea78",
   "ll": [
@@ -10204,20 +10232,6 @@
   "r": "Südtirol",
   "v": "Betretungsverbot",
   "vorl": true
- },
- {
-  "bis": "2026-12-31",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:4c50e22e-120b-41c3-84f9-1eadfcccc421",
-  "ll": [
-   47.067506,
-   9.387205
-  ],
-  "n": "Mels",
-  "q": "SchweizMobil / Kantonale Fachstelle",
-  "r": "St. Gallen",
-  "v": "Fahrverbot Rad",
-  "vorl": false
  },
  {
   "bis": "2028-12-22",
@@ -11508,6 +11522,20 @@
   "vorl": false
  },
  {
+  "bis": "2027-08-31",
+  "g": "Sonstiges",
+  "id": "dtp-s:3c2c6cab-d63e-42c8-90a0-b15e80d3fa18",
+  "ll": [
+   47.764371,
+   14.839926
+  ],
+  "n": "72 Höhenrückenweg",
+  "q": "Mostviertel Tourismus GmbH",
+  "r": "Niederösterreich",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
   "bis": "2027-05-30",
   "g": "Sonstiges",
   "id": "dtp-s:03ecf931-6b6d-432c-9471-a47f46b92328",
@@ -12432,20 +12460,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-14",
-  "g": "Sonstiges",
-  "id": "dtp-s:320dc8c5-1964-4a6f-b947-bb02447cb567",
-  "ll": [
-   47.417848,
-   10.757718
-  ],
-  "n": "Fahrweg Heiterwanger Hochalm gesperrt!",
-  "q": "Tiroler Zugspitz Arena",
-  "r": "Tirol",
-  "v": "Betretungsverbot",
-  "vorl": true
- },
- {
   "bis": "2026-12-31",
   "g": "Beschädigter Weg",
   "id": "dtp-s:1aac2c43-b2f2-44f9-b207-72c521fdddc2",
@@ -12500,6 +12514,20 @@
   "r": "Appenzell Ausserrhoden",
   "v": "Betretungsverbot",
   "vorl": false
+ },
+ {
+  "bis": "2027-01-07",
+  "g": "Sonstiges",
+  "id": "dtp-s:320dc8c5-1964-4a6f-b947-bb02447cb567",
+  "ll": [
+   47.417848,
+   10.757718
+  ],
+  "n": "Fahrweg Heiterwanger Hochalm gesperrt!",
+  "q": "Tiroler Zugspitz Arena",
+  "r": "Tirol",
+  "v": "Betretungsverbot",
+  "vorl": true
  },
  {
   "bis": "2027-01-31",
@@ -12568,6 +12596,20 @@
   "n": "Bolligen: Lindental-Boll",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Bern",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-25",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:52f458fa-acfc-4fb2-8d61-357e0b810db0",
+  "ll": [
+   46.202572,
+   8.813102
+  ],
+  "n": "Fontai",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Tessin",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -14448,7 +14490,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-14",
+  "bis": "2027-01-07",
   "g": "Sonstiges",
   "id": "dtp-s:2e360c82-5a6c-4d34-8f29-77545b0ba301",
   "ll": [
@@ -14462,7 +14504,7 @@
   "vorl": true
  },
  {
-  "bis": "2026-12-14",
+  "bis": "2027-01-07",
   "g": "Sonstiges",
   "id": "dtp-s:6c8c2ad8-c052-4df9-9a96-ad2259ee9607",
   "ll": [
@@ -16961,7 +17003,7 @@
    47.528277,
    7.621631
   ],
-  "n": "Holzbrücke aus Sicherheitsgründen gesperrt",
+  "n": "Brücke Münchenstein-Muttenz",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Basel-Landschaft",
   "v": "Betretungsverbot",
@@ -16978,6 +17020,20 @@
   "n": "Emmenbrücke Benziwil",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Luzern",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-01-03",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:d2dcb5ac-2bdf-44a8-9e48-e4c027dbdd78",
+  "ll": [
+   47.376348,
+   8.885582
+  ],
+  "n": "Bauma / Hundschile",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Zürich",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -17048,6 +17104,20 @@
   "n": "Baltschieder: Rhonekorrektion",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Wallis",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-22",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:0c990ec7-fb45-4780-aa9a-5b19b133bdab",
+  "ll": [
+   46.185616,
+   8.711216
+  ],
+  "n": "Cavigliano - Terre di Pedemonte",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Tessin",
   "v": "Betretungsverbot",
   "vorl": false
  },
