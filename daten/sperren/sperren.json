@@ -3570,20 +3570,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-14",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:301cfff8-9df2-434d-8e66-7074d4a46bc5",
-  "ll": [
-   46.249294,
-   6.969759
-  ],
-  "n": "Monthey – Kombiterminal",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Wallis",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-31",
   "g": "Holzeinschlag",
   "id": "dtp-s:69509a2c-6e79-4bd8-8ff0-809694d834e9",
@@ -3594,6 +3580,20 @@
   "n": "Agra Bassa",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Tessin",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-08-31",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:301cfff8-9df2-434d-8e66-7074d4a46bc5",
+  "ll": [
+   46.249294,
+   6.969759
+  ],
+  "n": "Monthey – Kombiterminal",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Wallis",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -4032,7 +4032,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-18",
+  "bis": "2027-01-29",
   "g": "Baumaßnahmen",
   "id": "dtp-s:0163e3a2-ec9c-4a9c-8f26-622744cc7046",
   "ll": [
@@ -6204,20 +6204,6 @@
  {
   "bis": "2026-12-18",
   "g": "Sonstiges",
-  "id": "dtp-s:73e2d758-2658-4bd6-97e2-22d36c787702",
-  "ll": [
-   46.11129,
-   7.772581
-  ],
-  "n": "Randa: Alte Kantonsstrasse - Gross-Kastel",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Wallis",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-18",
-  "g": "Sonstiges",
   "id": "dtp-s:9f97f69a-c672-4105-b8ed-fad7d0287e81",
   "ll": [
    46.110179,
@@ -6227,20 +6213,6 @@
   "q": "SchweizMobil / Kantonale Fachstelle",
   "r": "Wallis",
   "v": "Fahrverbot Rad",
-  "vorl": false
- },
- {
-  "bis": "2026-12-18",
-  "g": "Sonstiges",
-  "id": "dtp-s:b1ede1d3-b89b-47e0-aae1-62926151b204",
-  "ll": [
-   46.121923,
-   7.772347
-  ],
-  "n": "Randa: Guggigrabe - Gross-Kastel",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Wallis",
-  "v": "Betretungsverbot",
   "vorl": false
  },
  {
@@ -10052,7 +10024,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-17",
+  "bis": "2027-01-10",
   "g": "Sonstiges",
   "id": "dtp-s:496d9ce8-fc54-464b-8ba5-d36d61f597aa",
   "ll": [
@@ -10976,20 +10948,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-14",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:96f9d6f8-954b-4420-9602-fc1871f22d81",
-  "ll": [
-   46.424578,
-   6.948852
-  ],
-  "n": "Sorebenne",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Waadt",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-31",
   "g": "Sonstiges",
   "id": "dtp-s:52190349-f254-4b86-9516-3b089c0174f5",
@@ -11086,6 +11044,20 @@
   "r": null,
   "v": "Betretungsverbot",
   "vorl": true
+ },
+ {
+  "bis": "2027-01-15",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:96f9d6f8-954b-4420-9602-fc1871f22d81",
+  "ll": [
+   46.424578,
+   6.948852
+  ],
+  "n": "Sorebenne",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Waadt",
+  "v": "Betretungsverbot",
+  "vorl": false
  },
  {
   "bis": "2027-06-04",
@@ -11770,20 +11742,6 @@
   "n": "Obere Walmendingeralpe in Richtung Obere Lüchlealpe",
   "q": "Kleinwalsertal",
   "r": "Vorarlberg",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-10",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:fb22219d-9715-416f-8a4a-d7487fbf8db8",
-  "ll": [
-   51.003807,
-   13.977157
-  ],
-  "n": "Waldpflegearbeiten im Bereich Liebethaler Wäldchen",
-  "q": "Nationalpark- und Forstverwaltung Sächsische Schweiz",
-  "r": null,
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -12572,7 +12530,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-31",
+  "bis": "2027-04-30",
   "g": "Sonstiges",
   "id": "dtp-s:89fb7c2c-ad16-4555-92cb-2ee0ca4aa322",
   "ll": [
@@ -12642,7 +12600,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-17",
+  "bis": "2027-01-10",
   "g": "Sonstiges",
   "id": "dtp-s:3a6c5070-b0a3-480c-b1ff-4738d202fb90",
   "ll": [
@@ -12656,7 +12614,7 @@
   "vorl": true
  },
  {
-  "bis": "2026-12-17",
+  "bis": "2027-01-10",
   "g": "Sonstiges",
   "id": "dtp-s:928f9920-fe1b-4760-bab6-a24d06cf44ed",
   "ll": [
@@ -12670,7 +12628,7 @@
   "vorl": true
  },
  {
-  "bis": "2026-12-17",
+  "bis": "2027-01-10",
   "g": "Sonstiges",
   "id": "dtp-s:d08a98a8-f955-4876-8877-4ac9de6d613d",
   "ll": [
@@ -12684,7 +12642,7 @@
   "vorl": true
  },
  {
-  "bis": "2026-12-17",
+  "bis": "2027-01-10",
   "g": "Sonstiges",
   "id": "dtp-s:e337fb54-79e6-4a4b-8574-591974e4cf31",
   "ll": [
@@ -14239,7 +14197,7 @@
  },
  {
   "bis": "2026-12-18",
-  "g": "Beschädigter Weg",
+  "g": "Baumaßnahmen",
   "id": "dtp-s:8c9e5e88-2d24-4dcd-a8a7-a9ba19bcd2c6",
   "ll": [
    46.684648,
@@ -14276,6 +14234,20 @@
   "n": "Rüchiloch Flühli",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Luzern",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-01-08",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:732be675-9743-4d3a-abc7-dc2e93a48e0a",
+  "ll": [
+   46.529738,
+   6.357093
+  ],
+  "n": "Aubonne-Weg",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Waadt",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -14546,20 +14518,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-17",
-  "g": "Sonstiges",
-  "id": "dtp-s:c05aff09-8951-4376-8f1a-4d09d1ffb1c1",
-  "ll": [
-   47.676337,
-   13.603418
-  ],
-  "n": "Sperre Wanderweg Schießstätte Lauffen",
-  "q": "Region Dachstein",
-  "r": "Oberösterreich",
-  "v": "Betretungsverbot",
-  "vorl": true
- },
- {
   "bis": "2026-12-18",
   "g": "Baumaßnahmen",
   "id": "dtp-s:e6d08766-fd9d-4dfc-8ea1-a93e49889192",
@@ -14586,6 +14544,20 @@
   "r": "Graubünden",
   "v": "Betretungsverbot",
   "vorl": false
+ },
+ {
+  "bis": "2027-01-10",
+  "g": "Sonstiges",
+  "id": "dtp-s:c05aff09-8951-4376-8f1a-4d09d1ffb1c1",
+  "ll": [
+   47.676337,
+   13.603418
+  ],
+  "n": "Sperre Wanderweg Schießstätte Lauffen",
+  "q": "Region Dachstein",
+  "r": "Oberösterreich",
+  "v": "Betretungsverbot",
+  "vorl": true
  },
  {
   "bis": "2027-02-12",
@@ -14850,20 +14822,6 @@
   "n": "Holzmatt - Summerweid",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Obwalden",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-23",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:2c84b0a5-d9eb-441c-bae5-28343029c931",
-  "ll": [
-   47.08376,
-   9.080275
-  ],
-  "n": "Mollis: Fritzen - Grund",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Glarus",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -15690,20 +15648,6 @@
   "n": "Meilen / Dorfbachtobel",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Zürich",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2027-01-01",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:bf2cf624-3cff-4f82-966d-239a6167ba84",
-  "ll": [
-   47.156057,
-   7.265139
-  ],
-  "n": "Biel : Taubenlochschlucht II",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -17059,7 +17003,7 @@
    46.171745,
    6.013494
   ],
-  "n": "Travaux forestiers",
+  "n": "Cartigny - Avully",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Genf",
   "v": "Betretungsverbot",
@@ -17094,20 +17038,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-10",
-  "g": "Sonstiges",
-  "id": "dtp-s:b376d7d7-1dd5-4d61-8e8c-6909094b2772",
-  "ll": [
-   51.829588,
-   10.610548
-  ],
-  "n": "Kegelbahn",
-  "q": "Nationalpark Harz",
-  "r": null,
-  "v": "Hinweis: Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-18",
   "g": "Baumaßnahmen",
   "id": "dtp-s:d4663fa4-e9f5-4599-b6bb-5d6d16b8a9e7",
@@ -17129,7 +17059,7 @@
    47.300225,
    9.045769
   ],
-  "n": "Wattwil Tüftobel",
+  "n": "Wattwil: Tüftobel",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "St. Gallen",
   "v": "Betretungsverbot",
@@ -17151,13 +17081,13 @@
  },
  {
   "bis": "2027-03-31",
-  "g": "Gefahrenstelle",
+  "g": "Sonstiges",
   "id": "dtp-s:debbf96c-7943-4145-a5e9-697df6d0e3b1",
   "ll": [
    46.753311,
    7.65441
   ],
-  "n": "Thun: Cholereschlucht,",
+  "n": "Thun: Cholereschlucht",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Bern",
   "v": "Betretungsverbot",
@@ -17207,7 +17137,7 @@
  },
  {
   "bis": "2027-05-21",
-  "g": "Gefahrenstelle",
+  "g": "Sonstiges",
   "id": "dtp-s:2fbe2def-f26f-4a4b-b500-64289bb67982",
   "ll": [
    46.587252,
@@ -17284,6 +17214,20 @@
    8.711216
   ],
   "n": "Cavigliano - Terre di Pedemonte",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Tessin",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-23",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:261e4eaf-e598-4bf3-baf8-eae0bf977802",
+  "ll": [
+   45.966324,
+   8.900697
+  ],
+  "n": "Carabietta",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Tessin",
   "v": "Betretungsverbot",

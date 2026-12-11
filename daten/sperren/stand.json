@@ -1142,6 +1142,7 @@
   "40eebd55-38a1-4361-8ec5-b73f03b2426a": "2026-11-09T13:17:26.438566Z",
   "410979e4-c45f-4eaa-b648-593496b23c6f": "2026-09-29T08:28:33.512629Z",
   "410cbf3c-fa2c-4281-a3f8-ce935f4e0888": "2026-09-29T08:28:33.512629Z",
+  "410f529b-f151-4756-a7fb-27c6b6fd2744": "2026-12-11T10:17:41.263322Z",
   "411aacec-e647-421c-9e54-fe32a2eef0c9": "2026-11-17T09:26:47.713147Z",
   "412d717f-9b5b-4b1c-8489-b59107e67e64": "2026-11-02T10:28:29.366672Z",
   "412e67c8-7541-4118-98a3-e02738843ceb": "2026-09-29T08:26:27.653650Z",
@@ -4387,7 +4388,7 @@
  },
  "gebiete_bericht": {
   "Baden-Württemberg": {
-   "datum": "2026-12-10",
+   "datum": "2026-12-11",
    "fehler": 0,
    "geaendert": 0,
    "gebiete": 0,
@@ -4395,15 +4396,15 @@
    "neu": 0
   },
   "Bayern": {
-   "datum": "2026-12-10",
+   "datum": "2026-12-11",
    "fehler": 0,
-   "geaendert": 1,
+   "geaendert": 0,
    "gebiete": 1,
-   "minuten": 0.1,
-   "neu": 0
+   "minuten": 0.2,
+   "neu": 1
   },
   "Burgenland": {
-   "datum": "2026-12-10",
+   "datum": "2026-12-11",
    "fehler": 0,
    "geaendert": 0,
    "gebiete": 0,
@@ -4411,15 +4412,15 @@
    "neu": 0
   },
   "Deutschland": {
-   "datum": "2026-12-10",
+   "datum": "2026-12-11",
    "fehler": 0,
-   "geaendert": 5,
-   "gebiete": 5,
-   "minuten": 0.2,
+   "geaendert": 0,
+   "gebiete": 0,
+   "minuten": 0.1,
    "neu": 0
   },
   "Kärnten": {
-   "datum": "2026-12-10",
+   "datum": "2026-12-11",
    "fehler": 0,
    "geaendert": 0,
    "gebiete": 0,
@@ -4427,7 +4428,7 @@
    "neu": 0
   },
   "Liechtenstein": {
-   "datum": "2026-12-10",
+   "datum": "2026-12-11",
    "fehler": 0,
    "geaendert": 0,
    "gebiete": 0,
@@ -4435,7 +4436,7 @@
    "neu": 0
   },
   "Niederösterreich": {
-   "datum": "2026-12-10",
+   "datum": "2026-12-11",
    "fehler": 0,
    "geaendert": 0,
    "gebiete": 0,
@@ -4443,7 +4444,7 @@
    "neu": 0
   },
   "Oberösterreich": {
-   "datum": "2026-12-10",
+   "datum": "2026-12-11",
    "fehler": 0,
    "geaendert": 0,
    "gebiete": 0,
@@ -4451,7 +4452,7 @@
    "neu": 0
   },
   "Salzburg": {
-   "datum": "2026-12-10",
+   "datum": "2026-12-11",
    "fehler": 0,
    "geaendert": 0,
    "gebiete": 0,
@@ -4459,7 +4460,7 @@
    "neu": 0
   },
   "Schweiz": {
-   "datum": "2026-12-10",
+   "datum": "2026-12-11",
    "fehler": 0,
    "geaendert": 0,
    "gebiete": 0,
@@ -4467,7 +4468,7 @@
    "neu": 0
   },
   "Steiermark": {
-   "datum": "2026-12-10",
+   "datum": "2026-12-11",
    "fehler": 0,
    "geaendert": 0,
    "gebiete": 0,
@@ -4475,7 +4476,7 @@
    "neu": 0
   },
   "Südtirol": {
-   "datum": "2026-12-10",
+   "datum": "2026-12-11",
    "fehler": 0,
    "geaendert": 0,
    "gebiete": 0,
@@ -4483,15 +4484,15 @@
    "neu": 0
   },
   "Tirol": {
-   "datum": "2026-12-10",
+   "datum": "2026-12-11",
    "fehler": 0,
-   "geaendert": 1,
-   "gebiete": 1,
-   "minuten": 0.2,
+   "geaendert": 0,
+   "gebiete": 0,
+   "minuten": 0.1,
    "neu": 0
   },
   "Vorarlberg": {
-   "datum": "2026-12-10",
+   "datum": "2026-12-11",
    "fehler": 0,
    "geaendert": 0,
    "gebiete": 0,
@@ -4499,7 +4500,7 @@
    "neu": 0
   },
   "Wien": {
-   "datum": "2026-12-10",
+   "datum": "2026-12-11",
    "fehler": 0,
    "geaendert": 0,
    "gebiete": 0,
@@ -4507,7 +4508,7 @@
    "neu": 0
   }
  },
- "gebiete_datum": "2026-12-10",
+ "gebiete_datum": "2026-12-11",
  "gebiete_geloescht": [],
  "gebiete_uuid": [
   "00015f4f-3a16-46c5-93b3-7d4df22d0e94",
@@ -5652,6 +5653,7 @@
   "40eebd55-38a1-4361-8ec5-b73f03b2426a",
   "410979e4-c45f-4eaa-b648-593496b23c6f",
   "410cbf3c-fa2c-4281-a3f8-ce935f4e0888",
+  "410f529b-f151-4756-a7fb-27c6b6fd2744",
   "411aacec-e647-421c-9e54-fe32a2eef0c9",
   "412d717f-9b5b-4b1c-8489-b59107e67e64",
   "412e67c8-7541-4118-98a3-e02738843ceb",
@@ -10118,6 +10120,7 @@
    "404d27b5-4cec-4bbe-8fad-779e6e932011",
    "40c30c87-ba72-456d-8e01-f6a57d8059db",
    "40e304b5-3133-4755-ac63-2680a5f9c8bc",
+   "410f529b-f151-4756-a7fb-27c6b6fd2744",
    "411aacec-e647-421c-9e54-fe32a2eef0c9",
    "412e67c8-7541-4118-98a3-e02738843ceb",
    "41d050c6-c847-413f-b6e3-01b1d92ebac2",
@@ -13444,27 +13447,10 @@
    "c596229d-872f-41a5-a162-8afda188db12"
   ]
  },
- "sperren_datum": "2026-12-10",
+ "sperren_datum": "2026-12-11",
  "sperren_neu": [
-  "05c9260c-5374-4f92-83dc-83e9c42801c1",
-  "0ea6f043-2f41-40e2-8dad-a2ebbdba3085",
-  "22a2135e-f5a2-4c6a-bedc-0f79cbf7b37d",
-  "280efab6-57fe-42ca-b9df-de0e233d2da7",
-  "2b29888c-88a6-4650-8542-cef276ad6a9d",
-  "2fbe2def-f26f-4a4b-b500-64289bb67982",
-  "43eb50bd-dc0f-4220-b2d2-abee982f5de5",
-  "66f0a472-8434-441d-89df-04084e1278c5",
-  "68520025-a1a8-445f-a815-bc47df59b620",
-  "8c9e5e88-2d24-4dcd-a8a7-a9ba19bcd2c6",
-  "91f7c891-3c7a-432c-94e5-5c3c8d347957",
-  "a92b3e41-3683-43cd-afd0-9a5fcf778b98",
-  "b376d7d7-1dd5-4d61-8e8c-6909094b2772",
-  "b67d6eee-570f-40fe-a530-c4b81a123876",
-  "bf2cf624-3cff-4f82-966d-239a6167ba84",
-  "d59a2de1-6d94-41f8-8c88-86733812e368",
-  "dd8c5d4d-67a9-41b5-bcf6-e48b829c4777",
-  "debbf96c-7943-4145-a5e9-697df6d0e3b1",
-  "ed77827a-92f4-463e-bd96-6a74d5e1e832"
+  "261e4eaf-e598-4bf3-baf8-eae0bf977802",
+  "732be675-9743-4d3a-abc7-dc2e93a48e0a"
  ],
  "sperren_uuid": [
   "0005cad1-52be-4dd7-af7b-929d7f563331",
@@ -13667,6 +13653,7 @@
   "25693c24-8875-4abc-9a64-0f69715231bd",
   "258d40a2-1f85-417e-9622-a0bc2b1381d7",
   "25fab2ab-cc17-4183-a776-34b10d8cc7ef",
+  "261e4eaf-e598-4bf3-baf8-eae0bf977802",
   "26676f1b-d794-4591-b593-c554d7a5c375",
   "26c1ce25-be2b-4072-99c2-a3ecc0b8b087",
   "26d0bf80-7a09-4c70-a5ee-ba4ca6245f9e",
@@ -13699,7 +13686,6 @@
   "2c6dc5a4-1091-46ef-bc2e-fbb70684fd66",
   "2c7c6523-ad6c-469f-93e0-409ee7b7086e",
   "2c82c78b-6248-4b98-905d-16312007045a",
-  "2c84b0a5-d9eb-441c-bae5-28343029c931",
   "2cb598b3-7668-42a3-a583-e14cb517d529",
   "2cdf6c75-1270-4b0b-b6a6-b953158bc861",
   "2ceab30d-b969-48f0-acf7-86eefc49a193",
@@ -14012,9 +13998,9 @@
   "72f2a31a-da25-49cd-bc77-05397e0f7e89",
   "730fe116-2fdc-4215-9c43-c9d66a4b268b",
   "7313e7d4-0b32-48c4-ba25-a5068d673f70",
+  "732be675-9743-4d3a-abc7-dc2e93a48e0a",
   "735e26f9-9589-40dc-8428-de92e996c3fc",
   "73bc2338-aef7-46c9-8060-1ee5321c7aae",
-  "73e2d758-2658-4bd6-97e2-22d36c787702",
   "73e93de9-14c8-4d18-a238-97725f2f102a",
   "740a1060-a124-4f42-bd47-042695078a7b",
   "741699b7-5e60-4300-8f1e-e73be75f425b",
@@ -14315,12 +14301,10 @@
   "b160b70a-ad59-46a1-95d9-8ee49d887884",
   "b175f77a-cc00-4d92-8413-69ea40616ce5",
   "b1a05c1b-df67-4385-a978-1627eaa61ce2",
-  "b1ede1d3-b89b-47e0-aae1-62926151b204",
   "b2187081-aa59-447f-8db9-72f20994256c",
   "b278da23-0f65-41ad-9f22-99a3575681e0",
   "b310f235-1429-4f12-bf6d-1aecec51cbc9",
   "b3303901-88e2-453b-bcba-fec04f9c2cc2",
-  "b376d7d7-1dd5-4d61-8e8c-6909094b2772",
   "b39198bd-3b45-4570-9e64-740f654f049a",
   "b496728a-16d7-41e9-a85e-0f388acdf25f",
   "b4af38b2-d974-4a84-aa63-1314d8dd7b50",
@@ -14370,7 +14354,6 @@
   "be737e8e-c8ce-4cbd-9cd9-64516ab6c296",
   "be96e01b-2eec-4b03-8a6d-68209e94b2ea",
   "becb3a2d-608a-42c4-bd75-7a90bcc32236",
-  "bf2cf624-3cff-4f82-966d-239a6167ba84",
   "bf70b4f8-4ff2-4a9c-9b81-cb94fb819d17",
   "bfe1a3c4-9668-4c8b-9b71-2e1f1fcbc57d",
   "bff52213-e57b-4a08-bf19-c2d14f8e7b87",
@@ -14682,7 +14665,6 @@
   "fa34d162-7f6e-4d44-a6c3-37b7d84eea36",
   "fad6d1c5-d6ba-4659-8571-892fe5d793da",
   "fade1744-aee8-45a8-8824-1048e91a20ba",
-  "fb22219d-9715-416f-8a4a-d7487fbf8db8",
   "fb364d79-63eb-460d-ac42-af08fa5743a9",
   "fb6d1e05-8fa2-46c6-a50d-92ee99b559ff",
   "fbad7028-8a75-40ea-a6f8-7428cd769495",
@@ -14711,6 +14693,6 @@
   "ffe3aa8f-7219-47f4-93fa-5307aed09976"
  ],
  "sperren_zahl": {
-  "eingetragen": 1242
+  "eingetragen": 1238
  }
 }
