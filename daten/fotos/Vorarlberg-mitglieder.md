@@ -1,4 +1,4 @@
-# Fotos prüfen Vorarlberg (2026-12-10)
+# Fotos prüfen Vorarlberg (2026-12-11)
 
 - Geprüft: 0 Bilder (nicht ladbar: 0), Kandidaten gesamt: 0, Grenze je Lauf: 20000
 - Datenbank: eingetragen
