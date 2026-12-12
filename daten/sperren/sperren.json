@@ -8834,7 +8834,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-18",
+  "bis": "2027-01-11",
   "g": "Sonstiges",
   "id": "dtp-s:c1e4356c-43fd-4f9a-a2ba-c07b2bd883ae",
   "ll": [
@@ -9894,34 +9894,6 @@
   "n": "Selma-Arvigo",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Graubünden",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-11",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:53999760-1b0d-43f7-a7b0-ce73e6dcc9dd",
-  "ll": [
-   47.041166,
-   7.104646
-  ],
-  "n": "Erlach : Seewäldli-Vinelz",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-11",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:d9661e2f-8c18-48ca-977a-917418c32187",
-  "ll": [
-   47.045541,
-   7.08659
-  ],
-  "n": "Cerlier : Schützenallmänd - Ziegelhof",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -11088,20 +11060,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-11",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:0bab66fb-6360-4ca2-b5aa-dae1994d4fc4",
-  "ll": [
-   46.837701,
-   7.401235
-  ],
-  "n": "Hinterfultigen",
-  "q": "SchweizMobil / Kantonale Fachstelle",
-  "r": "Bern",
-  "v": "Fahrverbot Rad",
-  "vorl": false
- },
- {
   "bis": "2026-12-24",
   "g": "Sonstiges",
   "id": "dtp-s:1b87452a-a27e-4bfa-8d2d-6ee4551ca051",
@@ -11788,20 +11746,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-30",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:def34430-4617-4262-9ce7-521902c62f63",
-  "ll": [
-   46.955079,
-   8.257251
-  ],
-  "n": "Zelg bis Unter Chretzen",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Obwalden",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-31",
   "g": "Baumaßnahmen",
   "id": "dtp-s:9fbf15c7-10cc-4602-a3e0-4228c7ace42e",
@@ -12082,20 +12026,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-11",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:592a968d-74d4-45e3-8fed-885f641878a6",
-  "ll": [
-   46.790346,
-   9.324863
-  ],
-  "n": "Versam / Fan - Sommergada",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Graubünden",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-18",
   "g": "Holzeinschlag",
   "id": "dtp-s:42a6b981-171f-42aa-ad96-f652145fa990",
@@ -12132,20 +12062,6 @@
    7.12451
   ],
   "n": "La Neuveville - Ligerz",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-24",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:216232cf-60df-477a-bade-19cee22c84bd",
-  "ll": [
-   46.49783,
-   7.58312
-  ],
-  "n": "Adelboden Hirzboden",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Bern",
   "v": "Betretungsverbot",
@@ -12694,20 +12610,6 @@
   "n": "Villeret-Chasseral : Combe Grède",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Bern",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-11",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:b9cdd12a-1f54-4d8d-8659-80bba5509858",
-  "ll": [
-   47.29935,
-   9.367295
-  ],
-  "n": "Unteres Sönderli - Scheidegg",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Appenzell Innerrhoden",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -13832,20 +13734,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-18",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:35ab3af1-0ed5-44a3-a283-ffc36561cfc7",
-  "ll": [
-   46.89264,
-   7.587174
-  ],
-  "n": "Konolfingen: Buechlihole",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-23",
   "g": "Baumaßnahmen",
   "id": "dtp-s:080b3d96-d95b-44ba-9025-f437c821ed20",
@@ -14038,34 +13926,6 @@
   "n": "Ibach, Muotadamm",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Schwyz",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-11",
-  "g": "Sonstiges",
-  "id": "dtp-s:523db9e1-f128-42ad-a629-83e11064def2",
-  "ll": [
-   47.427754,
-   12.625626
-  ],
-  "n": "Pillerseetal - Spielbergtörl in Richtung Spielberghorn",
-  "q": "Kitzbüheler Alpen Management GmbH",
-  "r": "Tirol",
-  "v": "Betretungsverbot",
-  "vorl": true
- },
- {
-  "bis": "2026-12-11",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:92e1fa33-3119-4c80-92df-bcc35cc88cef",
-  "ll": [
-   46.814754,
-   6.542416
-  ],
-  "n": "Voie Romaine - Château de Ste-Croix",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Waadt",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -14392,20 +14252,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-11",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:1401485e-f7c1-49c2-9798-5cbd0eeebdc9",
-  "ll": [
-   47.418332,
-   7.240811
-  ],
-  "n": "Lucelle - Montbreux",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Jura",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-18",
   "g": "Holzeinschlag",
   "id": "dtp-s:5ade816c-8118-49f3-badc-f6e17f312648",
@@ -14504,7 +14350,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-11",
+  "bis": "2026-12-18",
   "g": "Sonstiges",
   "id": "dtp-s:c1caa511-661c-40cd-91d8-fd91de228058",
   "ll": [
@@ -14514,20 +14360,6 @@
   "n": "Brückensperre bei der Pflacher Au",
   "q": "TVB Naturparkregion Reutte",
   "r": "Tirol",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-18",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:e6d08766-fd9d-4dfc-8ea1-a93e49889192",
-  "ll": [
-   47.214473,
-   8.581697
-  ],
-  "n": "Sihluferweg, Neuheim",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Zürich",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -14700,7 +14532,21 @@
   "vorl": true
  },
  {
-  "bis": "2026-12-18",
+  "bis": "2026-12-31",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:715665e7-b9bc-4456-aeb7-bad0bd38b381",
+  "ll": [
+   46.264642,
+   7.441153
+  ],
+  "n": "Lens: les Bouillesses",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Wallis",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-01-11",
   "g": "Sonstiges",
   "id": "dtp-s:5b185f8b-383e-498d-bc64-764a1d12dbce",
   "ll": [
@@ -14714,7 +14560,7 @@
   "vorl": true
  },
  {
-  "bis": "2026-12-18",
+  "bis": "2027-01-11",
   "g": "Sonstiges",
   "id": "dtp-s:5fb661d1-9cce-4705-8655-a33c1e150847",
   "ll": [
@@ -14726,20 +14572,6 @@
   "r": "Steiermark",
   "v": "Betretungsverbot",
   "vorl": true
- },
- {
-  "bis": "2026-12-31",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:715665e7-b9bc-4456-aeb7-bad0bd38b381",
-  "ll": [
-   46.264642,
-   7.441153
-  ],
-  "n": "Lens: les Bouillesses",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Wallis",
-  "v": "Betretungsverbot",
-  "vorl": false
  },
  {
   "bis": "2027-03-31",
@@ -14922,20 +14754,6 @@
   "r": "Uri",
   "v": "Fahrverbot Rad",
   "vorl": true
- },
- {
-  "bis": "2026-12-23",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:04c5cb28-57b5-4482-8d8d-d89f417eb2db",
-  "ll": [
-   47.192874,
-   8.541017
-  ],
-  "n": "Schnueperen/Höllhäuser, Baar II",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Zug",
-  "v": "Betretungsverbot",
-  "vorl": false
  },
  {
   "bis": "2026-12-23",
@@ -15134,34 +14952,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-11",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:4bdd037b-1d5a-4380-9e4a-5c64c5241315",
-  "ll": [
-   46.863709,
-   7.51958
-  ],
-  "n": "Belp: Weid-Chutze",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-11",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:99d4aef1-7104-4613-b5e9-9538bfc82639",
-  "ll": [
-   46.922885,
-   7.212684
-  ],
-  "n": "Laupen: Hubel-Wald",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Bern",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-17",
   "g": "Gefahrenstelle",
   "id": "dtp-s:df2b77cf-892a-41d5-9156-62b43d6122ab",
@@ -15284,20 +15074,6 @@
   "n": "Linthal: Berglistüber",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Glarus",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-11",
-  "g": "Baumaßnahmen",
-  "id": "dtp-s:fad6d1c5-d6ba-4659-8571-892fe5d793da",
-  "ll": [
-   46.166113,
-   7.318957
-  ],
-  "n": "Nendaz : Brücke über die Scie",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Wallis",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -16954,20 +16730,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-11",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:7c35fdba-0da2-442e-9ebf-c02a2a58664a",
-  "ll": [
-   47.091051,
-   8.27817
-  ],
-  "n": "Emmenbrücke Benziwil",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Luzern",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2027-01-03",
   "g": "Holzeinschlag",
   "id": "dtp-s:d2dcb5ac-2bdf-44a8-9e48-e4c027dbdd78",
@@ -16992,20 +16754,6 @@
   "n": "Felsenweg",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Nidwalden",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-11",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:91f7c891-3c7a-432c-94e5-5c3c8d347957",
-  "ll": [
-   46.171745,
-   6.013494
-  ],
-  "n": "Cartigny - Avully",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Genf",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -17178,6 +16926,34 @@
   "vorl": false
  },
  {
+  "bis": "2027-02-28",
+  "g": "Sonstiges",
+  "id": "dtp-s:bde7f01a-e250-450c-9aca-62b4e74f5825",
+  "ll": [
+   46.634264,
+   6.785646
+  ],
+  "n": "Weg von la Tuaire",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Waadt",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-03-31",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:a73ed86c-bb40-4cc6-8241-9a0a77a8cb3c",
+  "ll": [
+   46.039904,
+   7.303473
+  ],
+  "n": "Fionnay - Cabane de Louvie",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Wallis",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
   "bis": "2027-11-20",
   "g": "Baumaßnahmen",
   "id": "dtp-s:da053309-fd99-4758-ad76-26a5a41d317b",
@@ -17186,6 +16962,62 @@
    7.864762
   ],
   "n": "Baltschieder: Rhonekorrektion",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Wallis",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-23",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:9ee1b272-63f9-4c39-ab45-d6d4b398b90a",
+  "ll": [
+   47.194413,
+   8.538056
+  ],
+  "n": "Altgutsch, Baar",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Zug",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-01-29",
+  "g": "Sonstiges",
+  "id": "dtp-s:ead82d83-2fd8-4fd6-bc08-21654dccc693",
+  "ll": [
+   46.698761,
+   11.104395
+  ],
+  "n": "Algund-Vellau Wanderweg Nr. 26",
+  "q": "Algund (Phoenix)",
+  "r": "Südtirol",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-02-28",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:606158f2-9eb4-4b43-af99-04e39dfc028f",
+  "ll": [
+   47.016217,
+   8.67537
+  ],
+  "n": "Schwyz, Geschloo",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Schwyz",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-02",
+  "g": "Beschädigter Weg",
+  "id": "dtp-s:e093fed8-9241-4b4a-a171-bff52fcb8397",
+  "ll": [
+   46.319704,
+   7.812031
+  ],
+  "n": "Raron: Lötschberger",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Wallis",
   "v": "Betretungsverbot",
@@ -17204,6 +17036,90 @@
   "r": "Luzern",
   "v": "Betretungsverbot",
   "vorl": false
+ },
+ {
+  "bis": "2027-01-11",
+  "g": "Sonstiges",
+  "id": "dtp-s:74811b38-1fda-4243-9cb9-5b531e35f725",
+  "ll": [
+   47.304367,
+   10.118971
+  ],
+  "n": "Bärgunttal  (Talweg) ab Baad",
+  "q": "Kleinwalsertal",
+  "r": "Vorarlberg",
+  "v": "Betretungsverbot",
+  "vorl": true
+ },
+ {
+  "bis": "2027-01-11",
+  "g": "Sonstiges",
+  "id": "dtp-s:be34b4dd-1c4b-4909-829b-15a03ddbcfa9",
+  "ll": [
+   47.297484,
+   10.11807
+  ],
+  "n": "Bärgunttal Panoramaweg",
+  "q": "Kleinwalsertal",
+  "r": "Vorarlberg",
+  "v": "Betretungsverbot",
+  "vorl": true
+ },
+ {
+  "bis": "2027-04-04",
+  "g": "Sonstiges",
+  "id": "dtp-s:28e7608f-a32a-4147-890e-9a7c079eca6b",
+  "ll": [
+   47.312486,
+   10.147295
+  ],
+  "n": "Wintersperre wegen Loipe (Wiesele)",
+  "q": "Kleinwalsertal",
+  "r": "Vorarlberg",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-04",
+  "g": "Sonstiges",
+  "id": "dtp-s:7df3caf6-c9a3-4f0e-89b7-ab6b36fc078b",
+  "ll": [
+   47.310936,
+   10.130663
+  ],
+  "n": "Wintersperre wegen Loipe (Baad)",
+  "q": "Kleinwalsertal",
+  "r": "Vorarlberg",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-04-04",
+  "g": "Sonstiges",
+  "id": "dtp-s:c614c7f3-179c-4f95-b4ed-2811416b7ecd",
+  "ll": [
+   47.312826,
+   10.140543
+  ],
+  "n": "Wintersperre wegen Loipe (Bödmen)",
+  "q": "Kleinwalsertal",
+  "r": "Vorarlberg",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-01-11",
+  "g": "Sonstiges",
+  "id": "dtp-s:3351c3c7-0617-45ae-b453-46353a222d2e",
+  "ll": [
+   46.583469,
+   9.848235
+  ],
+  "n": "Albulapass",
+  "q": "SchweizMobil / Kantonale Fachstelle",
+  "r": "Graubünden",
+  "v": "Fahrverbot Rad",
+  "vorl": true
  },
  {
   "bis": "2026-12-22",
