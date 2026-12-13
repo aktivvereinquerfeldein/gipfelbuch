@@ -28,7 +28,7 @@
   "vorl": true
  },
  {
-  "bis": "2026-12-18",
+  "bis": "2027-12-10",
   "g": "Sonstiges",
   "id": "dtp-s:31bf0d63-0098-4c6f-998c-37a2ab49e20a",
   "ll": [
@@ -42,7 +42,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-18",
+  "bis": "2027-12-10",
   "g": "Sonstiges",
   "id": "dtp-s:42b1c78e-8bb8-435d-8de0-c8f17d1587dd",
   "ll": [
@@ -56,14 +56,14 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-18",
+  "bis": "2027-12-10",
   "g": "Sonstiges",
   "id": "dtp-s:8c30adef-27cb-4daf-9249-62c346cfc54a",
   "ll": [
    47.42297,
    8.149886
   ],
-  "n": "Auenstein, Materialabbau Jakobsberg",
+  "n": "Materialabbau: Auenstein, Jakobsberg",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Aargau",
   "v": "Betretungsverbot",
@@ -742,7 +742,7 @@
   "vorl": true
  },
  {
-  "bis": "2026-12-18",
+  "bis": "2027-03-31",
   "g": "Sonstiges",
   "id": "dtp-s:49a66aea-f091-4987-9d35-aed27693daee",
   "ll": [
@@ -1596,7 +1596,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-18",
+  "bis": "2027-09-30",
   "g": "Baumaßnahmen",
   "id": "dtp-s:ca2f2aa8-3f7e-498b-ab3c-f6e9759d0ad9",
   "ll": [
@@ -2728,20 +2728,6 @@
   "r": "Tirol",
   "v": "Betretungsverbot",
   "vorl": true
- },
- {
-  "bis": "2026-12-23",
-  "g": "Sonstiges",
-  "id": "dtp-s:6e9a42c8-0f46-40cf-a9f0-a9a695fde392",
-  "ll": [
-   46.809851,
-   8.628434
-  ],
-  "n": "Sagerberg-Riedberg",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Uri",
-  "v": "Betretungsverbot",
-  "vorl": false
  },
  {
   "bis": "2026-12-31",
@@ -4504,20 +4490,6 @@
   "n": "Chemin du Chepy",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Waadt",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-31",
-  "g": "Sturmschäden",
-  "id": "dtp-s:475fb776-572c-4133-863c-a5c882d27532",
-  "ll": [
-   46.205189,
-   8.999354
-  ],
-  "n": "Marn – Pcemuritt",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Tessin",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -9898,20 +9870,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-12",
-  "g": "Sonstiges",
-  "id": "dtp-s:dc827e1c-8946-4dc2-a8d7-f4a94f979293",
-  "ll": [
-   47.031981,
-   10.608871
-  ],
-  "n": "Argensteig gesperrt",
-  "q": "Serfaus-Fiss-Ladis",
-  "r": "Tirol",
-  "v": "Betretungsverbot",
-  "vorl": true
- },
- {
   "bis": "2026-12-31",
   "g": "Holzeinschlag",
   "id": "dtp-s:b8d25b27-8e72-4ede-8fd5-0f20fed25523",
@@ -10318,7 +10276,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-18",
+  "bis": "2027-01-15",
   "g": "Sturmschäden",
   "id": "dtp-s:c351eb55-3b8d-4e79-8619-9a2d3d496fdf",
   "ll": [
@@ -10612,7 +10570,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-18",
+  "bis": "2026-12-31",
   "g": "Holzeinschlag",
   "id": "dtp-s:21125c49-4ab4-4f89-9936-e2e140c405ca",
   "ll": [
@@ -13762,20 +13720,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-23",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:bf70b4f8-4ff2-4a9c-9b81-cb94fb819d17",
-  "ll": [
-   46.817013,
-   8.634301
-  ],
-  "n": "Spätach-Kleeberg",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Uri",
-  "v": "Betretungsverbot",
-  "vorl": false
- },
- {
   "bis": "2026-12-30",
   "g": "Holzeinschlag",
   "id": "dtp-s:9bb31e39-8b3a-4daa-8f82-7dc03a38348b",
@@ -14168,7 +14112,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-18",
+  "bis": "2026-12-31",
   "g": "Holzeinschlag",
   "id": "dtp-s:8be66ca8-6b43-4bde-922d-9f7118d71070",
   "ll": [
@@ -14518,20 +14462,6 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-17",
-  "g": "Sonstiges",
-  "id": "dtp-s:ee3eced5-b61c-4bf6-8150-8245368b55c0",
-  "ll": [
-   48.741481,
-   9.70985
-  ],
-  "n": "Spielburg",
-  "q": "Deutscher Alpenverein e.V.",
-  "r": null,
-  "v": "Kletterverbot",
-  "vorl": true
- },
- {
   "bis": "2026-12-31",
   "g": "Baumaßnahmen",
   "id": "dtp-s:715665e7-b9bc-4456-aeb7-bad0bd38b381",
@@ -14571,6 +14501,20 @@
   "q": "Schladming-Dachstein",
   "r": "Steiermark",
   "v": "Betretungsverbot",
+  "vorl": true
+ },
+ {
+  "bis": "2027-01-12",
+  "g": "Sonstiges",
+  "id": "dtp-s:ee3eced5-b61c-4bf6-8150-8245368b55c0",
+  "ll": [
+   48.741481,
+   9.70985
+  ],
+  "n": "Spielburg",
+  "q": "Deutscher Alpenverein e.V.",
+  "r": null,
+  "v": "Kletterverbot",
   "vorl": true
  },
  {
@@ -14728,7 +14672,21 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-19",
+  "bis": "2026-12-23",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:1343a6de-9550-48e4-bda7-af632d28af5e",
+  "ll": [
+   47.193916,
+   8.540473
+  ],
+  "n": "Schnueperen/Höllhäuser, Baar I",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Zug",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-01-12",
   "g": "Sonstiges",
   "id": "dtp-s:b2187081-aa59-447f-8db9-72f20994256c",
   "ll": [
@@ -14742,7 +14700,7 @@
   "vorl": true
  },
  {
-  "bis": "2026-12-19",
+  "bis": "2027-01-12",
   "g": "Sonstiges",
   "id": "dtp-s:dd9f5d05-2add-4495-b8b4-27c00cbe0f55",
   "ll": [
@@ -14754,20 +14712,6 @@
   "r": "Uri",
   "v": "Fahrverbot Rad",
   "vorl": true
- },
- {
-  "bis": "2026-12-23",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:1343a6de-9550-48e4-bda7-af632d28af5e",
-  "ll": [
-   47.193916,
-   8.540473
-  ],
-  "n": "Schnueperen/Höllhäuser, Baar I",
-  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
-  "r": "Zug",
-  "v": "Betretungsverbot",
-  "vorl": false
  },
  {
   "bis": "2027-01-29",
@@ -15074,6 +15018,20 @@
   "n": "Linthal: Berglistüber",
   "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
   "r": "Glarus",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2026-12-16",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:fad6d1c5-d6ba-4659-8571-892fe5d793da",
+  "ll": [
+   46.166113,
+   7.318957
+  ],
+  "n": "Nendaz : Brücke über die Scie",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Wallis",
   "v": "Betretungsverbot",
   "vorl": false
  },
@@ -17066,6 +17024,20 @@
   "vorl": true
  },
  {
+  "bis": "2027-02-26",
+  "g": "Holzeinschlag",
+  "id": "dtp-s:9b314155-1fcd-444d-bf01-a746bc56b835",
+  "ll": [
+   46.823556,
+   8.622398
+  ],
+  "n": "Ämmeten-Horn",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Uri",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
   "bis": "2027-04-04",
   "g": "Sonstiges",
   "id": "dtp-s:28e7608f-a32a-4147-890e-9a7c079eca6b",
@@ -17119,6 +17091,20 @@
   "q": "SchweizMobil / Kantonale Fachstelle",
   "r": "Graubünden",
   "v": "Fahrverbot Rad",
+  "vorl": true
+ },
+ {
+  "bis": "2027-01-12",
+  "g": "Sonstiges",
+  "id": "dtp-s:1d3a66b2-cca5-449c-9602-83fe3be811e1",
+  "ll": [
+   47.450622,
+   13.830447
+  ],
+  "n": "Stoderzinken Alpenstraße - Achtung Straßensperre",
+  "q": "Schladming-Dachstein",
+  "r": "Steiermark",
+  "v": "Betretungsverbot",
   "vorl": true
  },
  {
@@ -17189,6 +17175,20 @@
   "q": "Deutscher Alpenverein e.V.",
   "r": null,
   "v": "Kletterverbot",
+  "vorl": false
+ },
+ {
+  "bis": "2027-03-30",
+  "g": "Sonstiges",
+  "id": "dtp-s:e23158e8-a9b6-48b6-a0cb-166ad1c758ee",
+  "ll": [
+   47.124933,
+   9.134822
+  ],
+  "n": "Filzbach - Mühlehorn: Geerenweg",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Glarus",
+  "v": "Betretungsverbot",
   "vorl": false
  },
  {
