@@ -8736,7 +8736,7 @@
   "vorl": false
  },
  {
-  "bis": "2026-12-20",
+  "bis": "2027-01-13",
   "g": "Sonstiges",
   "id": "dtp-s:da490fa4-75d4-49f5-84ab-b94e95cf7c4b",
   "ll": [
@@ -13916,6 +13916,20 @@
   "vorl": true
  },
  {
+  "bis": "2027-01-08",
+  "g": "Baumaßnahmen",
+  "id": "dtp-s:654e2954-1e3c-40b4-b5ae-7ebdaa5fd7b1",
+  "ll": [
+   46.814754,
+   6.542416
+  ],
+  "n": "Voie Romaine - Château de Ste-Croix",
+  "q": "Schweizer Wanderwege und kantonale Wanderweg-Fachorganisationen",
+  "r": "Waadt",
+  "v": "Betretungsverbot",
+  "vorl": false
+ },
+ {
   "bis": "2027-02-28",
   "g": "Sonstiges",
   "id": "dtp-s:2fb896b6-6449-4d49-8779-a0fd3fef7b7e",
@@ -15313,20 +15327,6 @@
   "q": "Kleinwalsertal",
   "r": "Vorarlberg",
   "v": "Betretungsverbot",
-  "vorl": false
- },
- {
-  "bis": "2026-12-13",
-  "g": "Holzeinschlag",
-  "id": "dtp-s:602e332c-ca3d-4f2c-a281-f7978fee43e1",
-  "ll": [
-   47.0162,
-   7.315791
-  ],
-  "n": "Ruchwil-Baggwilgraben",
-  "q": "SchweizMobil / Kantonale Fachstelle",
-  "r": "Bern",
-  "v": "Fahrverbot Rad",
   "vorl": false
  },
  {
