@@ -758,7 +758,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2158</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2159</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -2102,7 +2102,7 @@ map.on("load",reliefUmschalten); map.on("moveend",reliefUmschalten); map.on("zoo
 const VOR_AN=!/[?&]novor\b/.test(location.search);
 /* v2158 (Marcel: „das bild soll gleich und schnell kommen“, Ebenen nicht nacheinander): Kacheln rund um den sichtbaren Ausschnitt im Hintergrund vorladen (landen im Zwischenspeicher) – beim Wischen ist das Relief
    dann schon da und erscheint zusammen mit der Grundkarte statt hinterher */
-const VORGELADEN=new Set(); let vorTimer=0;
+const VORGELADEN=new Set(); let vorTimer=0, vorAbbruch=null; /* v2159: nur in Ruhepausen, bricht beim Bewegen sofort ab (v2158 lud auch zwischen schnellen Zoomschritten – Bild wackelte) */
 function vorladen(){ if(!VOR_AN) return; const z=map.getZoom(), b=map.getBounds(), dw=(b.getEast()-b.getWest())*1.3, dh=(b.getNorth()-b.getSouth())*1.3, cx=(b.getEast()+b.getWest())/2, cy=(b.getNorth()+b.getSouth())/2;
   const W=b.getWest()-dw, E=b.getEast()+dw, S=Math.max(-85,b.getSouth()-dh), N=Math.min(85,b.getNorth()+dh);
   const urls=[];
@@ -2117,10 +2117,13 @@ function vorladen(){ if(!VOR_AN) return; const z=map.getZoom(), b=map.getBounds(
     const mx=(cx+180)/360*n, my=(1-Math.asinh(Math.tan(cy*Math.PI/180))/Math.PI)/2*n;
     for(let x=tx(w);x<=tx(e);x++) for(let y=ty(no);y<=ty(so);y++) urls.push([Math.hypot(x+.5-mx,y+.5-my)/n,t.replace("{z}",tz).replace("{x}",x).replace("{y}",y)]); } }
   urls.sort((a,b)=>a[0]-b[0]);   // nächste zuerst
-  const neu=urls.map(u=>u[1]).filter(u=>!VORGELADEN.has(u)).slice(0,220); if(VORGELADEN.size>4000) VORGELADEN.clear();
-  let i=0; const lauf=()=>{ const u=neu[i++]; if(!u) return; VORGELADEN.add(u); fetch(u,{priority:"low"}).then(r=>r.arrayBuffer()).catch(()=>{}).finally(lauf); };
-  for(let k=0;k<6;k++) lauf(); }
-map.on("moveend",()=>{ clearTimeout(vorTimer); vorTimer=setTimeout(vorladen,250); }); map.on("load",()=>setTimeout(vorladen,1500));
+  const neu=urls.map(u=>u[1]).filter(u=>!VORGELADEN.has(u)).slice(0,160); if(VORGELADEN.size>4000) VORGELADEN.clear();
+  const ab=vorAbbruch=new AbortController(); let i=0;
+  const lauf=()=>{ if(ab.signal.aborted) return; const u=neu[i++]; if(!u) return; fetch(u,{priority:"low",signal:ab.signal}).then(r=>r.arrayBuffer()).then(()=>VORGELADEN.add(u)).catch(()=>{}).finally(()=>setTimeout(lauf,0)); };
+  for(let k=0;k<4;k++) lauf(); }
+function vorStopp(){ clearTimeout(vorTimer); if(vorAbbruch){ vorAbbruch.abort(); vorAbbruch=null; } }
+map.on("movestart",vorStopp); map.on("zoomstart",vorStopp);
+map.on("idle",()=>{ clearTimeout(vorTimer); vorTimer=setTimeout(()=>{ if(!map.isMoving()&&!map.isZooming()) vorladen(); },600); });
 if(WELT) map.on("sourcedata",e=>{ if(e&&e.sourceId==="relief1m") reliefUmschalten(); }); // v2131: Schatten passend dazu, ob feines Relief da ist
 // v2030: Solange nach schnellem Zoomen weder Schatten noch Reliefbilder da sind (sie laden noch), bleibt das weite Relief als Ersatz
 // stehen und blendet erst danach weich aus – vorher war die Karte dort ein paar Sekunden flach und heller (z. B. ab Zoom 12).
