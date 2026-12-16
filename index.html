@@ -818,7 +818,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2167</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2168</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1496,7 +1496,7 @@ function road(id,classes,minzoom,stops,color,caseColor="#6f6f6f",src="ofm"){
 /* Relief (v1993): Methode „igor“ betont steile Felsflanken und lässt flache Täler hell; Schatten leicht bläulich statt grau.
    Wald und Wiesen bekommen danach eine halbdurchsichtige Farbschicht über dem Relief, damit sie im Schatten grün bleiben (bf-wood-tint, bf-grass-tint). */
 const HILL_PAINT={"hillshade-method":"igor","hillshade-exaggeration":["interpolate",["linear"],["zoom"],5,.25,8,.45,10,.7,11,.9],"hillshade-illumination-direction":315,
-  "hillshade-shadow-color":"#221e2a","hillshade-highlight-color":"#ffffff"};
+  "hillshade-shadow-color":"#221e2a","hillshade-highlight-color":"rgba(255,255,255,0)"} /* v2168: keine weiße Aufhellung der Sonnenhänge mehr (machte Berge fleckig weiß, Marcel Graseggchopf) – nur noch Schatten */;
 /* Beschriftungen: Gipfel vor Tal-, Gebirgs-, Joch- und Weilernamen zeichnen (sonst verdrängen z. B. „Isatäli“ und „Zimbajoch“ die Zimba);
    Seen, Dörfer, Städte bleiben vor den Gipfeln */
 function labelOrder(L){
