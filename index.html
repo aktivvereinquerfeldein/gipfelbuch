@@ -818,7 +818,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2164</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2165</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1534,7 +1534,7 @@ function gbLayers(){
     {id:"bf-wetland",type:"fill",source:"ofm","source-layer":"landcover",filter:cls("wetland"),paint:{"fill-color":"#d8eefd","fill-opacity":.8}},
     // v2013: Fels natürlicher #dcdad5 (zwischen v2011 und v2012), neue Felsflächen blenden je eine halbe Stufe vorher ein; v2011: Fels etwas grauer (Marcel: beim Reinzoomen zu weiß gegenüber dem kantigen Relief weit draußen)
     // v2163: Fels/Hochgebirge eine Spur steinfarben statt schneeweiß (Marcel: „ein bisschen mehr … nach berge ausschauen nicht nach schnee“) – nach Höhe, darum überall gleich (nicht nur wo OSM Fels einträgt)
-    {id:"bf-fels-ton",type:"color-relief",source:"dem",minzoom:9,paint:{"color-relief-color":["interpolate",["linear"],["elevation"],1900,"rgba(150,140,125,0)",2300,"rgba(150,140,125,0.05)",2700,"rgba(150,140,125,0.08)"],"color-relief-opacity":1}},
+    /* v2165: voller Ton schon ab 2300 m (Marcel: Fleck am Pizol – unbezeichnete Sonnenhänge 2300–2700 m waren noch zu weiß) */ {id:"bf-fels-ton",type:"color-relief",source:"dem",minzoom:9,paint:{"color-relief-color":["interpolate",["linear"],["elevation"],1800,"rgba(150,140,125,0)",2100,"rgba(150,140,125,0.05)",2300,"rgba(150,140,125,0.08)"],"color-relief-opacity":1}},
     {id:"bf-rock",type:"fill",source:"ofm","source-layer":"landcover",filter:cls("rock","sand"),paint:{"fill-color":FELS_FARBE,"fill-opacity":lcfAus(()=>1)}},
     ...lcfFenster("bf-rock-f",cls("rock","sand"),FELS_FARBE,1),
     {id:"bf-ice",type:"fill",source:"ofm","source-layer":"landcover",filter:cls("ice"),paint:{"fill-color":"#e8f7fd","fill-opacity":.95}},
