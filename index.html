@@ -758,7 +758,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2159</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2160</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1209,6 +1209,49 @@ async function hlKachel(z,x,y,abort){
   if(KS.ok&&KS.hl){ try{ const r=await fetch(`${GB_ORIGIN}/karte/hoehenlinien/${z}/${x}/${y}.pbf`,{signal:abort.signal}); if(r.ok) return await r.arrayBuffer(); }catch(e){ if(abort.signal.aborted) throw e; } }
   return (await demSrc.contourProtocolV4({url:HL_URL.replace("{z}",z).replace("{x}",x).replace("{y}",y)},abort)).data; }
 // v2003: Höhenlinien schon ab 11,5 sanft einblenden – eine Zoom-11-Kachel wird aus den vier Zoom-12-Kacheln zusammengesetzt
+/* v2160: Ersatz-Relief, wo es keine feinen Reliefkacheln gibt (z. B. Italien: Disgrazia, Val Masino – Marcel: „was ist das denn“).
+   Statt einer leeren Kachel rechnet die App aus den groben Höhendaten dasselbe Schattenbild wie der Server (gleiche Lichter, gleiche
+   Schattenfarbe, gleiche Überhöhung je Stufe) – weniger fein, aber gleich hell und ohne eckige Flecken. Abschaltbar mit ?noersatz. */
+const ERSATZ_AN=!/[?&]noersatz\b/.test(location.search);
+const LEER_PNG=Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg=="),c=>c.charCodeAt(0)).buffer;
+const R1M={LICHT:[[315,.55],[270,.2],[0,.15],[225,.1]],UEBERH:{12:1.3,13:1.18,14:1.08,15:1,16:1},DUNKEL:.8,HANG:.32,FARBE:[40,38,44],N:256};
+async function demHoehen(zd,tx,ty,signal){ const n=2**zd; tx=((tx%n)+n)%n; if(ty<0||ty>=n) return null;
+  const r=await fetch(`${DEM_HOST}${zd}/${tx}/${ty}.png`,{signal}); if(!r.ok) return null;
+  const bm=await createImageBitmap(await r.blob()); const c=new OffscreenCanvas(256,256), g=c.getContext("2d",{willReadFrequently:true}); g.drawImage(bm,0,0);
+  const d=g.getImageData(0,0,256,256).data, H=new Float32Array(65536); for(let i=0;i<65536;i++) H[i]=d[i*4]*256+d[i*4+1]+d[i*4+2]/256-32768; return H; }
+async function reliefErsatz(z,x,y,signal){
+  const N=R1M.N, zd=Math.min(z,15), k=2**(z-zd);            // k: wie viele Zielkacheln je DEM-Kachel (nur ab Stufe 16 > 1)
+  const s=k, gx0=x*256/k, gy0=y*256/k;                        // Bildpunkt (i,j) liegt bei DEM-Bildpunkt gx0+(i+.5)/s-.5
+  const t0x=Math.floor((gx0-2)/256), t1x=Math.floor((gx0+256/k+2)/256), t0y=Math.floor((gy0-2)/256), t1y=Math.floor((gy0+256/k+2)/256);
+  const tiles={}; await Promise.all([...Array((t1x-t0x+1)*(t1y-t0y+1)).keys()].map(async q=>{ const tx=t0x+q%(t1x-t0x+1), ty=t0y+Math.floor(q/(t1x-t0x+1)); tiles[tx+"_"+ty]=await demHoehen(zd,tx,ty,signal); }));
+  const mitte=tiles[Math.floor(gx0/256)+"_"+Math.floor(gy0/256)]; if(!mitte) return null;
+  const hoehe=(px,py)=>{ const tx=Math.floor(px/256), ty=Math.floor(py/256); let T=tiles[tx+"_"+ty]; let lx=px-tx*256, ly=py-ty*256;
+    if(!T){ T=mitte; lx=Math.min(255,Math.max(0,px-Math.floor(gx0/256)*256)); ly=Math.min(255,Math.max(0,py-Math.floor(gy0/256)*256)); } return T[ly*256+lx]; };
+  const M=N+2, A=new Float32Array(M*M), ue=R1M.UEBERH[z]||1;
+  for(let j=0;j<M;j++) for(let i=0;i<M;i++){ const fx=gx0+(i-1+.5)/s-.5, fy=gy0+(j-1+.5)/s-.5, x0=Math.floor(fx), y0=Math.floor(fy), ax=fx-x0, ay=fy-y0;
+    A[j*M+i]=ue*((hoehe(x0,y0)*(1-ax)+hoehe(x0+1,y0)*ax)*(1-ay)+(hoehe(x0,y0+1)*(1-ax)+hoehe(x0+1,y0+1)*ax)*ay); }
+  const lat=Math.atan(Math.sinh(Math.PI*(1-2*(y+.5)/2**z))), res=2*6378137*Math.PI/2**z/N*Math.cos(lat);
+  const sA=Math.sin(Math.PI/4), cA=Math.cos(Math.PI/4), L=R1M.LICHT.map(([az,w])=>[(360-az+90)*Math.PI/180,w]);
+  const c=new OffscreenCanvas(N,N), g=c.getContext("2d"), img=g.createImageData(N,N), o=img.data;
+  for(let j=0;j<N;j++) for(let i=0;i<N;i++){ const p=(j+1)*M+(i+1), a=A[p-M-1], b=A[p-M], cc=A[p-M+1], d=A[p-1], f=A[p+1], gg=A[p+M-1], h=A[p+M], ii=A[p+M+1];
+    const dzdx=((cc+2*f+ii)-(a+2*d+gg))/(8*res), dzdy=((gg+2*h+ii)-(a+2*b+cc))/(8*res);
+    const hang=Math.atan(Math.hypot(dzdx,dzdy)), asp=Math.atan2(dzdy,-dzdx), ch=Math.cos(hang), sh=Math.sin(hang);
+    let l=0; for(const [azr,w] of L) l+=w*Math.min(1,Math.max(0,sA*ch+cA*sh*Math.cos(azr-asp)));
+    let dk=Math.pow(Math.min(1,Math.max(0,(sA-l)/sA)),1.1)*R1M.DUNKEL; dk=Math.max(dk,Math.min(1,Math.max(0,sh-.25))*R1M.HANG);
+    const q=(j*N+i)*4; o[q]=R1M.FARBE[0]; o[q+1]=R1M.FARBE[1]; o[q+2]=R1M.FARBE[2]; o[q+3]=Math.round(dk*255); }
+  g.putImageData(img,0,0); return await (await c.convertToBlob({type:"image/png"})).arrayBuffer(); }
+const ERSATZ_W=(()=>{ if(!ERSATZ_AN||typeof Worker==="undefined"||typeof OffscreenCanvas==="undefined") return null;
+  const code="let DEM_HOST, R1M;\n"+'async function demHoehen(zd,tx,ty){ const n=2**zd; tx=((tx%n)+n)%n; if(ty<0||ty>=n) return null;\n  const r=await fetch(`${DEM_HOST}${zd}/${tx}/${ty}.png`); if(!r.ok) return null;\n  const bm=await createImageBitmap(await r.blob()); const c=new OffscreenCanvas(256,256), g=c.getContext("2d",{willReadFrequently:true}); g.drawImage(bm,0,0);\n  const d=g.getImageData(0,0,256,256).data, H=new Float32Array(65536); for(let i=0;i<65536;i++) H[i]=d[i*4]*256+d[i*4+1]+d[i*4+2]/256-32768; return H; }\nasync function reliefErsatz(z,x,y){\n  const N=R1M.N, zd=Math.min(z,15), k=2**(z-zd);            // k: wie viele Zielkacheln je DEM-Kachel (nur ab Stufe 16 > 1)\n  const s=k, gx0=x*256/k, gy0=y*256/k;                        // Bildpunkt (i,j) liegt bei DEM-Bildpunkt gx0+(i+.5)/s-.5\n  const t0x=Math.floor((gx0-2)/256), t1x=Math.floor((gx0+256/k+2)/256), t0y=Math.floor((gy0-2)/256), t1y=Math.floor((gy0+256/k+2)/256);\n  const tiles={}; await Promise.all([...Array((t1x-t0x+1)*(t1y-t0y+1)).keys()].map(async q=>{ const tx=t0x+q%(t1x-t0x+1), ty=t0y+Math.floor(q/(t1x-t0x+1)); tiles[tx+"_"+ty]=await demHoehen(zd,tx,ty); }));\n  const mitte=tiles[Math.floor(gx0/256)+"_"+Math.floor(gy0/256)]; if(!mitte) return null;\n  const hoehe=(px,py)=>{ const tx=Math.floor(px/256), ty=Math.floor(py/256); let T=tiles[tx+"_"+ty]; let lx=px-tx*256, ly=py-ty*256;\n    if(!T){ T=mitte; lx=Math.min(255,Math.max(0,px-Math.floor(gx0/256)*256)); ly=Math.min(255,Math.max(0,py-Math.floor(gy0/256)*256)); } return T[ly*256+lx]; };\n  const M=N+2, A=new Float32Array(M*M), ue=R1M.UEBERH[z]||1;\n  for(let j=0;j<M;j++) for(let i=0;i<M;i++){ const fx=gx0+(i-1+.5)/s-.5, fy=gy0+(j-1+.5)/s-.5, x0=Math.floor(fx), y0=Math.floor(fy), ax=fx-x0, ay=fy-y0;\n    A[j*M+i]=ue*((hoehe(x0,y0)*(1-ax)+hoehe(x0+1,y0)*ax)*(1-ay)+(hoehe(x0,y0+1)*(1-ax)+hoehe(x0+1,y0+1)*ax)*ay); }\n  const lat=Math.atan(Math.sinh(Math.PI*(1-2*(y+.5)/2**z))), res=2*6378137*Math.PI/2**z/N*Math.cos(lat);\n  const sA=Math.sin(Math.PI/4), cA=Math.cos(Math.PI/4), L=R1M.LICHT.map(([az,w])=>[(360-az+90)*Math.PI/180,w]);\n  const c=new OffscreenCanvas(N,N), g=c.getContext("2d"), img=g.createImageData(N,N), o=img.data;\n  for(let j=0;j<N;j++) for(let i=0;i<N;i++){ const p=(j+1)*M+(i+1), a=A[p-M-1], b=A[p-M], cc=A[p-M+1], d=A[p-1], f=A[p+1], gg=A[p+M-1], h=A[p+M], ii=A[p+M+1];\n    const dzdx=((cc+2*f+ii)-(a+2*d+gg))/(8*res), dzdy=((gg+2*h+ii)-(a+2*b+cc))/(8*res);\n    const hang=Math.atan(Math.hypot(dzdx,dzdy)), asp=Math.atan2(dzdy,-dzdx), ch=Math.cos(hang), sh=Math.sin(hang);\n    let l=0; for(const [azr,w] of L) l+=w*Math.min(1,Math.max(0,sA*ch+cA*sh*Math.cos(azr-asp)));\n    let dk=Math.pow(Math.min(1,Math.max(0,(sA-l)/sA)),1.1)*R1M.DUNKEL; dk=Math.max(dk,Math.min(1,Math.max(0,sh-.25))*R1M.HANG);\n    const q=(j*N+i)*4; o[q]=R1M.FARBE[0]; o[q+1]=R1M.FARBE[1]; o[q+2]=R1M.FARBE[2]; o[q+3]=Math.round(dk*255); }\n  g.putImageData(img,0,0); return await (await c.convertToBlob({type:"image/png"})).arrayBuffer(); }\n'+"\nonmessage=async e=>{ const {id,z,x,y}=e.data; if(e.data.init){ DEM_HOST=e.data.init.DEM_HOST; R1M=e.data.init.R1M; return; } try{ const b=await reliefErsatz(z,x,y); postMessage({id,b},b?[b]:[]); }catch(ex){ postMessage({id,b:null}); } };";
+  const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"})), pool=[], warte=new Map(); let nr=0;
+  for(let k=0;k<2;k++){ try{ const w=new Worker(url); w.onmessage=e=>{ const f=warte.get(e.data.id); if(f){ warte.delete(e.data.id); f(e.data.b); } }; w.postMessage({init:{DEM_HOST:new URL(DEM_HOST,location.href).href,R1M}}); pool.push(w); }catch(e){} }
+  if(!pool.length) return null;
+  return (z,x,y)=>new Promise(res=>{ const id=++nr; warte.set(id,res); pool[id%pool.length].postMessage({id,z,x,y}); }); })();   // v2160: Rechnung im Hintergrund, die Karte ruckelt nicht
+if(ERSATZ_AN) maplibregl.addProtocol("r1m", async (params, abort) => {
+  const u=params.url.slice(6), m=u.match(/\/relief1m\/(\d+)\/(\d+)\/(\d+)\./), r=await fetch(u,{signal:abort.signal});
+  if(r.status===204&&m){ try{ const e=ERSATZ_W?await ERSATZ_W(+m[1],+m[2],+m[3]):await reliefErsatz(+m[1],+m[2],+m[3],abort.signal); if(e) return {data:e}; }catch(ex){ if(abort.signal.aborted) throw ex; } return {data:LEER_PNG}; }
+  if(r.status===204) return {data:LEER_PNG};
+  if(!r.ok) throw new Error("Relief "+r.status);
+  return {data:await r.arrayBuffer(),cacheControl:r.headers.get("Cache-Control"),expires:r.headers.get("Expires")}; });
 if(demSrc) maplibregl.addProtocol("gbhl", async (params, abort) => {
   const [z,x,y]=params.url.replace("gbhl://","").split("/").map(Number);
   if(z===11) return {data:await mvtAusKindern(z,x,y,abort,(zz,xx,yy)=>hlKachel(zz,xx,yy,abort),"contours",null)};
@@ -1637,7 +1680,7 @@ const style = {
     // v2008: Reliefbilder für weiten Zoom (ein Datensatz: Welt 0–4, Europa 5–8, Alpenraum 9–11) – keine Kanten an Gebietsgrenzen
     reliefw:{type:"raster",tiles:[VW(GB_ORIGIN+(WELT?"/karte/welt":"/karte")+"/reliefw/{z}/{x}/{y}.webp?v=6")],tileSize:128,maxzoom:12,attribution:"Relief: qfe-active aus Mapzen/AWS Terrain Tiles"},
     relief:{type:"raster",tiles:[GB_ORIGIN+"/karte/relief/{z}/{x}/{y}.webp?b=5"],tileSize:256,minzoom:12,maxzoom:14,bounds:WELT?[0,0,1e-4,1e-4]:RELIEF_BOUNDS, /* v2141: Welt – altes Relief nie anfragen (lieferte dort ca. 25 leere Antworten je Schwenk) */attribution:"Relief: qfe-active aus Mapzen/AWS Terrain Tiles"},
-    relief1m:{type:"raster",tiles:[VW(GB_ORIGIN+(WELT?"/karte/welt":"/karte")+"/relief1m/{z}/{x}/{y}.webp?v=6"+RELIEF_PROBE)],tileSize:256,minzoom:12,maxzoom:16, /* v2034: Zoom 16 aus dem vollen 1-m-Modell, Kanten nachgeschärft */ bounds:RELIEF1M_BOUNDS,attribution:"Relief: qfe-active aus BEV ALS DTM 1m (CC BY 4.0), swisstopo swissALTI3D, LDBV Bayern DGM1 (CC BY 4.0), Provinz Bozen DTM (CC0), LGL Baden-Württemberg DGM1 (dl-de/by-2-0)"+(WELT?", weltweit Mapterhorn (offene Laserscan-Modelle der Länder, Quellen siehe mapterhorn.com)":"")},
+    relief1m:{type:"raster",tiles:[(ERSATZ_AN?"r1m://":"")+VW(GB_ORIGIN+(WELT?"/karte/welt":"/karte")+"/relief1m/{z}/{x}/{y}.webp?v=6"+RELIEF_PROBE)],tileSize:256,minzoom:12,maxzoom:16, /* v2034: Zoom 16 aus dem vollen 1-m-Modell, Kanten nachgeschärft */ bounds:RELIEF1M_BOUNDS,attribution:"Relief: qfe-active aus BEV ALS DTM 1m (CC BY 4.0), swisstopo swissALTI3D, LDBV Bayern DGM1 (CC BY 4.0), Provinz Bozen DTM (CC0), LGL Baden-Württemberg DGM1 (dl-de/by-2-0)"+(WELT?", weltweit Mapterhorn (offene Laserscan-Modelle der Länder, Quellen siehe mapterhorn.com)":"")},
   },
   layers:[
     {id:"bf-bg",type:"background",paint:{"background-color":"#f1f4ea"}},
@@ -2074,7 +2117,7 @@ const RW_ALPEN=[3.3,42.8,19.2,49.2], RW_EUROPA=[-11.5,35.5,41.5,66.5], RW_KERN=[
 const FEIN=new Map();
 function feinHier(){ const c=map.getCenter(), n=4096, x=Math.floor((c.lng+180)/360*n), y=Math.floor((1-Math.asinh(Math.tan(c.lat*Math.PI/180))/Math.PI)/2*n), k=x+"_"+y;
   if(FEIN.has(k)) return FEIN.get(k)===true;
-  FEIN.set(k,null); fetch(GB_ORIGIN+(WELT?"/karte/welt":"/karte")+"/relief1m/12/"+x+"/"+y+".webp?v=6"+RELIEF_PROBE).then(r=>{ FEIN.set(k,r.status===200); if(r.status===200) reliefUmschalten(); }).catch(()=>FEIN.delete(k));
+  FEIN.set(k,null); fetch(GB_ORIGIN+(WELT?"/karte/welt":"/karte")+"/relief1m/12/"+x+"/"+y+".webp?v=6"+RELIEF_PROBE).then(r=>{ const ja=r.status===200||(ERSATZ_AN&&r.status===204); FEIN.set(k,ja); if(ja) reliefUmschalten(); }) /* v2160: leere Stelle bekommt Ersatz-Relief – gilt wie feines Relief */.catch(()=>FEIN.delete(k));
   return false; }
 function reliefUmschalten(){
   try{ const an=$("#l-hill")?$("#l-hill").checked:true; const gb=map.getLayer("bf-relief")&&map.getLayoutProperty("bf-landuse","visibility")!=="none";
@@ -2113,7 +2156,7 @@ function vorladen(){ if(!VOR_AN) return; const z=map.getZoom(), b=map.getBounds(
     for(const tz of (tz0>zmin?[tz0,tz0-1]:[tz0])){   // dazu die gröbere Stufe – die zeigt die Karte als Ersatz, solange die feine lädt
     const bb=q.bounds; const w=Math.max(W,bb?bb[0]:-180), e=Math.min(E,bb?bb[2]:180), so=Math.max(S,bb?bb[1]:-85), no=Math.min(N,bb?bb[3]:85); if(w>=e||so>=no) continue;
     const n=2**tz, tx=l=>Math.floor((l+180)/360*n), ty=a=>Math.floor((1-Math.asinh(Math.tan(a*Math.PI/180))/Math.PI)/2*n);
-    const t=q.tiles[0];
+    const t=q.tiles[0].replace(/^r1m:\/\//,"");   // v2160: Vorladen holt die Serverkachel (Ersatz entsteht erst beim Zeichnen)
     const mx=(cx+180)/360*n, my=(1-Math.asinh(Math.tan(cy*Math.PI/180))/Math.PI)/2*n;
     for(let x=tx(w);x<=tx(e);x++) for(let y=ty(no);y<=ty(so);y++) urls.push([Math.hypot(x+.5-mx,y+.5-my)/n,t.replace("{z}",tz).replace("{x}",x).replace("{y}",y)]); } }
   urls.sort((a,b)=>a[0]-b[0]);   // nächste zuerst
