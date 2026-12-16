@@ -818,7 +818,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2163</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2164</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1511,7 +1511,7 @@ const RELIEF_PROBE=(()=>{ try{ const p=new URLSearchParams(location.search).get(
 const RELIEF_BOUNDS=[9.45,46.35,13.4,47.75]; const RELIEF1M_BOUNDS=WELT?[-180,-85,180,85]:[5.9,45.8,17.2,50.6]; /* v2129: Testmodus Welt – feines Relief weltweit (Gebirge mit offenen Laserdaten) */ /* v2035: ganz Österreich; v2036: dazu Schweiz, bayerische Alpen, Südtirol */ /* Gebiet der fertigen Reliefbilder (Ablauf „Relief“) */ const GIPFEL={felder:new Set(),geladen:new Map(),stand:"",bereit:false};
 // v2003: je Fenster (10,5–11, 11,5–12, 12,5–13) eine Kopie, die die Flächen der nächsten Zoomstufe langsam einblendet
 // v2007: Wald bei weitem Zoom (bis 10) eine Spur dunkler für mehr Kontrast, ab 11 wie bisher
-const FELS_FARBE="#f1f4ea"; // v2157: gleich wie Kartenhintergrund – in Vorarlberg ist Fels in OSM fast überall eingetragen (war grau #ebeae7), in Tirol/Schweiz meist nicht (Hintergrund) – dadurch war Vorarlberg grauer // v2019: noch etwas heller, Zusatzschicht aus, Relief 0,85 // v2015: Fels neutral hellgrau, Relief-Zusatzschicht 0,6 – abgeglichen (v2014: fast weiß, zu weiß) (Kopien bf-relief-x / bf-relief1m-x)
+const FELS_FARBE="#eaece1"; // v2164: Fels und Geröll mit vollem Steinton (= Hintergrund + 8 % Steingrau wie bf-fels-ton ganz oben) – sonst blieb tiefes Geröll weiß (Marcel: „diese weißen flecken sind noch nicht in der gleichen farbe“) // v2157: gleich wie Kartenhintergrund – in Vorarlberg ist Fels in OSM fast überall eingetragen (war grau #ebeae7), in Tirol/Schweiz meist nicht (Hintergrund) – dadurch war Vorarlberg grauer // v2019: noch etwas heller, Zusatzschicht aus, Relief 0,85 // v2015: Fels neutral hellgrau, Relief-Zusatzschicht 0,6 – abgeglichen (v2014: fast weiß, zu weiß) (Kopien bf-relief-x / bf-relief1m-x)
 const WALD_FARBE="#9cb889"; // v2012: eine Spur heller // v2009: wieder überall das Grün wie ab Zoom 11 (Marcel: weit draußen war es zu dunkel)
 // v2029: echte Überblendung der Wald-/Wiesen-/Felsflächen zwischen den Kartenstufen 10→11, 11→12, 12→13 über je 0,75 Zoomstufen.
 // Deckende Flächen: die feineren Flächen der nächsten Stufe (lcfFenster) sind ab z−0,6 voll da, die gröberen der aktuellen Stufe blenden von z−0,6 bis z aus.
@@ -1533,10 +1533,10 @@ function gbLayers(){
     ...lcfFenster("bf-wood-f",cls("wood"),WALD_FARBE,1),
     {id:"bf-wetland",type:"fill",source:"ofm","source-layer":"landcover",filter:cls("wetland"),paint:{"fill-color":"#d8eefd","fill-opacity":.8}},
     // v2013: Fels natürlicher #dcdad5 (zwischen v2011 und v2012), neue Felsflächen blenden je eine halbe Stufe vorher ein; v2011: Fels etwas grauer (Marcel: beim Reinzoomen zu weiß gegenüber dem kantigen Relief weit draußen)
-    {id:"bf-rock",type:"fill",source:"ofm","source-layer":"landcover",filter:cls("rock","sand"),paint:{"fill-color":FELS_FARBE,"fill-opacity":lcfAus(()=>1)}},
-    ...lcfFenster("bf-rock-f",cls("rock","sand"),FELS_FARBE,1),
     // v2163: Fels/Hochgebirge eine Spur steinfarben statt schneeweiß (Marcel: „ein bisschen mehr … nach berge ausschauen nicht nach schnee“) – nach Höhe, darum überall gleich (nicht nur wo OSM Fels einträgt)
     {id:"bf-fels-ton",type:"color-relief",source:"dem",minzoom:9,paint:{"color-relief-color":["interpolate",["linear"],["elevation"],1900,"rgba(150,140,125,0)",2300,"rgba(150,140,125,0.05)",2700,"rgba(150,140,125,0.08)"],"color-relief-opacity":1}},
+    {id:"bf-rock",type:"fill",source:"ofm","source-layer":"landcover",filter:cls("rock","sand"),paint:{"fill-color":FELS_FARBE,"fill-opacity":lcfAus(()=>1)}},
+    ...lcfFenster("bf-rock-f",cls("rock","sand"),FELS_FARBE,1),
     {id:"bf-ice",type:"fill",source:"ofm","source-layer":"landcover",filter:cls("ice"),paint:{"fill-color":"#e8f7fd","fill-opacity":.95}},
     {id:"bf-ice-line",type:"line",source:"ofm","source-layer":"landcover",minzoom:11,filter:cls("ice"),paint:{"line-color":"#5aaed6","line-width":.8,"line-dasharray":[3,2]}},
     {id:"hill",type:"hillshade",source:"dem",paint:HILL_PAINT},
