@@ -36,6 +36,13 @@ function summen(m,W){ const S=new Int32Array((W+1)*(W+1)); for(let j=0;j<W;j++){
 function fenster(S,W,i,j,r){ const x0=Math.max(0,i-r), y0=Math.max(0,j-r), x1=Math.min(W,i+r+1), y1=Math.min(W,j+r+1); return [S[y1*(W+1)+x1]-S[y0*(W+1)+x1]-S[y1*(W+1)+x0]+S[y0*(W+1)+x0],(x1-x0)*(y1-y0)]; }
 onmessage=async e=>{ const d=e.data; if(d.init){ DEM_HOST=d.init.DEM_HOST; R1M=d.init.R1M; return; }
   const zur=b=>postMessage({id:d.id,b},b?[b]:[]);
+  if(d.block){ let leer=true;   // v2162: hat der Zoom-12-Block überhaupt leere Flächen? (Kleinbild 128 px, 2x2 ganz durchsichtig)
+    try{ const r=await fetch(d.block); if(r.status===200){ const bm=await createImageBitmap(await r.blob()); const k=new OffscreenCanvas(128,128), kg=k.getContext("2d",{willReadFrequently:true}); kg.imageSmoothingEnabled=true; kg.imageSmoothingQuality="high"; kg.drawImage(bm,0,0,128,128);
+      const kd=kg.getImageData(0,0,128,128).data; leer=false; let ea=null, treffer=0;
+      for(let j=0;j<127&&!leer;j++) for(let i=0;i<127;i++){ if(kd[(j*128+i)*4+3]+kd[(j*128+i+1)*4+3]+kd[((j+1)*128+i)*4+3]+kd[((j+1)*128+i+1)*4+3]===0){
+        if(!ea){ ea=await ersatzAlpha(12,d.bx,d.by,128); if(!ea){ leer=false; break; } }   // durchsichtig, obwohl das Gelände dort Schatten hätte -> fehlende Daten
+        if(ea[j*128+i]>=30&&++treffer>=4){ leer=true; break; } } } } }catch(ex){ leer=true; }
+    return postMessage({id:d.id,leer}); }
   try{
     if(!d.buf){ const N=R1M.N, a=await ersatzAlpha(d.z,d.x,d.y,N); if(!a) return zur(null); const o=new Uint8ClampedArray(N*N*4);
       for(let q=0;q<N*N;q++){ o[q*4]=R1M.FARBE[0]; o[q*4+1]=R1M.FARBE[1]; o[q*4+2]=R1M.FARBE[2]; o[q*4+3]=a[q]; } return zur(await png(N,o)); }
@@ -52,6 +59,7 @@ onmessage=async e=>{ const d=e.data; if(d.init){ DEM_HOST=d.init.DEM_HOST; R1M=d
     if(!hat) return zur(d.buf);
     const S1=summen(kern,W), leer=new Uint8Array(W*W); for(let j=0;j<W;j++) for(let i=0;i<W;i++) if(fenster(S1,W,i,j,r)[0]>0&&null0[j*W+i]) leer[j*W+i]=1;
     const a=await ersatzAlpha(d.z,d.x,d.y,W); if(!a) return zur(d.buf);
+    { let n=0, sum=0; for(let q=0;q<W*W;q++) if(leer[q]){ n++; sum+=a[q]; } if(!n||sum/n<4) return zur(d.buf); }   // v2162: leere Fläche ist eben (See, Talboden) – nichts zu füllen, Kachel unverändert lassen
     for(let q=0;q<W*W;q++) if(leer[q]){ p[q*4]=R1M.FARBE[0]; p[q*4+1]=R1M.FARBE[1]; p[q*4+2]=R1M.FARBE[2]; p[q*4+3]=a[q]; }
     return zur(await png(W,p));
   }catch(ex){ zur(d.buf||null); } };
@@ -810,7 +818,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2161</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2162</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1270,15 +1278,20 @@ const R1M={LICHT:[[315,.55],[270,.2],[0,.15],[225,.1]],UEBERH:{12:1.3,13:1.18,14
 const ERSATZ_W=(()=>{ if(!ERSATZ_AN||typeof Worker==="undefined"||typeof OffscreenCanvas==="undefined") return null;
   const code=document.getElementById("ersatz-worker").textContent;
   const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"})), pool=[], warte=new Map(); let nr=0;
-  for(let k=0;k<2;k++){ try{ const w=new Worker(url); w.onmessage=e=>{ const f=warte.get(e.data.id); if(f){ warte.delete(e.data.id); f(e.data.b); } }; w.postMessage({init:{DEM_HOST:new URL(DEM_HOST,location.href).href,R1M}}); pool.push(w); }catch(e){} }
+  for(let k=0;k<2;k++){ try{ const w=new Worker(url); w.onmessage=e=>{ const f=warte.get(e.data.id); if(f){ warte.delete(e.data.id); f("leer" in e.data?e.data.leer:e.data.b); } }; w.postMessage({init:{DEM_HOST:new URL(DEM_HOST,location.href).href,R1M}}); pool.push(w); }catch(e){} }
   if(!pool.length) return null;
-  return (z,x,y,buf)=>new Promise(res=>{ const id=++nr; warte.set(id,res); pool[id%pool.length].postMessage({id,z,x,y,buf},buf?[buf]:[]); }); })();   // v2160/v2161: Rechnung im Hintergrund, die Karte ruckelt nicht
+  return (z,x,y,buf,block)=>new Promise(res=>{ const id=++nr; warte.set(id,res); pool[id%pool.length].postMessage({id,z,x,y,buf,block,bx:x,by:y},buf?[buf]:[]); }); })();
+const ERSATZ_BLOCK=new Map();   // v2162: Zoom-12-Block -> Promise(hat leere Flächen)   // v2160/v2161: Rechnung im Hintergrund, die Karte ruckelt nicht
 if(ERSATZ_AN) maplibregl.addProtocol("r1m", async (params, abort) => {
   const u=params.url.slice(6), m=u.match(/\/relief1m\/(\d+)\/(\d+)\/(\d+)\./), r=await fetch(u,{signal:abort.signal});
   if(r.status===204){ if(m&&ERSATZ_W){ const e=await ERSATZ_W(+m[1],+m[2],+m[3]); if(e) return {data:e}; } return {data:LEER_PNG}; }
   if(!r.ok) throw new Error("Relief "+r.status);
   const b=await r.arrayBuffer();
-  if(m&&ERSATZ_W&&b.byteLength<25000){ const e=await ERSATZ_W(+m[1],+m[2],+m[3],b); if(e) return {data:e}; throw new Error("Relief Ersatz"); }   // v2161: Löcher in Grenzkacheln füllen – nur kleine Kacheln prüfen (teilweise leere sind klein, volle Gebirgskacheln 30–60 kB)
+  let pruefen=!!(m&&ERSATZ_W);
+  if(pruefen&&+m[1]>=12){ const k=2**(+m[1]-12), bx=Math.floor(+m[2]/k), by=Math.floor(+m[3]/k), key=bx+"_"+by; let q=ERSATZ_BLOCK.get(key);
+    if(!q){ q=ERSATZ_W(0,bx,by,null,u.replace(/\/relief1m\/\d+\/\d+\/\d+\./,"/relief1m/12/"+bx+"/"+by+".")); ERSATZ_BLOCK.set(key,q); if(ERSATZ_BLOCK.size>3000) ERSATZ_BLOCK.clear(); }
+    pruefen=await q; }
+  if(pruefen){ const e=await ERSATZ_W(+m[1],+m[2],+m[3],b); if(e) return {data:e}; throw new Error("Relief Ersatz"); }   // v2161: Löcher in Grenzkacheln füllen; v2162: alle Kacheln prüfen (teilweise leere gibt es auch mit 30–50 kB) – die Vorprüfung im Kleinbild hält es schnell
   return {data:b,cacheControl:r.headers.get("Cache-Control"),expires:r.headers.get("Expires")}; });
 if(demSrc) maplibregl.addProtocol("gbhl", async (params, abort) => {
   const [z,x,y]=params.url.replace("gbhl://","").split("/").map(Number);
