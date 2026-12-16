@@ -1,18 +1,2 @@
-Modus: taeglich (2026-12-14)
-Befristete Sperren: 1232 gelesen, 1232 eingetragen (1 neu), 0 auf der Prüfliste, 1 gelöscht gemeldet
-Vorarlberg: 0 Gebiete mit Weg-Regeln, 0 neu, 0 geändert, 0 Fehler
-Tirol: 0 Gebiete mit Weg-Regeln, 0 neu, 0 geändert, 0 Fehler
-Südtirol: 0 Gebiete mit Weg-Regeln, 0 neu, 0 geändert, 0 Fehler
-Salzburg: 0 Gebiete mit Weg-Regeln, 0 neu, 0 geändert, 0 Fehler
-Kärnten: 0 Gebiete mit Weg-Regeln, 0 neu, 0 geändert, 0 Fehler
-Steiermark: 0 Gebiete mit Weg-Regeln, 0 neu, 0 geändert, 0 Fehler
-Oberösterreich: 0 Gebiete mit Weg-Regeln, 0 neu, 0 geändert, 0 Fehler
-Niederösterreich: 0 Gebiete mit Weg-Regeln, 0 neu, 0 geändert, 0 Fehler
-Wien: 0 Gebiete mit Weg-Regeln, 0 neu, 0 geändert, 0 Fehler
-Burgenland: 0 Gebiete mit Weg-Regeln, 0 neu, 0 geändert, 0 Fehler
-Liechtenstein: 0 Gebiete mit Weg-Regeln, 0 neu, 0 geändert, 0 Fehler
-Schweiz: 0 Gebiete mit Weg-Regeln, 0 neu, 0 geändert, 0 Fehler
-Bayern: 5 Gebiete mit Weg-Regeln, 0 neu, 5 geändert, 0 Fehler
-Baden-Württemberg: 0 Gebiete mit Weg-Regeln, 0 neu, 0 geändert, 0 Fehler
-Deutschland: 3 Gebiete mit Weg-Regeln, 0 neu, 3 geändert, 0 Fehler
-Quellen-Seiten: 9 gelesen, 2 geändert
+Modus: taeglich (2026-12-15)
+Datenbank-Fehler: 402 b'{"message":"Service for this project is restricted due to the following violations: exceed_db_size_quota. The project owner must upgrade their plan or remove spend caps to restore service."}'
