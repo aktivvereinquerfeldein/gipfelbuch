@@ -818,7 +818,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2168</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2169</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1496,7 +1496,7 @@ function road(id,classes,minzoom,stops,color,caseColor="#6f6f6f",src="ofm"){
 /* Relief (v1993): Methode „igor“ betont steile Felsflanken und lässt flache Täler hell; Schatten leicht bläulich statt grau.
    Wald und Wiesen bekommen danach eine halbdurchsichtige Farbschicht über dem Relief, damit sie im Schatten grün bleiben (bf-wood-tint, bf-grass-tint). */
 const HILL_PAINT={"hillshade-method":"igor","hillshade-exaggeration":["interpolate",["linear"],["zoom"],5,.25,8,.45,10,.7,11,.9],"hillshade-illumination-direction":315,
-  "hillshade-shadow-color":"#221e2a","hillshade-highlight-color":"rgba(255,255,255,0)"} /* v2168: keine weiße Aufhellung der Sonnenhänge mehr (machte Berge fleckig weiß, Marcel Graseggchopf) – nur noch Schatten */;
+  "hillshade-shadow-color":"#221e2a","hillshade-highlight-color":"#ffffff"} /* v2169: wieder wie v2163 (v2168 ohne Aufhellung brachte laut Marcel nichts, machte nur alles dunkler) */;
 /* Beschriftungen: Gipfel vor Tal-, Gebirgs-, Joch- und Weilernamen zeichnen (sonst verdrängen z. B. „Isatäli“ und „Zimbajoch“ die Zimba);
    Seen, Dörfer, Städte bleiben vor den Gipfeln */
 function labelOrder(L){
@@ -1511,7 +1511,7 @@ const RELIEF_PROBE=(()=>{ try{ const p=new URLSearchParams(location.search).get(
 const RELIEF_BOUNDS=[9.45,46.35,13.4,47.75]; const RELIEF1M_BOUNDS=WELT?[-180,-85,180,85]:[5.9,45.8,17.2,50.6]; /* v2129: Testmodus Welt – feines Relief weltweit (Gebirge mit offenen Laserdaten) */ /* v2035: ganz Österreich; v2036: dazu Schweiz, bayerische Alpen, Südtirol */ /* Gebiet der fertigen Reliefbilder (Ablauf „Relief“) */ const GIPFEL={felder:new Set(),geladen:new Map(),stand:"",bereit:false};
 // v2003: je Fenster (10,5–11, 11,5–12, 12,5–13) eine Kopie, die die Flächen der nächsten Zoomstufe langsam einblendet
 // v2007: Wald bei weitem Zoom (bis 10) eine Spur dunkler für mehr Kontrast, ab 11 wie bisher
-const FELS_FARBE="#dfdfd4"; // v2167: 20 % Steinton (glatte Geröll- und Weideflächen sonst heller als schroffer Fels) // v2166: Steinton 14 % statt 8 % (Marcel: „überall wo so felsig ist diese farbe … dass keine flecken auftreten“ – glatte Geröllhänge ohne Schatten wirkten weiß) // v2164: Fels und Geröll mit vollem Steinton (= Hintergrund + 8 % Steingrau wie bf-fels-ton ganz oben) – sonst blieb tiefes Geröll weiß (Marcel: „diese weißen flecken sind noch nicht in der gleichen farbe“) // v2157: gleich wie Kartenhintergrund – in Vorarlberg ist Fels in OSM fast überall eingetragen (war grau #ebeae7), in Tirol/Schweiz meist nicht (Hintergrund) – dadurch war Vorarlberg grauer // v2019: noch etwas heller, Zusatzschicht aus, Relief 0,85 // v2015: Fels neutral hellgrau, Relief-Zusatzschicht 0,6 – abgeglichen (v2014: fast weiß, zu weiß) (Kopien bf-relief-x / bf-relief1m-x)
+const FELS_FARBE="#eaece1"; // v2169: zurück auf die Stärke von v2163 (8 %) – Marcel: „in der gleichen farbe … wie in v2163 aber ohne diese flecken“; Höhenton jetzt aber schon ab 1600 m und unter allen Flächen // v2167: 20 % Steinton (glatte Geröll- und Weideflächen sonst heller als schroffer Fels) // v2166: Steinton 14 % statt 8 % (Marcel: „überall wo so felsig ist diese farbe … dass keine flecken auftreten“ – glatte Geröllhänge ohne Schatten wirkten weiß) // v2164: Fels und Geröll mit vollem Steinton (= Hintergrund + 8 % Steingrau wie bf-fels-ton ganz oben) – sonst blieb tiefes Geröll weiß (Marcel: „diese weißen flecken sind noch nicht in der gleichen farbe“) // v2157: gleich wie Kartenhintergrund – in Vorarlberg ist Fels in OSM fast überall eingetragen (war grau #ebeae7), in Tirol/Schweiz meist nicht (Hintergrund) – dadurch war Vorarlberg grauer // v2019: noch etwas heller, Zusatzschicht aus, Relief 0,85 // v2015: Fels neutral hellgrau, Relief-Zusatzschicht 0,6 – abgeglichen (v2014: fast weiß, zu weiß) (Kopien bf-relief-x / bf-relief1m-x)
 const WALD_FARBE="#9cb889"; // v2012: eine Spur heller // v2009: wieder überall das Grün wie ab Zoom 11 (Marcel: weit draußen war es zu dunkel)
 // v2029: echte Überblendung der Wald-/Wiesen-/Felsflächen zwischen den Kartenstufen 10→11, 11→12, 12→13 über je 0,75 Zoomstufen.
 // Deckende Flächen: die feineren Flächen der nächsten Stufe (lcfFenster) sind ab z−0,6 voll da, die gröberen der aktuellen Stufe blenden von z−0,6 bis z aus.
@@ -1525,7 +1525,7 @@ function lcfAus(f,tint){ const st=[]; const add=(z,v)=>st.push(z,+v.toFixed(3));
 function gbLayers(){
   const L=[
     // v2163: Fels/Hochgebirge eine Spur steinfarben statt schneeweiß (Marcel: „ein bisschen mehr … nach berge ausschauen nicht nach schnee“) – nach Höhe, darum überall gleich (nicht nur wo OSM Fels einträgt)
-    /* v2165: voller Ton schon ab 2300 m (Marcel: Fleck am Pizol – unbezeichnete Sonnenhänge 2300–2700 m waren noch zu weiß) */ /* v2167: ganz unten (unter Wiesen, Wald, Fels) – färbt nur Berggebiet ohne Eintrag; voller Ton ab 1900 m (Marcel: „alles was berg ist in dieser farbe“) */ {id:"bf-fels-ton",type:"color-relief",source:"dem",minzoom:9,paint:{"color-relief-color":["interpolate",["linear"],["elevation"],1300,"rgba(150,140,125,0)",1600,"rgba(150,140,125,0.11)",1900,"rgba(150,140,125,0.2)"],"color-relief-opacity":1}},
+    /* v2165: voller Ton schon ab 2300 m (Marcel: Fleck am Pizol – unbezeichnete Sonnenhänge 2300–2700 m waren noch zu weiß) */ /* v2167: ganz unten (unter Wiesen, Wald, Fels) – färbt nur Berggebiet ohne Eintrag; voller Ton ab 1900 m (Marcel: „alles was berg ist in dieser farbe“) */ {id:"bf-fels-ton",type:"color-relief",source:"dem",minzoom:9,paint:{"color-relief-color":["interpolate",["linear"],["elevation"],1300,"rgba(150,140,125,0)",1600,"rgba(150,140,125,0.05)",1900,"rgba(150,140,125,0.08)"],"color-relief-opacity":1}},
     {id:"bf-landuse",type:"fill",source:"ofm","source-layer":"landuse",filter:cls("residential","suburb","neighbourhood","commercial","industrial","retail","quarter"),paint:{"fill-color":["match",["get","class"],["industrial","commercial","retail"],"#dcd8cc","#d9d9d6"],"fill-opacity":["interpolate",["linear"],["zoom"],8,.6,13,.9]}},
     {id:"bf-farm",type:"fill",source:"ofm","source-layer":"landcover",filter:cls("farmland"),paint:{"fill-color":"#e2edcf","fill-opacity":lcfAus(()=>.9)}},
     ...lcfFenster("bf-farm-f",cls("farmland"),"#e2edcf",0.9),
