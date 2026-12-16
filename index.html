@@ -818,7 +818,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2169</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2170</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1540,6 +1540,9 @@ function gbLayers(){
     {id:"bf-ice",type:"fill",source:"ofm","source-layer":"landcover",filter:cls("ice"),paint:{"fill-color":"#e8f7fd","fill-opacity":.95}},
     {id:"bf-ice-line",type:"line",source:"ofm","source-layer":"landcover",minzoom:11,filter:cls("ice"),paint:{"line-color":"#5aaed6","line-width":.8,"line-dasharray":[3,2]}},
     {id:"hill",type:"hillshade",source:"dem",paint:HILL_PAINT},
+    // v2170: helle, glatte Sonnenhänge im Berggebiet zum Steinton hin dämpfen (Marcel: Flecken weg, Farbe wie v2163) – zieht hell zu einem mittleren Steingrau, Schatten der Reliefbilder liegen darüber und bleiben
+    {id:"bf-fels-daempf",type:"color-relief",source:"dem",minzoom:9,paint:{"color-relief-color":["interpolate",["linear"],["elevation"],1300,"rgba(195,190,180,0)",1600,"rgba(195,190,180,0.12)",1900,"rgba(195,190,180,0.22)"],"color-relief-opacity":1}},
+    {id:"bf-ice-daempf",type:"fill",source:"ofm","source-layer":"landcover",minzoom:9,filter:cls("ice"),paint:{"fill-color":"#e8f7fd","fill-opacity":.22}},   // Gletscher bleiben weiß
     {id:"bf-grass-tint",type:"fill",source:"ofm","source-layer":"landcover",filter:cls("grass","farmland"),paint:{"fill-color":"#d6ecbd","fill-opacity":lcfAus(z=>z<=10.5?.3:z>=11.2?.45:.3+(z-10.5)/.7*.15,1)}},
     ...lcfFenster("bf-grass-tint-f",cls("grass","farmland"),"#d6ecbd",.45,1),
     {id:"bf-wood-tint",type:"fill",source:"ofm","source-layer":"landcover",filter:cls("wood"),paint:{"fill-color":"#6f9e5a","fill-opacity":lcfAus(z=>z<=10.5?.25:z>=11.2?.45:.25+(z-10.5)/.7*.2,1)}},
