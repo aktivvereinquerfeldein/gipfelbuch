@@ -7,9 +7,10 @@
 <script type="text/plain" id="ersatz-worker">
 /* v2161: Ersatz-Relief im Hintergrund (Code für den Web Worker) */
 let DEM_HOST, R1M;
+const MH_BM=new Map(); // v2171: feines Höhenmodell (Mapterhorn, 512er-Kacheln) über den eigenen Server; ein 512er-Bild liefert vier 256er-Viertel
+function mhBild(z,x,y){ const k=z+"/"+x+"/"+y; let p=MH_BM.get(k); if(!p){ p=fetch(DEM_HOST+"mh/"+k+".webp").then(r=>r.ok?r.blob():null).then(b=>b?createImageBitmap(b):null).catch(()=>null); MH_BM.set(k,p); if(MH_BM.size>64) MH_BM.delete(MH_BM.keys().next().value); } return p; }
 async function demHoehen(zd,tx,ty){ const n=2**zd; tx=((tx%n)+n)%n; if(ty<0||ty>=n) return null;
-  const r=await fetch(DEM_HOST+zd+"/"+tx+"/"+ty+".png"); if(!r.ok) return null;
-  const bm=await createImageBitmap(await r.blob()); const c=new OffscreenCanvas(256,256), g=c.getContext("2d",{willReadFrequently:true}); g.drawImage(bm,0,0);
+  const bm=await mhBild(zd-1,tx>>1,ty>>1); if(!bm) return null; const c=new OffscreenCanvas(256,256), g=c.getContext("2d",{willReadFrequently:true}); g.drawImage(bm,(tx&1)*256,(ty&1)*256,256,256,0,0,256,256);
   const d=g.getImageData(0,0,256,256).data, H=new Float32Array(65536); for(let i=0;i<65536;i++) H[i]=d[i*4]*256+d[i*4+1]+d[i*4+2]/256-32768; return H; }
 async function ersatzAlpha(z,x,y,N){
   const zd=Math.min(z,15), k=2**(z-zd), s=k*N/256, gx0=x*256/k, gy0=y*256/k;   // Bildpunkt (i,j) liegt bei DEM-Bildpunkt gx0+(i+.5)/s-.5
@@ -818,7 +819,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2170</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2171</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1274,7 +1275,7 @@ async function hlKachel(z,x,y,abort){
    Schattenfarbe, gleiche Überhöhung je Stufe) – weniger fein, aber gleich hell und ohne eckige Flecken. Abschaltbar mit ?noersatz. */
 const ERSATZ_AN=!/[?&]noersatz\b/.test(location.search);
 const LEER_PNG=Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg=="),c=>c.charCodeAt(0)).buffer;
-const R1M={LICHT:[[315,.55],[270,.2],[0,.15],[225,.1]],UEBERH:{12:1.3,13:1.18,14:1.08,15:1,16:1},DUNKEL:.8,HANG:.32,FARBE:[40,38,44],N:256,STAERKE:{12:1.12,13:1.08,14:1.2,15:1.3,16:1.45}}; // v2161: STAERKE – grobe Höhendaten geben weniger Schatten als Laserdaten, gemessen an 10 Schweizer Gipfeln (Verhältnis echt/Ersatz, Median)
+const R1M={LICHT:[[315,.55],[270,.2],[0,.15],[225,.1]],UEBERH:{12:1.3,13:1.18,14:1.08,15:1,16:1},DUNKEL:.8,HANG:.32,FARBE:[40,38,44],N:256,STAERKE:{12:1,13:1,14:1,15:1,16:1}}; // v2171: STAERKE wieder 1 – mit Mapterhorn sind die Höhendaten fein genug, Verstärkung machte es zu dunkel. // v2161: STAERKE – grobe Höhendaten geben weniger Schatten als Laserdaten, gemessen an 10 Schweizer Gipfeln (Verhältnis echt/Ersatz, Median)
 const ERSATZ_W=(()=>{ if(!ERSATZ_AN||typeof Worker==="undefined"||typeof OffscreenCanvas==="undefined") return null;
   const code=document.getElementById("ersatz-worker").textContent;
   const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"})), pool=[], warte=new Map(); let nr=0;
@@ -1711,7 +1712,7 @@ const style = {
   sources:{
     ofm:{type:"vector",url:ofmUrl(),attribution:'Karte: <a href="https://openfreemap.org">OpenFreeMap</a>, Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'},
     base:{type:"raster",tileSize:256,...BASES.otm},
-    dem:{type:"raster-dem",tiles:[VW(DEM_HOST+"{z}/{x}/{y}.png")],encoding:"terrarium",tileSize:256,maxzoom:12, /* v2027: Schatten nur bis Stufe 12 – darüber springt er sonst bei 12,5 und 13,5 sichtbar heller (Reliefbilder tragen dort die Details) */attribution:"Gelände: Mapzen/AWS Terrain Tiles"},
+    dem:{type:"raster-dem",tiles:[VW(DEM_HOST+"mh/{z}/{x}/{y}.webp")],encoding:"terrarium",tileSize:512,maxzoom:11, /* v2171: Mapterhorn (512er-Kacheln, Stufe 11 = gleiche Schärfe wie bisher 256er Stufe 12) */ /* v2027: Schatten nur bis Stufe 12 – darüber springt er sonst bei 12,5 und 13,5 sichtbar heller (Reliefbilder tragen dort die Details) */attribution:'Gelände: <a href="https://mapterhorn.com/attribution">Mapterhorn</a>, Mapzen/AWS Terrain Tiles'},
     dem3d:{type:"raster-dem",tiles:[DEM_HOST+"{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:13},
     slope:{type:"raster",tiles:["slope://{z}/{x}/{y}"],tileSize:256,minzoom:11,maxzoom:14},
     ...(demSrc?{contours:{type:"vector",tiles:["gbhl://{z}/{x}/{y}"],maxzoom:15}}:{}),
