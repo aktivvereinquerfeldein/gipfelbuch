@@ -819,7 +819,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2171</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2172</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1256,7 +1256,7 @@ const ksReady=(async()=>{ let st=null; try{ const r=await ksFetch("/karte/status
   return KS.ok; })();
 let demSrc=null;
 try{
-  demSrc=new mlcontour.DemSource({url:DEM_HOST+"{z}/{x}/{y}.png",encoding:"terrarium",maxzoom:13,worker:true});
+  demSrc=new mlcontour.DemSource({url:DEM_HOST+"mh/{z}/{x}/{y}.webp",encoding:"terrarium",maxzoom:12,worker:true}); // v2172: Mapterhorn (512er Stufe 12 = gleiche Schärfe wie bisher 256er Stufe 13)
   demSrc.setupMaplibre(maplibregl);
 }catch(e){ console.warn("Höhenlinien nicht verfügbar",e); demSrc=null; }
 
@@ -1713,7 +1713,7 @@ const style = {
     ofm:{type:"vector",url:ofmUrl(),attribution:'Karte: <a href="https://openfreemap.org">OpenFreeMap</a>, Daten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'},
     base:{type:"raster",tileSize:256,...BASES.otm},
     dem:{type:"raster-dem",tiles:[VW(DEM_HOST+"mh/{z}/{x}/{y}.webp")],encoding:"terrarium",tileSize:512,maxzoom:11, /* v2171: Mapterhorn (512er-Kacheln, Stufe 11 = gleiche Schärfe wie bisher 256er Stufe 12) */ /* v2027: Schatten nur bis Stufe 12 – darüber springt er sonst bei 12,5 und 13,5 sichtbar heller (Reliefbilder tragen dort die Details) */attribution:'Gelände: <a href="https://mapterhorn.com/attribution">Mapterhorn</a>, Mapzen/AWS Terrain Tiles'},
-    dem3d:{type:"raster-dem",tiles:[DEM_HOST+"{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:13},
+    dem3d:{type:"raster-dem",tiles:[DEM_HOST+"mh/{z}/{x}/{y}.webp"],encoding:"terrarium",tileSize:512,maxzoom:12}, /* v2172: 3D aus Mapterhorn, gleiche Schärfe wie bisher */
     slope:{type:"raster",tiles:["slope://{z}/{x}/{y}"],tileSize:256,minzoom:11,maxzoom:14},
     ...(demSrc?{contours:{type:"vector",tiles:["gbhl://{z}/{x}/{y}"],maxzoom:15}}:{}),
     routes:{type:"geojson",data:{type:"FeatureCollection",features:[]},attribution:'Wege: © OpenStreetMap'},
@@ -2605,11 +2605,18 @@ async function refreshOverlays(){
 }
 
 /* ================= Höhe aus Geländemodell ================= */
-const demTiles=new Map();
+const demTiles=new Map(), mhTiles=new Map();
+/* v2172: Höhen fürs Profil aus Mapterhorn – eine 512er-Kachel eine Stufe tiefer liefert vier 256er-Viertel (gleiche Schärfe); wo Mapterhorn so fein nichts hat (außerhalb Europa/Nordamerika), wie bisher aus /dem/ */
+function mhKachel(z,x,y){ const k=z+"/"+x+"/"+y; if(mhTiles.has(k)) return mhTiles.get(k);
+  const p=(async()=>{ const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),15000); let r; try{ r=await fetch(`${DEM_HOST}mh/${k}.webp`,{signal:ac.signal}); } finally{ clearTimeout(tm); } return r.ok?await createImageBitmap(await r.blob()):null; })();
+  mhTiles.set(k,p); p.catch(()=>mhTiles.delete(k)); if(mhTiles.size>48) mhTiles.delete(mhTiles.keys().next().value); return p; }
 async function demTile(z,x,y){ const k=z+"/"+x+"/"+y; if(demTiles.has(k)) return demTiles.get(k);
-  const p=(async()=>{ const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),15000); /* v2068: höchstens 15 s – eine hängende Höhenabfrage hielt sonst alles auf, was auf die Höhe wartet */
+  const p=(async()=>{ const c=document.createElement("canvas"); c.width=c.height=256; const g=c.getContext("2d",{willReadFrequently:true});
+    let mh=null; if(z>=1){ try{ mh=await mhKachel(z-1,x>>1,y>>1); }catch(e){ mh=null; } }
+    if(mh){ g.drawImage(mh,(x&1)*256,(y&1)*256,256,256,0,0,256,256); return g.getImageData(0,0,256,256).data; }
+    const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),15000); /* v2068: höchstens 15 s – eine hängende Höhenabfrage hielt sonst alles auf, was auf die Höhe wartet */
     let r; try{ r=await fetch(`${DEM_HOST}${k}.png`,{signal:ac.signal}); } finally{ clearTimeout(tm); } if(!r.ok) throw new Error("DEM "+r.status);
-    const bmp=await createImageBitmap(await r.blob()); const c=document.createElement("canvas"); c.width=c.height=256; const g=c.getContext("2d",{willReadFrequently:true}); g.drawImage(bmp,0,0); return g.getImageData(0,0,256,256).data; })();
+    const bmp=await createImageBitmap(await r.blob()); g.drawImage(bmp,0,0); return g.getImageData(0,0,256,256).data; })();
   demTiles.set(k,p); p.catch(()=>demTiles.delete(k)); return p; }
 async function elevAt(lng,lat,z=14){ const n=2**z, xt=(lng+180)/360*n, lr=lat*Math.PI/180, yt=(1-Math.log(Math.tan(lr)+1/Math.cos(lr))/Math.PI)/2*n;
   const x=Math.floor(xt), y=Math.floor(yt); const d=await demTile(z,x,y); const px=Math.min(255,Math.floor((xt-x)*256)), py=Math.min(255,Math.floor((yt-y)*256)); const i=(py*256+px)*4;
