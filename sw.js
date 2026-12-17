@@ -17,7 +17,7 @@ async function networkFirst(req,name){ const c=await caches.open(name); const u=
 self.addEventListener("fetch",e=>{
   const req=e.request; if(req.method!=="GET") return;
   const u=new URL(req.url), hp=u.hostname+u.pathname;
-  if(/\/dem\/\d+\/\d+\/\d+\.png$/.test(u.pathname)){ e.respondWith(cacheFirst(req,TILES)); return; } // Höhenmodell vom eigenen Server
+  if(/\/dem\/\d+\/\d+\/\d+\.png$/.test(u.pathname)||/\/dem\/mh\/\d+\/\d+\/\d+\.webp$/.test(u.pathname)){ e.respondWith(cacheFirst(req,TILES)); return; } // Höhenmodell vom eigenen Server
   if(/\/karte\/(tiles|hang|hoehenlinien|wege|fels|relief|relief1m|reliefw|land|landwelt)\/\d+\/\d+\/\d+\.(pbf|png|webp)$/.test(u.pathname)||/\/fonts\/[^/]+\/\d+-\d+\.pbf$/.test(u.pathname)){ e.respondWith(cacheFirst(req,TILES)); return; } // eigener Kartenserver (Grundkarte mit Version in der Adresse)
   if(/\/karte\/(status|zellen\/|touren\/|tiles\.json|abdeckung\.json)/.test(u.pathname)) return; // Status, Zellen (in der App gespeichert) und TileJSON immer live
   if(u.origin===location.origin&&/^\/(api\/|status|overpass)/.test(u.pathname)) return; // Vermittler immer live

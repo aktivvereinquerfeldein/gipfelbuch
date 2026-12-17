@@ -206,6 +206,7 @@ async function fotoLoeschen(req, env) {
 // Höhenmodell (für Relief, Höhenlinien, Hangneigung): einmal aus den USA (AWS) holen,
 // dann im Cloudflare-Speicher in Europa (R2) und im Netz-Zwischenspeicher behalten → schnell für alle.
 async function dem(req, env, ctx, p) {
+  if (p.startsWith("/dem/mh/")) return demMh(req, ctx, p);
   const m = p.match(/^\/dem\/(\d{1,2})\/(\d{1,6})\/(\d{1,6})\.png$/);
   if (!m || +m[1] > 15) return new Response("ungültig", { status: 400, headers: CORS });
   const cache = caches.default;
@@ -240,6 +241,36 @@ async function dem(req, env, ctx, p) {
     // nicht mehr dauerhaft in R2 ablegen (Speicher sparen, weltweit nutzbar): der Netz-Zwischenspeicher von Cloudflare reicht
   }
   const res = new Response(body, { headers: { ...H, "X-Cache": src } });
+  ctx.waitUntil(cache.put(ck, res.clone()).catch(() => {}));
+  return res;
+}
+
+// v2171: Feines Höhenmodell von Mapterhorn (mapterhorn.com, 512er-Kacheln, terrarium, webp) –
+// über den eigenen Server geholt und im Netz-Zwischenspeicher behalten (Nutzung und Zwischenspeichern laut Mapterhorn erlaubt).
+async function demMh(req, ctx, p) {
+  const m = p.match(/^\/dem\/mh\/(\d{1,2})\/(\d{1,6})\/(\d{1,6})\.webp$/);
+  if (!m || +m[1] > 16) return new Response("ungültig", { status: 400, headers: CORS });
+  const cache = caches.default;
+  const ck = new Request("https://dem-mh.gipfelbuch/" + m[1] + "/" + m[2] + "/" + m[3] + ".webp");
+  const hit = await cache.match(ck);
+  if (hit) return hit;
+  const ctl = new AbortController();
+  const kill = setTimeout(() => ctl.abort(), 12000);
+  let r;
+  try {
+    r = await fetch(`https://tiles.mapterhorn.com/${m[1]}/${m[2]}/${m[3]}.webp`, { signal: ctl.signal });
+  } catch (e) {
+    return new Response("Höhenmodell nicht verfügbar", { status: 502, headers: CORS });
+  } finally {
+    clearTimeout(kill);
+  }
+  if (r.status === 404) {
+    const res = new Response("keine Daten", { status: 404, headers: { ...CORS, "Cache-Control": "public, max-age=86400" } });
+    ctx.waitUntil(cache.put(ck, res.clone()).catch(() => {}));
+    return res;
+  }
+  if (!r.ok) return new Response("Höhenmodell nicht verfügbar", { status: 502, headers: CORS });
+  const res = new Response(await r.arrayBuffer(), { headers: { ...CORS, "Content-Type": "image/webp", "Cache-Control": "public, max-age=31536000, immutable", "X-Cache": "MH" } });
   ctx.waitUntil(cache.put(ck, res.clone()).catch(() => {}));
   return res;
 }
