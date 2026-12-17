@@ -1,4 +1,4 @@
-# Quellen für Sperren (Stand 2026-12-16)
+# Quellen für Sperren (Stand 2026-12-17)
 
 Täglich automatisch: Digitize the Planet (befristete Sperren, Schutzgebiets-Änderungen). Täglich gelesen, Änderungen auf die Prüfliste:
 
