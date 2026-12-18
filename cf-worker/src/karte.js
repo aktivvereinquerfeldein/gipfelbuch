@@ -467,6 +467,26 @@ export async function karte(req, env, ctx, p) {
     });
   }
 
+  // 18.12.2026: vorberechneter Kartenhintergrund (Rechenlauf am Mac, karte/hintergrund/), 512 px WebP, Zoom 5–16.
+  // karte/hg/aktuell.json {stand, teile:{"grob": pfad (Zoom 5–7), "X_Y": pfad (Zoom-8-Kachel, Zoom 8–16)}}; fehlt ein Stück: 204 (App nimmt dann die Live-Karte)
+  m = p.match(/^\/karte\/hg\/(\d{1,2})\/(\d{1,6})\/(\d{1,6})\.webp$/);
+  if (m) {
+    const z = +m[1], x = +m[2], y = +m[3]; const f = await zusatzAktuell(env, "hg");
+    const leer = () => new Response(null, { status: 204, headers: { ...CORS, "Cache-Control": "public, max-age=3600" } });
+    if (!f || !f.teile || z > 16 || x >= 2 ** z || y >= 2 ** z) return leer();
+    const pfad = z < 8 ? f.teile.grob : f.teile[`${x >> (z - 8)}_${y >> (z - 8)}`];
+    if (!pfad) return leer();
+    return edgeCache(req, ctx, `hg/${f.stand}/${z}/${x}/${y}`, async () => {
+      try {
+        const t = await pmTile(env, pfad, z, x, y);
+        const h = new Headers(CORS); h.set("Cache-Control", MAXAGE_TILE);
+        if (!t) return new Response(null, { status: 204, headers: h });
+        h.set("Content-Type", "image/webp"); h.set("X-Quelle", "eigen");
+        return new Response(t.data, { headers: h });
+      } catch (e) { return new Response("Fehler", { status: 503, headers: CORS }); }
+    });
+  }
+
   // Reliefbilder aus dem 1-m-Modell des BEV (v1997), 512 px, Zoom 12–16 (16 seit v2034); Blöcke (Zoom 12) in karte/relief1m/aktuell.json
   m = p.match(/^\/karte\/relief1m\/(\d{1,2})\/(\d{1,6})\/(\d{1,6})\.webp$/);
   if (m) {
