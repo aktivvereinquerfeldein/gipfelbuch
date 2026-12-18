@@ -5,8 +5,8 @@
 // Stücke: "grob" (Zoom 5–7) und je eine Zoom-8-Kachel (Zoom 8–16). Jedes fertige Stück wird zu <stueck>.pmtiles gepackt,
 // als Release-Datei (hg-roh) hochgeladen; der Ablauf „Hintergrund hochladen“ legt es in R2 ab (karte/hg/<stand>/) und löscht
 // die Release-Datei. Erst dann wird die Datei am Mac gelöscht.
-import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { spawn, execFileSync } from "node:child_process";
-const HIER = path.dirname(new URL(import.meta.url).pathname), REPO = path.resolve(HIER, "../..");
+import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { fileURLToPath } from "node:url"; import { spawn, execFileSync } from "node:child_process";
+const HIER = path.dirname(fileURLToPath(import.meta.url)), REPO = path.resolve(HIER, "../..");
 const a = process.argv.slice(2);
 const STAND = a[0]; if (!/^\d{4}-\d{2}-\d{2}-\d{4}$/.test(STAND || "")) { console.error("Stand fehlt (JJJJ-MM-TT-HHMM)"); process.exit(1); }
 const [W, S, E, N] = (a[1] || "5,43.5,16.5,48.5").split(",").map(Number);
@@ -45,18 +45,19 @@ const frei = () => { const o = execFileSync("df", ["-k", os.homedir()]).toString
 const sh = (cmd, args, opt = {}) => execFileSync(cmd, args, { cwd: REPO, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...opt });
 const warte = ms => new Promise(r => setTimeout(r, ms));
 const status = (extra) => fs.writeFileSync(path.join(DIR, "status.json"), JSON.stringify({ zeit: new Date().toISOString(), ...extra }, null, 1));
-function kinderLaufen(st, sdir) {
+function kinderLaufen(st, sdir, runde) {
   const fertig = path.join(sdir, "fertig.txt"), kach = path.join(sdir, "kacheln"), png = path.join(sdir, "png");
   fs.mkdirSync(kach, { recursive: true }); fs.mkdirSync(png, { recursive: true });
   const erl = new Set(fs.existsSync(fertig) ? fs.readFileSync(fertig, "utf8").split("\n").filter(Boolean) : []);
   const offen = st.bloecke.filter(b => !erl.has(b.join("_")));
   if (!offen.length) return Promise.resolve(0);
+  if (runde > 1) log(`Stück ${st.name} Runde ${runde}: ${offen.length} Blöcke, die vorher nicht fertig wurden`);
   // zusammenhängende Teile je Durchlauf (gemeinsamer Zwischenspeicher im Browser)
   const teile = Array.from({ length: P }, () => []); const g = Math.ceil(offen.length / P);
   offen.forEach((b, i) => teile[Math.floor(i / g)].push(b));
   return Promise.all(teile.filter(t => t.length).map((t, i) => new Promise(res => {
     const lf = path.join(sdir, `liste${i}.json`); fs.writeFileSync(lf, JSON.stringify(t));
-    const k = spawn("node", [path.join(HIER, "kind.mjs"), HTMLF, lf, path.join(sdir, `fertig.txt`), kach, png], { stdio: ["ignore", "pipe", "pipe"] });
+    const k = spawn("node", [path.join(HIER, "kind.mjs"), HTMLF, lf, path.join(sdir, `fertig.txt`), kach, png], { stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, HG_WARTE: String(i * 12) } });
     let aus = ""; k.stdout.on("data", d => aus += d); k.stderr.on("data", d => aus += d);
     k.on("exit", c => { if (c !== 0) log(`Stück ${st.name} Durchlauf ${i} beendet mit ${c}: ${aus.slice(-400).replace(/\n/g, " ")}`); else log(`Stück ${st.name}: ${aus.trim().split("\n").pop()}`); res(c); });
   }))).then(() => offen.length);
@@ -89,7 +90,7 @@ for (const st of stuecke) {
     const ts = Date.now(); log(`Stück ${st.name}: ${st.bloecke.length} Blöcke, ${n} Kacheln`);
     status({ stueck: st.name, fertigeKacheln, kachelnGesamt });
     // bis zu 3 Runden: was beim ersten Mal fehlschlug (z. B. Netz weg), wird nochmal gezeichnet
-    for (let runde = 1; runde <= 3; runde++) { const off = await kinderLaufen(st, sdir); if (!off) break; if (runde > 1) log(`Stück ${st.name} Runde ${runde}`); }
+    for (let runde = 1; runde <= 3; runde++) { const off = await kinderLaufen(st, sdir, runde); if (!off) break; }
     const erl = new Set(fs.readFileSync(path.join(sdir, "fertig.txt"), "utf8").split("\n").filter(Boolean));
     const fehlt = st.bloecke.filter(b => !erl.has(b.join("_")));
     if (fehlt.length) { log(`Stück ${st.name}: ${fehlt.length} Blöcke nach 3 Runden nicht fertig – Stück wird NICHT hochgeladen, Neustart versucht es wieder`); continue; }

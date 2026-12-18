@@ -3,7 +3,7 @@
 // Zeichnet jeden Block (b×b Kacheln, je 512 px) mit der App selbst (nur Ebenen unter "slope"), prüft, dass dabei keine
 // Anfrage an den eigenen Server fehlschlug, teilt ihn in WebP-Kacheln (teilen.py) und trägt ihn in fertig.txt ein.
 import { chromium } from "../../werkzeuge/node_modules/playwright/index.mjs";
-import fs from "node:fs"; import { spawn } from "node:child_process"; import path from "node:path"; import readline from "node:readline";
+import fs from "node:fs"; import { spawn } from "node:child_process"; import path from "node:path"; import readline from "node:readline"; import { fileURLToPath } from "node:url";
 const [HTMLF, LISTE, FERTIG, KACHELN, PNG] = process.argv.slice(2);
 const HTML = fs.readFileSync(HTMLF, "utf8");
 const erledigt = new Set(fs.existsSync(FERTIG) ? fs.readFileSync(FERTIG, "utf8").split("\n").filter(Boolean) : []);
@@ -11,18 +11,29 @@ const bloecke = JSON.parse(fs.readFileSync(LISTE, "utf8")).filter(k => !erledigt
 const lon = (x, z) => x / 2 ** z * 360 - 180;
 const lat = (y, z) => { const n = Math.PI - 2 * Math.PI * y / 2 ** z; return 180 / Math.PI * Math.atan(Math.sinh(n)); };
 const SW = process.env.HG_SW === "1";
-const br = await chromium.launch({ args: SW ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
-const ctx = await br.newContext({ viewport: { width: 8 * 256 + 20, height: 8 * 256 + 20 }, serviceWorkers: "block", deviceScaleFactor: 2 });
-await ctx.addInitScript(() => localStorage.setItem("gipfelbuch.view", JSON.stringify({ c: [10.2, 47.15], z: 12 })));
-const p = await ctx.newPage();
-let fehler = 0; const fehlerText = [];
+// Start: gestaffelt (HG_WARTE s) und bis zu 3 Versuche, damit gleichzeitig startende Durchläufe sich nicht gegenseitig ausbremsen
+await new Promise(r => setTimeout(r, 1000 * +(process.env.HG_WARTE || 0)));
+let br, p; let fehler = 0; const fehlerText = [];
 const eigen = u => u.includes("quer-feld-ein.workers.dev/karte/") || u.includes("quer-feld-ein.workers.dev/dem/");
-p.on("requestfailed", r => { if (eigen(r.url())) { fehler++; fehlerText.push("fehlgeschlagen " + r.url()); } });
-p.on("response", r => { const s = r.status(); if (eigen(r.url()) && (s >= 500 || s === 429 || s === 403)) { fehler++; fehlerText.push(s + " " + r.url()); } });
-p.on("pageerror", e => { fehler++; fehlerText.push("Skriptfehler " + e); });
-await p.route(/^https:\/\/gipfelbuch\.quer-feld-ein\.workers\.dev\/?(index\.html)?(\?.*)?$/, r => r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: HTML }));
-await p.goto("https://gipfelbuch.quer-feld-ein.workers.dev/", { waitUntil: "domcontentloaded", timeout: 120000 });
-await p.waitForFunction(() => window.map && map.isStyleLoaded(), null, { timeout: 120000 }); await p.waitForTimeout(3000);
+for (let v = 1; ; v++) {
+  try {
+    br = await chromium.launch({ args: SW ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
+    const ctx = await br.newContext({ viewport: { width: 8 * 256 + 20, height: 8 * 256 + 20 }, serviceWorkers: "block", deviceScaleFactor: 2 });
+    await ctx.addInitScript(() => localStorage.setItem("gipfelbuch.view", JSON.stringify({ c: [10.2, 47.15], z: 12 })));
+    p = await ctx.newPage();
+    p.on("requestfailed", r => { const ft = (r.failure() || {}).errorText || ""; if (eigen(r.url()) && !/ERR_ABORTED|cancel/i.test(ft)) { fehler++; fehlerText.push("fehlgeschlagen " + ft + " " + r.url()); } });
+    p.on("response", r => { const s = r.status(); if (eigen(r.url()) && (s >= 500 || s === 429 || s === 403)) { fehler++; fehlerText.push(s + " " + r.url()); } });
+    p.on("pageerror", e => { fehler++; fehlerText.push("Skriptfehler " + e); });
+    await p.route(/^https:\/\/gipfelbuch\.quer-feld-ein\.workers\.dev\/?(index\.html)?(\?.*)?$/, r => r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: HTML }));
+    await p.goto("https://gipfelbuch.quer-feld-ein.workers.dev/", { waitUntil: "domcontentloaded", timeout: 180000 });
+    await p.waitForFunction(() => window.map && map.isStyleLoaded(), null, { timeout: 240000 }); await p.waitForTimeout(3000);
+    break;
+  } catch (e) {
+    try { await br.close(); } catch (e2) {}
+    if (v >= 3) throw e;
+    console.error("Start Versuch " + v + " fehlgeschlagen: " + String(e).slice(0, 200)); await new Promise(r => setTimeout(r, 20000 * v));
+  }
+}
 await p.evaluate(() => {
   const L = map.getStyle().layers; const i = L.findIndex(l => l.id === "slope");
   L.slice(i).forEach(l => map.setLayoutProperty(l.id, "visibility", "none"));
@@ -33,7 +44,7 @@ await p.evaluate(() => {
 });
 fehler = 0; fehlerText.length = 0;
 // Teiler (python) läuft die ganze Zeit mit
-const py = spawn("python3", [path.join(path.dirname(new URL(import.meta.url).pathname), "teilen.py")], { stdio: ["pipe", "pipe", "inherit"] });
+const py = spawn("python3", [path.join(path.dirname(fileURLToPath(import.meta.url)), "teilen.py")], { stdio: ["pipe", "pipe", "inherit"] });
 const rl = readline.createInterface({ input: py.stdout }); const antworten = []; let warte = null;
 rl.on("line", l => { if (warte) { const w = warte; warte = null; w(l); } else antworten.push(l); });
 const frag = (zeile) => new Promise(r => { py.stdin.write(zeile + "\n"); if (antworten.length) r(antworten.shift()); else warte = r; });
