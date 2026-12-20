@@ -10,8 +10,11 @@ const HIER = path.dirname(fileURLToPath(import.meta.url)), REPO = path.resolve(H
 const a = process.argv.slice(2);
 const STAND = a[0]; if (!/^\d{4}-\d{2}-\d{2}-\d{4}$/.test(STAND || "")) { console.error("Stand fehlt (JJJJ-MM-TT-HHMM)"); process.exit(1); }
 const [W, S, E, N] = (a[1] || "5,43.5,16.5,48.5").split(",").map(Number);
-const ZMIN = +(a[2] || 5), ZMAX = +(a[3] || 16), P = +(a[4] || 6);
+const ZMIN = +(a[2] || 5), ZMAX = +(a[3] || 16);
 const DIR = path.join(os.homedir(), "qfe-hintergrund", STAND); fs.mkdirSync(DIR, { recursive: true });
+// 20.12.2026: Anzahl gleichzeitiger Durchläufe kann in <DIR>/durchlaeufe stehen (überschreibt die Angabe im Befehl) – 8 GB Arbeitsspeicher reichen nicht für 6
+const BL = fs.existsSync(path.join(DIR, "block")) ? +fs.readFileSync(path.join(DIR, "block"), "utf8").trim() : 8; // Blockgröße ab Zoom 11 (8 oder 4); fertige 8er-Blöcke zählen auch für 4er
+const P = fs.existsSync(path.join(DIR, "durchlaeufe")) ? +fs.readFileSync(path.join(DIR, "durchlaeufe"), "utf8").trim() : +(a[4] || 6);
 const LOG = path.join(DIR, "lauf.log");
 const log = (...t) => { const s = new Date().toISOString().slice(0, 19) + " " + t.join(" "); console.log(s); fs.appendFileSync(LOG, s + "\n"); };
 // App-Stand einfrieren: alle Stücke mit derselben index.html
@@ -30,7 +33,7 @@ const stuecke = [];
   if (bl.length) stuecke.push({ name: "grob", bloecke: bl, mitte: [10.5, 47] }); }
 if (ZMAX >= 8) for (let X = tx(W, 8); X <= tx(E, 8); X++) for (let Y = ty(N, 8); Y <= ty(S, 8); Y++) {
   const bl = [];
-  for (let z = Math.max(8, ZMIN); z <= ZMAX; z++) { const k = 2 ** (z - 8), b = Math.min(8, k);
+  for (let z = Math.max(8, ZMIN); z <= ZMAX; z++) { const k = 2 ** (z - 8), b = Math.min(BL, k);
     for (let x = X * k; x < (X + 1) * k; x += b) for (let y = Y * k; y < (Y + 1) * k; y += b) if (im(z, x, y, b)) bl.push([z, x, y, b]); }
   if (bl.length) stuecke.push({ name: `${X}_${Y}`, bloecke: bl, mitte: [(X + 0.5) / 256 * 360 - 180, 0] , X, Y });
 }
@@ -41,6 +44,7 @@ const kachelnGesamt = stuecke.reduce((s, t) => s + t.bloecke.reduce((u, b) => u 
 log(`Start ${STAND} (App ${ver}), Gebiet ${W},${S},${E},${N}, Zoom ${ZMIN}-${ZMAX}, ${stuecke.length} Stücke, ${kachelnGesamt} Kacheln, ${P} Durchläufe`);
 // Mac wach halten, solange der Lauf läuft
 spawn("caffeinate", ["-i", "-s", "-w", String(process.pid)], { stdio: "ignore", detached: true }).unref();
+const istFertig = (erl, b) => erl.has(b.join("_")) || (b[3] < 8 && erl.has([b[0], b[1] - b[1] % 8, b[2] - b[2] % 8, 8].join("_")));
 const frei = () => { const o = execFileSync("df", ["-k", os.homedir()]).toString().trim().split("\n").pop().split(/\s+/); return +o[3] / 1048576; };
 const sh = (cmd, args, opt = {}) => execFileSync(cmd, args, { cwd: REPO, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...opt });
 const warte = ms => new Promise(r => setTimeout(r, ms));
@@ -49,7 +53,7 @@ function kinderLaufen(st, sdir, runde) {
   const fertig = path.join(sdir, "fertig.txt"), kach = path.join(sdir, "kacheln"), png = path.join(sdir, "png");
   fs.mkdirSync(kach, { recursive: true }); fs.mkdirSync(png, { recursive: true });
   const erl = new Set(fs.existsSync(fertig) ? fs.readFileSync(fertig, "utf8").split("\n").filter(Boolean) : []);
-  const offen = st.bloecke.filter(b => !erl.has(b.join("_")));
+  const offen = st.bloecke.filter(b => !istFertig(erl, b));
   if (!offen.length) return Promise.resolve(0);
   if (runde > 1) log(`Stück ${st.name} Runde ${runde}: ${offen.length} Blöcke, die vorher nicht fertig wurden`);
   // zusammenhängende Teile je Durchlauf (gemeinsamer Zwischenspeicher im Browser)
@@ -92,7 +96,7 @@ for (const st of stuecke) {
     // bis zu 3 Runden: was beim ersten Mal fehlschlug (z. B. Netz weg), wird nochmal gezeichnet
     for (let runde = 1; runde <= 3; runde++) { const off = await kinderLaufen(st, sdir, runde); if (!off) break; }
     const erl = new Set(fs.readFileSync(path.join(sdir, "fertig.txt"), "utf8").split("\n").filter(Boolean));
-    const fehlt = st.bloecke.filter(b => !erl.has(b.join("_")));
+    const fehlt = st.bloecke.filter(b => !istFertig(erl, b));
     if (fehlt.length) { log(`Stück ${st.name}: ${fehlt.length} Blöcke nach 3 Runden nicht fertig – Stück wird NICHT hochgeladen, Neustart versucht es wieder`); continue; }
     packen(sdir, datei); fs.rmSync(path.join(sdir, "kacheln"), { recursive: true, force: true });
     kachelnDiesmal += n; const s = (Date.now() - t0) / 1000;
