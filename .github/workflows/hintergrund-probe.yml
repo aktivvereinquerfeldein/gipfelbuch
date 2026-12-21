@@ -1,0 +1,56 @@
+# Probe: Wie schnell rechnet ein GitHub-Rechner (ohne Grafikchip) den vorberechneten Kartenhintergrund, und sieht das Ergebnis
+# gleich aus wie vom Mac? Rechnet Blöcke aus dem Stück 135_89 (am Mac schon fertig) mit 1, 2 und 4 Durchläufen gleichzeitig
+# und vergleicht Kacheln mit den Mac-Kacheln bei Cloudflare. Lädt nichts nach R2 hoch.
+name: Hintergrund Probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      bloecke:
+        description: "Blöcke (je 16 Kacheln) pro Durchlauf"
+        default: "8"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        durchlaeufe: [1, 2, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Werkzeuge
+        run: |
+          cd werkzeuge && npm ci && npx playwright install --with-deps chromium
+          pip install pillow
+          nproc; free -g
+      - name: Rechnen
+        env:
+          HG_SW: "1"
+        run: |
+          mkdir -p /tmp/hg/kacheln /tmp/hg/png
+          python3 karte/hintergrund/probe.py liste /tmp/hg/liste ${{ matrix.durchlaeufe }} ${{ inputs.bloecke }}
+          start=$(date +%s)
+          for i in $(seq 0 $(( ${{ matrix.durchlaeufe }} - 1 ))); do
+            HG_WARTE=$((i*5)) node karte/hintergrund/kind.mjs index.html /tmp/hg/liste$i.json /tmp/hg/fertig.txt /tmp/hg/kacheln /tmp/hg/png > /tmp/hg/kind$i.txt 2>&1 &
+          done
+          wait
+          ende=$(date +%s)
+          cat /tmp/hg/kind*.txt
+          n=$(awk -F_ '{s+=$4*$4} END {print s+0}' /tmp/hg/fertig.txt)
+          echo "ERGEBNIS: ${{ matrix.durchlaeufe }} Durchläufe, $n Kacheln in $((ende-start)) s (inkl. Start)" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ -f /tmp/hg/fehler.txt ] && { echo "Fehler:"; cat /tmp/hg/fehler.txt; } | tee -a "$GITHUB_STEP_SUMMARY" || true
+      - name: Vergleich mit Mac
+        run: python3 karte/hintergrund/probe.py vergleich /tmp/hg/kacheln | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kacheln-${{ matrix.durchlaeufe }}
+          path: /tmp/hg/kacheln
+          retention-days: 3
