@@ -28,7 +28,10 @@ jobs:
           node-version: 22
       - name: Werkzeuge
         run: |
-          cd werkzeuge && npm ci && npx playwright install --with-deps chromium
+          cd werkzeuge
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          cd ..
           pip install pillow
           nproc; free -g
       - name: Rechnen
