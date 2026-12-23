@@ -5,7 +5,7 @@
 // Stücke: "grob" (Zoom 5–7) und je eine Zoom-8-Kachel (Zoom 8–16). Jedes fertige Stück wird zu <stueck>.pmtiles gepackt,
 // als Release-Datei (hg-roh) hochgeladen; der Ablauf „Hintergrund hochladen“ legt es in R2 ab (karte/hg/<stand>/) und löscht
 // die Release-Datei. Erst dann wird die Datei am Mac gelöscht.
-import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { fileURLToPath } from "node:url"; import { spawn, execFileSync } from "node:child_process";
+import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { fileURLToPath } from "node:url"; import { spawn, execFileSync } from "node:child_process"; import { hochladenStueck } from "./hochladen.mjs";
 const HIER = path.dirname(fileURLToPath(import.meta.url)), REPO = path.resolve(HIER, "../..");
 const a = process.argv.slice(2);
 const STAND = a[0]; if (!/^\d{4}-\d{2}-\d{2}-\d{4}$/.test(STAND || "")) { console.error("Stand fehlt (JJJJ-MM-TT-HHMM)"); process.exit(1); }
@@ -67,22 +67,7 @@ function kinderLaufen(st, sdir, runde) {
   }))).then(() => offen.length);
 }
 function packen(sdir, ziel) { sh("python3", [path.join(HIER, "packen.py"), path.join(sdir, "kacheln"), ziel]); }
-function releaseDa() { try { sh("gh", ["release", "view", "hg-roh"]); } catch (e) { sh("gh", ["release", "create", "hg-roh", "--prerelease", "--title", "Kartenhintergrund Zwischenablage", "--notes", "Nur Zwischenablage für den Ablauf Hintergrund hochladen. Dateien werden nach dem Hochladen nach R2 gelöscht."]); } }
-const assetDa = (name) => { try { return JSON.parse(sh("gh", ["release", "view", "hg-roh", "--json", "assets"])).assets.some(x => x.name === name); } catch (e) { return true; } };
 const hochladen = []; // laufende Hochladungen (Promises)
-async function hochladenStueck(st, sdir, datei) {
-  for (let v = 1; v <= 5; v++) {
-    try {
-      releaseDa();
-      sh("gh", ["release", "upload", "hg-roh", datei, "--clobber"], { timeout: 3600000 });
-      sh("gh", ["workflow", "run", "hintergrund-hochladen.yml", "-f", `stand=${STAND}`, "-f", `teil=${st.name}`]);
-      for (let i = 0; i < 90 && assetDa(path.basename(datei)); i++) await warte(60000);
-      if (!assetDa(path.basename(datei))) { fs.rmSync(datei); fs.writeFileSync(path.join(sdir, "hochgeladen"), new Date().toISOString()); log(`Stück ${st.name} in R2`); return true; }
-      log(`Stück ${st.name}: Ablauf hat die Datei nach 90 min nicht übernommen (Versuch ${v})`);
-    } catch (e) { log(`Stück ${st.name} Hochladen Versuch ${v} Fehler: ${String(e.stderr || e).slice(0, 300)}`); await warte(120000 * v); }
-  }
-  log(`Stück ${st.name} NICHT hochgeladen – Datei bleibt in ${datei}`); return false;
-}
 let fertigeKacheln = 0; const t0 = Date.now(); let kachelnDiesmal = 0;
 for (const st of stuecke) {
   const sdir = path.join(DIR, st.name); fs.mkdirSync(sdir, { recursive: true });
@@ -103,7 +88,7 @@ for (const st of stuecke) {
     log(`Stück ${st.name} gepackt (${(fs.statSync(datei).size / 1e6).toFixed(0)} MB, ${Math.round((Date.now() - ts) / 1000)} s); Tempo ${(s / kachelnDiesmal).toFixed(3)} s/Kachel`);
   }
   while (hochladen.length >= 2) await Promise.race(hochladen);
-  const pr = hochladenStueck(st, sdir, datei).finally(() => hochladen.splice(hochladen.indexOf(pr), 1)); hochladen.push(pr);
+  const pr = hochladenStueck({ stand: STAND, name: st.name, sdir, datei, log }).finally(() => hochladen.splice(hochladen.indexOf(pr), 1)); hochladen.push(pr);
   fertigeKacheln += n; const s = (Date.now() - t0) / 1000;
   status({ stueck: st.name, fertigeKacheln, kachelnGesamt, prozent: +(100 * fertigeKacheln / kachelnGesamt).toFixed(1), restStunden: kachelnDiesmal ? +((kachelnGesamt - fertigeKacheln) * s / kachelnDiesmal / 3600).toFixed(1) : null });
 }
