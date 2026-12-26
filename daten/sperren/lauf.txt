@@ -1,2 +1,2 @@
-Modus: taeglich (2026-12-25)
+Modus: taeglich (2026-12-26)
 Datenbank-Fehler: 402 b'{"message":"Service for this project is restricted due to the following violations: exceed_db_size_quota. The project owner must upgrade their plan or remove spend caps to restore service."}'
