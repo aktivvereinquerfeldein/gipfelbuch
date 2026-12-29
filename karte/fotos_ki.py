@@ -201,6 +201,10 @@ class Ziele:
 API = "https://commons.wikimedia.org/w/api.php"
 IIFILT = "Artist|LicenseShortName|DateTimeOriginal|ObjectName"
 
+# 29.12.2026: Serienbilder von Auto-/Helmkameras (Mapillary-Übernahmen auf Commons, mehrere je Sekunde) nicht aufnehmen –
+# über 400.000 Stück hatten die Datenbank über die Gratisgrenze gebracht
+SERIE = re.compile(r"^(File:)?Mapillary[ _]\(", re.I)
+
 def commons_info(pageids=None, titles=None):
     out = {}
     lst = pageids or titles or []   # leere Liste (z. B. nur Mitglieder-Fotos) = nichts abfragen
@@ -213,6 +217,7 @@ def commons_info(pageids=None, titles=None):
         for p in (j.get("query", {}).get("pages", {}) or {}).values():
             ii = (p.get("imageinfo") or [None])[0]
             if not ii or not re.search(r"jpeg|png|webp", ii.get("mime", "")) or "pageid" not in p: continue
+            if SERIE.match(p.get("title", "")): continue
             md = ii.get("extmetadata", {})
             c = (p.get("coordinates") or [{}])[0]
             dt = strip(md.get("DateTimeOriginal", {}).get("value"))
@@ -235,7 +240,7 @@ def commons_region(W, S, E, N, tiefe=0):
         out = []
         for b in ((W, S, mx, my), (mx, S, E, my), (W, my, mx, N), (mx, my, E, N)): out += commons_region(*b, tiefe + 1)
         return out
-    return [x["pageid"] for x in r]
+    return [x["pageid"] for x in r if not SERIE.match(x.get("title", ""))]
 
 def wiki_bilder(ziele):
     """Titelbilder der Gipfel/Hütten (Wikidata P18 und Wikipedia-Artikel) – das ist meist der Berg selbst"""
