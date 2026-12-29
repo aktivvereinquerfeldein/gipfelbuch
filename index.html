@@ -819,7 +819,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2172</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2173</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -4167,8 +4167,10 @@ function kiZiel(c,art){ const fld=ZIEL_FLD[art]; if(!fld) return Promise.resolve
 async function kiIds(ids){ ids=[...new Set(ids)].filter(Boolean); if(!sb||kiFehlt||!ids.length) return []; const out=[];
   for(let i=0;i<ids.length;i+=80){ try{ const {data}=await sb.from("gb_fotos").select(KI_SEL).in("id",ids.slice(i,i+80)); out.push(...(data||[])); }catch(e){} } return out; }
 const monAus=d=>{ const m=String(d||"").match(/(?:19|20)\d\d[-:\/.](\d\d)/); return m&&+m[1]>=1&&+m[1]<=12?+m[1]:null; };
+// v2173: Seite des Fotos (Urheber/Lizenz) steht nicht mehr in der Tabelle, sie ergibt sich aus der Kennung (c… Commons, p… Panoramax)
+const kiLink=r=>r.link||(/^c\d+$/.test(r.id||"")?"https://commons.wikimedia.org/?curid="+r.id.slice(1):r.quelle==="panoramax"?"https://api.panoramax.xyz/#focus=pic&pic="+r.id.slice(1):"");
 function kiPh(r){ const weg=KI_WEG.has(r.klasse), mg=r.quelle==="mitglied";
-  return {id:r.id, src:r.src, big:r.big||r.src, lat:r.lat, lng:r.lng, title:r.titel||(mg?"Foto eines Mitglieds":""), author:r.autor||"", license:r.lizenz||"", date:r.datum||"", link:r.link||"",
+  return {id:r.id, src:r.src, big:r.big||r.src, lat:r.lat, lng:r.lng, title:r.titel||(mg?"Foto eines Mitglieds":""), author:r.autor||"", license:r.lizenz||"", date:r.datum||"", link:kiLink(r),
     source:r.quelle==="commons"?"Commons":r.quelle==="panoramax"?"Panoramax":"", tv:r.quelle==="panoramax"||(mg&&weg), gb:mg, ki:r, mon:r.monat||null}; }
 // KI-Ergebnis an Fotos aus den Live-Quellen hängen (über die ID oder den Dateinamen bei Wikipedia-Bildern)
 function kiAttach(list,rows){ const byId=new Map(), byF=new Map(); rows.forEach(r=>{ byId.set(r.id,r); if(r.datei) byF.set(r.datei,r); });

@@ -530,6 +530,14 @@ def zuordnen(k, z):
 FELDER = ("id", "quelle", "lat", "lng", "datum", "monat", "klasse", "ok", "werte", "gipfel_osm", "gipfel_name", "huette_osm", "huette_name",
           "weg_m", "titel", "src", "big", "autor", "lizenz", "link", "region", "oeffentlich", "datei")
 
+def schlank(row):
+    """Platz sparen (Gratisgrenze der Datenbank 500 MB): kein Werbe-Anhang an Bildadressen, big nur wenn anders als src, link ergibt sich in der App aus der id (kiLink)"""
+    for f in ("src", "big"):
+        if row.get(f): row[f] = row[f].split("?utm_source=")[0]
+    if row.get("big") == row.get("src"): row["big"] = None
+    if row.get("quelle") in ("commons", "panoramax"): row["link"] = None
+    return row
+
 def pruefen(region, zpath, kpath, bericht):
     from fotos_klassen import Pruefer
     z = Ziele(zpath)
@@ -552,7 +560,7 @@ def pruefen(region, zpath, kpath, bericht):
             zuordnen(k, z)
             stat[k["klasse"]] = stat.get(k["klasse"], 0) + 1
             row = {f: k.get(f) for f in FELDER}; row["geprueft"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())   # Zeitpunkt der Prüfung (wurde bisher beim Neuprüfen nicht aktualisiert)
-            rows.append(row)
+            rows.append(schlank(row))
             fertig.append(k)
         if db and rows:
             try:
