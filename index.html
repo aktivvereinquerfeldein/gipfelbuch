@@ -819,7 +819,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2173</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2174</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -1551,10 +1551,10 @@ function gbLayers(){
     // Fertige Reliefbilder (v1996, Stufe 3): 256-px-Bilder Zoom 12–15 = Kartenzoom 11–14, ersetzen dort das live gerechnete Relief „hill“
     {id:"bf-reliefw",type:"raster",source:"reliefw",paint:{"raster-opacity":1,"raster-opacity-transition":{duration:500,delay:0},"raster-fade-duration":400,"raster-resampling":"linear"}},
     {id:"bf-relief",type:"raster",source:"relief",minzoom:10.5,paint:{"raster-opacity":1,"raster-fade-duration":400}},
-    {id:"bf-relief-x",type:"raster",source:"relief",minzoom:10.75,paint:{"raster-opacity":["interpolate",["linear"],["zoom"],10.5,0,11,0],"raster-fade-duration":150}},
+    {id:"bf-relief-x",type:"raster",source:"relief",minzoom:10.75,paint:{"raster-opacity":["interpolate",["linear"],["zoom"],10.5,0,11,0],"raster-fade-duration":400 /* v2174: gleich lang wie die Ebene darunter – bei verschiedenen Zeiten blieb das Relief halb eingeblendet stehen */}},
     // Reliefbilder aus dem 1-m-Laserscan-Modell des BEV (v1997): 512-px-Bilder, Zoom 12–15; dort liefert „relief“ nichts (Server)
     {id:"bf-relief1m",type:"raster",source:"relief1m",minzoom:10.5,paint:{"raster-opacity":1,"raster-fade-duration":400}},
-    {id:"bf-relief1m-x",type:"raster",source:"relief1m",minzoom:10.5,paint:{"raster-opacity":["interpolate",["linear"],["zoom"],10.5,0,11,0],"raster-fade-duration":150}},
+    {id:"bf-relief1m-x",type:"raster",source:"relief1m",minzoom:10.5,paint:{"raster-opacity":["interpolate",["linear"],["zoom"],10.5,0,11,0],"raster-fade-duration":400 /* v2174: gleich lang wie die Ebene darunter – bei verschiedenen Zeiten blieb das Relief halb eingeblendet stehen */}},
     // v2022: Wald beim Reinzoomen gleich dunkel halten (ab 11 fallen die Reliefbilder weit weg, dadurch wurde der Wald heller)
     {id:"bf-wood-ueber",type:"fill",source:"ofm","source-layer":"landcover",minzoom:10.3,filter:cls("wood"),paint:{"fill-color":["interpolate",["linear"],["zoom"],10.45,"#5e7f4a",10.6,"#8dab7a",11.1,"#8dab7a",11.4,"#7a9866",12,"#7f9d6c",12.2,"#7f9d6c",12.6,"#5e7f4a"],"fill-opacity":["interpolate",["linear"],["zoom"],10.35,0,10.5,.09,10.65,.17,10.8,.23,11.15,.33,11.25,.35,12.5,.2]}}, // v2144: bei 10,8–12,5 hellerer Ausgleich – die Kantenverstärkung (v2142) machte den Wald dort dunkler (Marcel: „das grün ist dünkler geworden dort wo die forstwege kommen bis dort wo die seen kommen“), gemessen wieder wie v2141 (±4) // v2033: beginnt schon bei 10,6 zusammen mit dem Schatten – vorher erst ab 11, der Wald auf der Sonnenseite wurde bei 10,8–11,2 kurz blass (heller Schatten-Glanz ohne Ausgleich)
     {id:"slope",type:"raster",source:"slope",minzoom:11,layout:{visibility:"none"},paint:{"raster-opacity":.75}},
@@ -1869,6 +1869,25 @@ function lcfOrdnen(L){ const ist=l=>l.type==="fill"&&(l.source==="lcf"||l["sourc
 style.layers=quellenOrdnen(lcfOrdnen(style.layers));
 function quellenOrdnenLive(){ try{ const soll=quellenOrdnen(map.getStyle().layers); for(let i=soll.length-2;i>=0;i--) if(QO_LAUF(soll[i])) map.moveLayer(soll[i].id,soll[i+1].id); }catch(e){} } // nach nachträglich eingefügten Wege-Ebenen
 const lastView=(()=>{ try{ return JSON.parse(localStorage.getItem("gipfelbuch.view")||"null"); }catch(e){ return null; } })();
+/* ================= Fertig gerechneter Kartenhintergrund (v2174) =================
+   Im Alpenraum liegt der ganze Hintergrund (Flächen, Schatten, alle Reliefebenen) als ein fertiges Bild je Kachel bereit (Ablauf karte/hintergrund, Farben wie v2172).
+   Liegt der Ausschnitt ganz im Gebiet, zeigt die Karte nur dieses Bild, die Einzelebenen darunter sind aus und laden nichts. Außerhalb, ab Zoom 15,4,
+   bei „Relief aus“ und bei anderen Grundkarten arbeiten die Einzelebenen wie bisher. Gewechselt wird erst, wenn das jeweils andere Bild fertig geladen ist.
+   Abschalten zum Vergleichen: ?nohg */
+const HG_STAND="2026-12-18-1522", HG_GEBIET=[5,43.5,16.5,48.5], HG_AN=!WELT&&!/[?&]nohg\b/.test(location.search);
+/* Weicher Übergang: je Stufe gibt es nur ein Bild, die Helligkeit sprang deshalb bei Zoom 9,5/10,5/11,5. Zwischen Zoom 9 und 12 wird das Bild der nächsten Stufe über dem jetzigen langsam eingeblendet. */
+const HG_STUFEN=[10,11,12,13];
+const HG_LIVE=new Set(), HG_SOLL=new Map(); let HG_ZU=false, HG_AUS=false, HG_FEHLER=0;
+const hgDrin=(w,s,e,n,z)=>z>=4.5&&z<=(HG_ZU?15.4:15.2)&&w>=HG_GEBIET[0]&&s>=HG_GEBIET[1]&&e<=HG_GEBIET[2]&&n<=HG_GEBIET[3];
+if(HG_AN){ const i=style.layers.findIndex(l=>l.id==="slope");
+  style.sources.hg={type:"raster",tiles:[GB_ORIGIN+"/karte/hg/{z}/{x}/{y}.webp?v="+HG_STAND],tileSize:256,minzoom:5,maxzoom:16,bounds:HG_GEBIET,
+    attribution:[...new Set(["dem","land","reliefw","relief1m"].map(k=>style.sources[k]?.attribution).filter(Boolean))].join(" | ")};
+  style.layers.slice(0,i).forEach(l=>{ if(l.id==="bf-bg"||l.id==="base") return; HG_LIVE.add(l.id); HG_SOLL.set(l.id,l.layout?.visibility||"visible"); });
+  style.layers.splice(i,0,{id:"hg-bild",type:"raster",source:"hg",minzoom:4,paint:{"raster-opacity":1,"raster-opacity-transition":{duration:300,delay:0},"raster-fade-duration":150}},
+    ...HG_STUFEN.map((k,n)=>({id:"hg-s"+k,type:"raster",source:"hg"+k,minzoom:n?k-1.8:8.9,maxzoom:k===13?12.05:k,paint:{"raster-opacity":n?["interpolate",["linear"],["zoom"],k-1.75,0,k-1.1,1]:1,"raster-fade-duration":150}})));
+  for(const k of HG_STUFEN) style.sources["hg"+k]={...style.sources.hg,tileSize:128,minzoom:k,maxzoom:k}; // halbe Größe: die nächste Stufe steht damit schon vor dem Wechsel bereit
+  const z=lastView?.z??12, c=lastView?.c||[9.76,47.17], k=360/(512*2**z), dx=innerWidth/2*k, dy=innerHeight/2*k*Math.cos(c[1]*Math.PI/180);
+  if(hgDrin(c[0]-dx,c[1]-dy,c[0]+dx,c[1]+dy,z)){ HG_ZU=true; style.layers.forEach(l=>{ if(HG_LIVE.has(l.id)) l.layout={...l.layout,visibility:"none"}; }); } }
 try{ maplibregl.setWorkerCount(2); }catch(e){} // v2142: zwei Hintergrund-Threads zum Aufbereiten der Kartenkacheln (vorher einer) – Grundkarte nach Sprung/Schwenk gemessen ca. 10 % früher da
 const map = new maplibregl.Map({ container:"map", style, center:lastView?.c||[9.76,47.17], zoom:lastView?.z??12, maxZoom:18, maxPitch:75, attributionControl:{compact:true}, maxTileCacheSize:1500, refreshExpiredTiles:false, fadeDuration:150, pixelRatio:Math.min(2,devicePixelRatio||1) }); // v2027: höchstens doppelte Pixeldichte (iPhone hat dreifache: 44 % weniger Pixel je Bild, Zoomen flüssiger)
 // v2057: Handy – Infofenster (Gipfel, Hütte, Ort …) immer ganz sichtbar: freien Platz suchen und die Karte so weit verschieben,
@@ -2058,6 +2077,23 @@ function ovlPruefen(src){ const leer=!!OVL_LEER.get(src);
     const v=leer?"none":OVL_SOLL.get(l.id); if((ovlGetLayout(l.id,"visibility")||"visible")!==v) ovlSetLayout(l.id,"visibility",v); } }
 map.setLayoutProperty=(id,k,v,...a)=>{ const l=k==="visibility"&&map.getLayer(id); if(l&&OVL_Q.has(l.source)&&(l.type==="line"||l.type==="fill")){ OVL_SOLL.set(id,v||"visible"); return ovlSetLayout(id,k,OVL_LEER.get(l.source)?"none":v,...a); } return ovlSetLayout(id,k,v,...a); };
 map.getLayoutProperty=(id,k)=>k==="visibility"&&OVL_SOLL.has(id)?OVL_SOLL.get(id):ovlGetLayout(id,k);
+// v2174: gewünschte Sichtbarkeit der Einzelebenen merken; solange das fertige Bild trägt, bleiben sie aus
+const hgSetze=map.setLayoutProperty.bind(map), hgLies=map.getLayoutProperty.bind(map);
+map.setLayoutProperty=(id,k,v,...a)=>{ if(k==="visibility"&&HG_LIVE.has(id)){ HG_SOLL.set(id,v||"visible"); if(id==="bf-landuse") setTimeout(hgPruefen,0); if(HG_ZU) return map; } return hgSetze(id,k,v,...a); };
+map.getLayoutProperty=(id,k)=>k==="visibility"&&HG_LIVE.has(id)?HG_SOLL.get(id):hgLies(id,k);
+function hgEinzeln(zu){ if(zu===HG_ZU) return; HG_ZU=zu; for(const id of HG_LIVE){ if(!map.getLayer(id)) continue; const v=zu?"none":HG_SOLL.get(id); if((hgLies(id,"visibility")||"visible")!==v) hgSetze(id,"visibility",v); } }
+function hgPruefen(){
+  if(!HG_AN) return; try{ if(!map.getLayer("hg-bild")) return;
+    const an=!HG_AUS&&HG_SOLL.get("bf-landuse")!=="none"&&($("#l-hill")?$("#l-hill").checked:true), z=map.getZoom(), b=map.getBounds();
+    if((hgLies("hg-bild","visibility")||"visible")!==(an?"visible":"none")) ["hg-bild",...HG_STUFEN.map(k=>"hg-s"+k)].forEach(i=>hgSetze(i,"visibility",an?"visible":"none"));
+    let deck=1;
+    if(an&&hgDrin(b.getWest(),b.getSouth(),b.getEast(),b.getNorth(),z)){ if(!HG_ZU&&!map.isMoving()&&map.isSourceLoaded("hg")) hgEinzeln(true); }
+    else { hgEinzeln(false); // ganz nah: erst wenn die Einzelebenen fertig sind, geht das fertige Bild weg
+      if(z>15.5) deck=map.getPaintProperty("hg-bild","raster-opacity")===0||(!map.isMoving()&&["ofm","dem","relief1m","relief"].every(q=>!map.getSource(q)||map.isSourceLoaded(q)))?0:1; }
+    if(map.getPaintProperty("hg-bild","raster-opacity")!==deck) map.setPaintProperty("hg-bild","raster-opacity",deck);
+  }catch(e){} }
+if(HG_AN){ map.on("move",()=>{ if(HG_ZU||map.getZoom()<=15.5) hgPruefen(); }); map.on("moveend",hgPruefen); map.on("idle",hgPruefen); map.on("load",()=>$("#l-hill")?.addEventListener("change",hgPruefen));
+  map.on("error",e=>{ if(e?.sourceId!=="hg"||HG_AUS||++HG_FEHLER<4) return; HG_AUS=true; hgPruefen(); setTimeout(()=>{ HG_AUS=false; HG_FEHLER=0; hgPruefen(); },60000); }); } // Server gestört: Einzelebenen übernehmen, nach 1 min neuer Versuch
 { const sd=maplibregl.GeoJSONSource.prototype.setData;
   maplibregl.GeoJSONSource.prototype.setData=function(d,...a){ const r=sd.call(this,d,...a);
     try{ if(this.map===map&&OVL_Q.has(this.id)){ const leer=!!d&&typeof d==="object"&&d.type==="FeatureCollection"&&Array.isArray(d.features)&&d.features.length===0;
@@ -2196,11 +2232,11 @@ const VORGELADEN=new Set(); let vorTimer=0, vorAbbruch=null; /* v2159: nur in Ru
 function vorladen(){ if(!VOR_AN) return; const z=map.getZoom(), b=map.getBounds(), dw=(b.getEast()-b.getWest())*1.3, dh=(b.getNorth()-b.getSouth())*1.3, cx=(b.getEast()+b.getWest())/2, cy=(b.getNorth()+b.getSouth())/2;
   const W=b.getWest()-dw, E=b.getEast()+dw, S=Math.max(-85,b.getSouth()-dh), N=Math.min(85,b.getNorth()+dh);
   const urls=[];
-  for(const [id,ts,zmin,zmax,rund,l] of [["relief1m",256,12,16,true,"bf-relief1m"],["reliefw",128,0,12,true,"bf-reliefw"],["dem",256,0,12,false,"hill"],["ofm",512,0,14,false,""],["wege",512,10,14,false,""]]){
+  for(const [id,ts,zmin,zmax,rund,l] of [["relief1m",256,12,16,true,"bf-relief1m"],["hg",256,5,16,true,"hg-bild"],["reliefw",128,0,12,true,"bf-reliefw"],["dem",256,0,12,false,"hill"],["ofm",512,0,14,false,""],["wege",512,10,14,false,""]]){
     const q=map.getSource(id);
-    if(!q||!q.tiles||(l&&(!map.getLayer(l)||map.getLayoutProperty(l,"visibility")==="none"))) continue;
+    if(!q||!q.tiles||(l&&(!map.getLayer(l)||map.getLayoutProperty(l,"visibility")==="none"||(HG_ZU&&HG_LIVE.has(l))))) continue;
     const zr=z+Math.log2(512/ts); if(zr<zmin-1) continue; const tz0=Math.max(zmin,Math.min(zmax,rund?Math.round(zr):Math.floor(zr)));
-    for(const tz of (tz0>zmin?[tz0,tz0-1]:[tz0])){   // dazu die gröbere Stufe – die zeigt die Karte als Ersatz, solange die feine lädt
+    for(const tz of [...(id==="hg"&&z>9.1&&z<12&&z%1>.1&&z%1<.5?[tz0+1]:[]),...(tz0>zmin?[tz0,tz0-1]:[tz0])]){   // dazu die gröbere Stufe – die zeigt die Karte als Ersatz, solange die feine lädt
     const bb=q.bounds; const w=Math.max(W,bb?bb[0]:-180), e=Math.min(E,bb?bb[2]:180), so=Math.max(S,bb?bb[1]:-85), no=Math.min(N,bb?bb[3]:85); if(w>=e||so>=no) continue;
     const n=2**tz, tx=l=>Math.floor((l+180)/360*n), ty=a=>Math.floor((1-Math.asinh(Math.tan(a*Math.PI/180))/Math.PI)/2*n);
     const t=q.tiles[0].replace(/^r1m:\/\//,"");   // v2160: Vorladen holt die Serverkachel (Ersatz entsteht erst beim Zeichnen)
@@ -6162,6 +6198,7 @@ const TH={map:null,el:null,ready:null,key:"",q:[],busy:false,mem:new Map()};
 function thStyleKey(){ return ($('input[name="base"]:checked')?.value||"gb")+($("#l-hill")?.checked?"h":"")+($("#l-contour")?.checked?"c":""); }
 function thStyle(){ const st=map.getStyle(); const keep=new Set(["ofm","base","dem","contours"]); const sources={}; keep.forEach(k=>{ if(st.sources[k]) sources[k]=st.sources[k]; });
   const layers=st.layers.filter(l=>l.type==="background"||(keep.has(l.source)&&!(l.type==="symbol"&&(l.layout?.["icon-image"]||!/^bf-(place|town|village)/.test(l.id)))));
+  layers.forEach(l=>{ if(HG_LIVE.has(l.id)) l.layout={...l.layout,visibility:HG_SOLL.get(l.id)}; }); // v2174: Vorschau zeichnet mit den Einzelebenen
   return {version:8,glyphs:st.glyphs,sources,layers}; }
 function thEnsure(){ const key=thStyleKey();
   if(TH.map&&TH.key===key) return TH.ready;
