@@ -728,6 +728,11 @@ body.pcol .ptab{display:none}
   .panel{top:calc(env(safe-area-inset-top,0px) + 58px)}
   body:not(.pcol) .mode{display:none}
   body.pcol .panel{box-shadow:none;transform:translateY(calc(100% + 120px))}
+  /* v2177: Zwischenstufe – Planer steht unten, nur Kopfzeile, Reiter und Aktivität/Tempo/Weg sichtbar (--pz = sichtbare Höhe) */
+  body.phalb:not(.pcol) .panel{transform:translateY(calc(100% - var(--pz,212px)))}
+  body.phalb:not(.pcol) .panel>*{touch-action:none}
+  body.phalb:not(.pcol) .panel>.body{overflow:hidden}
+  body.phalb:not(.pcol) .zoomhint,body.phalb:not(.pcol) .toast{bottom:calc(var(--pz,212px) + 14px)}
 }
 /* v1988: App-Fläche immer so hoch wie der sichtbare Bildschirm (iPhone: Karte reicht bis ganz unten, eingeklappter Planer ragt nicht herein) */
 /* v1991: App-Fläche so hoch wie der echte Bildschirm. Manche iPhones melden in der Home-Bildschirm-App eine zu kleine Fensterhöhe (hier 762 statt 812 px);
@@ -819,7 +824,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2176</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2177</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -4000,7 +4005,7 @@ function drawRoute(){
   map.getSource("route")?.setData(fc(feats));
   if(S.fixed && S.track.length){ fitTrack(); }
 }
-function fitTrack(){ if(S.track.length<2) return; const b=new maplibregl.LngLatBounds(); S.track.forEach(p=>b.extend([p.lng,p.lat])); const mobile=innerWidth<=760; map.fitBounds(b,{padding:mobile?{top:70,bottom:40,left:30,right:30}:{top:70,bottom:50,left:430,right:60},duration:700,maxZoom:15}); }
+function fitTrack(){ if(S.track.length<2) return; const b=new maplibregl.LngLatBounds(); S.track.forEach(p=>b.extend([p.lng,p.lat])); const mobile=innerWidth<=760; map.fitBounds(b,{padding:mobile?{top:70,bottom:document.body.classList.contains("phalb")?40+(parseInt(document.documentElement.style.getPropertyValue("--pz"))||212):40,left:30,right:30}:{top:70,bottom:50,left:430,right:60},duration:700,maxZoom:15}); }
 function renderStats(){
   const has=S.track.length>1; $("#statsec").hidden=!has; $("#waysec").hidden=!has;
   if(!has){ try{ updMini(); }catch(e){} $("#photosec").hidden=true; $("#coursesec").hidden=true; map.getSource("photos")?.setData(fc([])); return; }
@@ -4373,7 +4378,7 @@ let xMarker=null;
 async function explore(c,known){
   switchTab("explore");
   xMarkerNeu(c);
-  $("#exEmpty").hidden=true; $("#exPlace").hidden=false; $("#exMon").hidden=true; $("#exPlace").innerHTML=`<div class="t">Suche …</div>`; if(document.body.classList.contains("pcol")) setPanel(true); setTimeout(()=>$("#exPlace").scrollIntoView({behavior:"smooth",block:"start"}),60); $("#exPhotos").innerHTML=""; $("#exNote").textContent="";
+  $("#exEmpty").hidden=true; $("#exPlace").hidden=false; $("#exMon").hidden=true; $("#exPlace").innerHTML=`<div class="t">Suche …</div>`; if(planerZu()) setPanel(true); setTimeout(()=>$("#exPlace").scrollIntoView({behavior:"smooth",block:"start"}),60); $("#exPhotos").innerHTML=""; $("#exNote").textContent="";
   busy(true,"Ort und Fotos suchen …");
   let place=known||null, center=c;
   if(!place){ try{ place=await findPlace(c); }catch(e){} }
@@ -4814,7 +4819,7 @@ $$("#exTabs button").forEach(b=>b.onclick=()=>setExTab(b.dataset.x));
 // --- Ausgangspunkt (gemeinsam für Vorschläge und Suche)
 // v2092 (Marcel 16.11.2026): ohne gewählten Ausgangspunkt wird nichts gesucht – Hinweis statt Suche
 function nbOhneStart(){ if(NB.src) return false; toast("Bitte zuerst oben einen Ausgangspunkt auswählen (Standort, Ort / Gipfel, Punkt auf Karte oder Kartenausschnitt).",5000);
-  const b=$("#nbSrc"); if(b){ if(document.body.classList.contains("pcol")&&typeof setPanel==="function") setPanel(true); b.scrollIntoView({behavior:"smooth",block:"center"}); b.classList.add("nbblink"); setTimeout(()=>b.classList.remove("nbblink"),1800); } return true; }
+  const b=$("#nbSrc"); if(b){ if(typeof setPanel==="function"&&planerZu()) setPanel(true); b.scrollIntoView({behavior:"smooth",block:"center"}); b.classList.add("nbblink"); setTimeout(()=>b.classList.remove("nbblink"),1800); } return true; }
 function nbOrigin(sugg){ if(nbOhneStart()) return null;
   if(NB.src==="place"){ if(!NB.place){ toast("Zuerst einen Ort, Gipfel oder ein Tal suchen und antippen."); $("#nbQ").focus(); return null; } const A=NB.place.area; return {c:{lng:NB.place.lng,lat:NB.place.lat},label:A?("dem "+A.kind+" "+NB.place.name):NB.place.name,name:NB.place.name,area:A||null,typ:A?null:(NB.place.typ||null),ele:NB.place.ele??null}; }
   if(NB.src==="me"&&NB.me) return {c:{lng:NB.me.lng,lat:NB.me.lat},label:NB.approx?"deinem ungefähren Standort":"deinem Standort",name:"Mein Standort"};
@@ -5465,7 +5470,7 @@ function sgLinePopup(i){ const r=SG.shown[i]; if(!r) return; closeAllPops(); con
   card.before(w); const el=document.createElement("div"); w.prepend(el);
   const sicht=()=>{ if(!w.isConnected) return; w.scrollIntoView({behavior:"smooth",block:"start"}); }; // v2089: Fotos oben, der Vorschlag mit Namen direkt darunter – ohne Scrollen sichtbar
   popPhotos(el,{lng:r.t.lng,lat:r.t.lat},r.t.name,T.l,null).then(()=>{ if(!w.querySelector(".pcar")){ w.remove(); card.scrollIntoView({behavior:"smooth",block:"nearest"}); } else sicht(); }).catch(()=>{});
-  if(innerWidth<=760&&document.body.classList.contains("pcol")&&typeof setPanel==="function") setPanel(true);
+  if(innerWidth<=760&&typeof setPanel==="function"&&planerZu()) setPanel(true);
   setTimeout(sicht,80); }
 function sgSubLine(r){ const k=r.loop?1:SG.rund?2:1;
   const bk=r.b?(SG.rund?r.bike.h:r.bike.h*sgAnteil("emtb",r.bike.km,r.bike.up)):0, hk=r.b?(SG.rund?r.hike.h:r.hike.h*sgAnteil("bergsteigen",r.hike.km,r.hike.up)):0;
@@ -7059,7 +7064,14 @@ nwr(around:60,${line})["building"="chapel"]["name"];
 function renderPact(){ const b=$("#pact"); if(!b) return; b.innerHTML=ICON[S.act]; b.style.setProperty("--c",actColor(S.act)); b.title="Aktivität: "+ACTS[S.act].label;
   $("#pactmenu").innerHTML=Object.keys(ACTS).map(k=>`<button data-k="${k}" title="${ACTS[k].label}" aria-label="${ACTS[k].label}" aria-pressed="${S.act===k}" style="--c:${actColor(k)}">${ICON[k]}</button>`).join("");
   $$("#pactmenu button").forEach(x=>x.onclick=()=>{ S.act=x.dataset.k; store.set("act",S.act); renderActs(); $("#pactmenu").hidden=true; if(S.wps.length===2){ S.wps[1].act=S.act; recompute(); renderWpList(); } toast("Aktivität: "+ACTS[S.act].label); }); }
-function setPanel(open){ document.body.classList.toggle("pcol",!open); $("#pdock").hidden=open; $("#pactmenu").hidden=true; renderPact(); store.set("pcol",open?0:1); setTimeout(()=>map.resize(),280); if(!open) updPshow(); try{ updMini(); }catch(e){} }
+/* v2177 (Marcel 30.12.2026: „wenn ich runter wische dass es dort stehen bleibt dass ich noch die aktivitäten sehe“): Handy-Stufen ganz offen / halb / weg */
+const planerZu=()=>{ const c=document.body.classList; return c.contains("pcol")||(innerWidth<=760&&c.contains("phalb")); };
+function pzMessen(){ if(!document.body.classList.contains("phalb")) return; const pn=document.querySelector(".panel"), f=$("#pFil"), tb=pn.querySelector(".tabs"); const o=pn.getBoundingClientRect().top;
+  pn.querySelectorAll(":scope>.body").forEach(b=>{ b.scrollTop=0; }); let u=f.offsetHeight?f.getBoundingClientRect().bottom-o+24:tb.getBoundingClientRect().bottom-o+100;
+  const auf=f.offsetHeight&&f.querySelector(".sgfp.open"); if(auf) u=f.getBoundingClientRect().bottom-o+6+auf.offsetHeight+24; // Auswahl offen: so weit mitwachsen, dass sie ganz zu sehen ist
+  document.documentElement.style.setProperty("--pz",Math.round(Math.min(pn.offsetHeight,u))+"px"); }
+function setPanelHalb(){ if(innerWidth>760) return setPanel(false); setPanel(true); document.body.classList.add("phalb"); store.set("phalb",1); pzMessen(); }
+function setPanel(open){ document.body.classList.remove("phalb"); store.set("phalb",0); document.body.classList.toggle("pcol",!open); $("#pdock").hidden=open; $("#pactmenu").hidden=true; renderPact(); store.set("pcol",open?0:1); setTimeout(()=>map.resize(),280); if(!open) updPshow(); try{ updMini(); }catch(e){} }
 function updPshow(){ const t=S.totals; $("#pshow-s").textContent=(S.track?.length>1&&t)?`${fmtKm(t.m)} km · ${fmtInt(t.up)} hm`:""; }
 function renderPace(){ try{ updMini(); }catch(e){} const box=$("#pace"); if(!box) return; box.hidden=!!ACTS[S.act]?.free; const cur=PACE[S.settings.pace]?S.settings.pace:"moderat";
   $("#paceseg").innerHTML=Object.entries(PACE).map(([k,p])=>`<button data-p="${k}" aria-pressed="${k===cur}" style="--c:#1a73e8" title="Gehzeit/Fahrzeit ×${p.f}">${p.l}</button>`).join("");
@@ -7091,14 +7103,25 @@ $("#undo").onclick=undoWp; $("#pm-undo").onclick=e=>{ e.stopPropagation(); undoW
     const end=e=>{ if(y0==null||(e&&e.pointerId!==id)) return; const wasMoved=moved, d=dy; y0=null; panel.style.transition=""; panel.style.transform=""; panel.style.pointerEvents="";
       if(wasMoved){ const ok=dir==="down"?d>70:d<-50; if(ok) onDone(); el._swiped=true; setTimeout(()=>{ el._swiped=false; },50); } };
     el.addEventListener("pointerup",end); el.addEventListener("pointercancel",end); }
-  drag(brand,"down",()=>setPanel(false),e=>!e.target.closest("button"));
+  /* v2177: Planer ziehen mit drei Stufen. Ganz offen: an der Kopfzeile nach unten = halb, sehr weit nach unten = weg. Halb: überall anfassbar, nach oben = ganz offen, nach unten = weg. */
+  { let y0=null,dy=0,id=null,moved=false,basis=0,swiped=0; const halb=()=>document.body.classList.contains("phalb");
+    const halbY=()=>{ const g=panel.offsetHeight; const v=parseInt(document.documentElement.style.getPropertyValue("--pz"))||212; return Math.max(0,g-v); };
+    panel.addEventListener("pointerdown",e=>{ if(!mobile()||!e.isPrimary||e.target.closest("input,select,textarea")||(!halb()&&(!brand.contains(e.target)||e.target.closest("button")))) return; y0=e.clientY; dy=0; id=e.pointerId; moved=false; basis=halb()?halbY():0; });
+    panel.addEventListener("pointermove",e=>{ if(y0==null||e.pointerId!==id) return; dy=e.clientY-y0; if(Math.abs(dy)>6&&!moved){ moved=true; try{ panel.setPointerCapture(id); }catch(_){} panel.style.transition="none"; } if(moved) panel.style.transform=`translateY(${Math.max(0,basis+dy)}px)`; });
+    const end=e=>{ if(y0==null||e.pointerId!==id) return; y0=null; panel.style.transition=""; panel.style.transform=""; if(!moved) return; swiped=Date.now(); if(e.type==="pointercancel") return;
+      if(basis){ if(dy<-40) setPanel(true); else if(dy>40) setPanel(false); }
+      else if(dy>70){ setPanelHalb(); if(dy>halbY()+70){ setPanel(false); } } };
+    panel.addEventListener("pointerup",end); panel.addEventListener("pointercancel",end);
+    panel.addEventListener("click",e=>{ if(Date.now()-swiped<80){ e.stopPropagation(); e.preventDefault(); return; }
+      if(mobile()&&halb()&&(e.target.closest(".tab")||(brand.contains(e.target)&&!e.target.closest("button")))) setPanel(true); },true); // Reiter oder Kopfzeile antippen öffnet ganz
+    new MutationObserver(pzMessen).observe($("#pFil"),{subtree:true,attributes:true,attributeFilter:["class"]}); addEventListener("resize",pzMessen); document.fonts?.ready.then(pzMessen); }
   drag(mini,"up",()=>setPanel(true),e=>!e.target.closest("button"));
   mini.addEventListener("click",e=>{ if(mini._swiped||e.target.closest("button")) return; setPanel(true); });
 })();
 (function(){ const g=document.querySelector(".botguard"); if(!g) return; const stop=e=>{ e.stopPropagation(); if(e.cancelable) e.preventDefault(); }; ["touchstart","touchmove","pointerdown","pointermove","wheel"].forEach(t=>g.addEventListener(t,stop,{passive:false})); })(); // v2053: Wischen ganz unten verschiebt die Karte nicht
 $("#pcol").onclick=()=>setPanel(false); $("#ptab").onclick=()=>setPanel(false); $("#pshow").onclick=()=>setPanel(true); document.addEventListener("pointerdown",e=>{ if(!e.target.closest?.(".pactw")) $("#pactmenu").hidden=true; });
 $("#pact").onclick=e=>{ e.stopPropagation(); renderPact(); $("#pactmenu").hidden=!$("#pactmenu").hidden; };
-if(store.get("pcol",0)) setPanel(false);
+if(store.get("pcol",0)) setPanel(false); else if(store.get("phalb",0)&&innerWidth<=760) setPanelHalb();
 
 $("#reverse").onclick=()=>{ const acts=S.wps.slice(1).map(w=>w.act).reverse(); S.wps.reverse(); S.wps.forEach((w,i)=>{ if(i>0) w.act=acts[i-1]; }); changed(); };
 $("#rtsuggest").onclick=suggestRoundtrip;
