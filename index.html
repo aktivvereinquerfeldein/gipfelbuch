@@ -824,7 +824,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2177</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2178</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -5167,10 +5167,11 @@ async function sgAusVorab(o,c,H,act,mode,DAY,WANT,ver){ if(!KS.ok||(mode!=="foot
   const list=[...best.values()].sort((a,b)=>tier(a)-tier(b)||wert(a)-wert(b));
   // verteilen (nicht fünfmal derselbe Bergstock) und heute gesperrte Touren auslassen
   const res=[], namen=new Set(); const fern=x=>!res.some(r=>hav(r.t,{lat:x.t.la,lng:x.t.lo})<(tier(x)===1?1200:900));
-  for(const runde of [1,2]){ for(const x of list){ if(res.length>=WANT) break; const nk=x.t.n.toLowerCase()+(o.jeStart?"|"+(x.s.n||"")+x.s.la.toFixed(3):""); if(namen.has(nk)||(runde===1&&!o.jeStart&&!fern(x))) continue;
-      const ll=await vtLinien(x._z); const l=ll&&ll[x._i]; if(!l) continue; if(ver!==SG.ver) return null;
-      const r=vtForm(x,l); if(o.vorabNach&&!o.vorabNach(r)) continue; let zu=false; try{ for(const l of r.lines){ if(await sgGesperrt({coords:l.coords},x.a==="bh"?(l===r.lines[0]?"emtb":"bergsteigen"):x.a)){ zu=true; break; } } }catch(e){}
-      if(ver!==SG.ver) return null; if(zu) continue; r.tier=tier(x); namen.add(nk); res.push(r); sgZwischen(res,ver); } if(res.length>=WANT) break; }
+  /* v2178: Linien und Sperren-Prüfung der nächsten Kandidaten laufen schon im Hintergrund (6 voraus); Reihenfolge und Auswahl bleiben gleich */
+  const prf=new Map(), pruef=x=>{ if(!prf.has(x)) prf.set(x,(async()=>{ const ll=await vtLinien(x._z); const l=ll&&ll[x._i]; if(!l) return null; const r=vtForm(x,l); if(o.vorabNach&&!o.vorabNach(r)) return null;
+    let zu=false; try{ for(const l of r.lines){ if(await sgGesperrt({coords:l.coords},x.a==="bh"?(l===r.lines[0]?"emtb":"bergsteigen"):x.a)){ zu=true; break; } } }catch(e){} return zu?null:r; })().catch(()=>null)); return prf.get(x); };
+  for(const runde of [1,2]){ for(let xi=0;xi<list.length;xi++){ const x=list[xi]; if(res.length>=WANT) break; const nk=x.t.n.toLowerCase()+(o.jeStart?"|"+(x.s.n||"")+x.s.la.toFixed(3):""); if(namen.has(nk)||(runde===1&&!o.jeStart&&!fern(x))) continue;
+      for(const y of list.slice(xi+1,xi+7)) pruef(y); const r=await pruef(x); if(ver!==SG.ver) return null; if(!r) continue; r.tier=tier(x); namen.add(nk); res.push(r); sgZwischen(res,ver); } if(res.length>=WANT) break; }
   return res; }
 // v2080: Ersatzziele ab einem Punkt – Bänke und Gewässer (See, Bach, Fluss, Quelle)
 async function sgKleinziele(c,R){ R=Math.min(R,12000); const a=`(around:${Math.round(R)},${c.lat.toFixed(5)},${c.lng.toFixed(5)})`;
@@ -5202,6 +5203,12 @@ function rundeDoppelt(pts){ let tot=0, dup=0; const n=pts.length; const kx=11132
   for(let i=1;i<n;i++){ const sl=hav(pts[i-1],pts[i]); tot+=sl; let hit=false; for(let k=0;k<n&&!hit;k++){ if(Math.abs(k-i)<25) continue; const q=pts[k]; if(Math.abs(q.lng-pts[i].lng)*kx<18&&Math.abs(q.lat-pts[i].lat)*110540<18) hit=true; } if(hit) dup+=sl; }
   const s0=pts[0]; let anf=0; for(let i=1;i<n&&hav(pts[i],s0)<400;i++) anf+=hav(pts[i-1],pts[i]); // Weg vom Start weg und am Ende zurück zählt nicht
   return tot?Math.max(0,dup-anf*2)/tot:0; }
+// v2178: ganze Runde (Start, Wendepunkte, Ziel) mit einer einzigen Anfrage beim Routenserver
+const RUNDEN_ZEIT=30000; // sind nach 30 s mindestens 2 Runden da, nicht weitersuchen
+async function rundeNetz(P,act,stale,voll){ const A=ACTS[act], p0=A.profiles[0], ll=P.map(p=>p.lng.toFixed(6)+","+p.lat.toFixed(6)).join("|"), ex=actExtra(act), key="runde|"+ll+"|"+act+"|"+ex; if(legCache.has(key)) return legCache.get(key);
+  for(let v=0;v<2;v++){ try{ const p=CUSTOM[p0]?await customProfile(p0,v>0):p0; const gj=await getJSON(`https://brouter.de/brouter?lonlats=${ll}&profile=${p}&alternativeidx=0&format=geojson${ex}`,{},{stale});
+      const f=gj.features[0], L={coords:f.geometry.coordinates,messages:f.properties.messages||[],act,profile:p0,straight:false}; legCache.set(key,L); return L; }
+    catch(e){ if(/watchdog|killed|timeout/i.test(e.message||"")) voll?.(); if(e===BR_STALE||!CUSTOM[p0]||!/profile|custom|unknown/i.test(e.message||"")) return null; } } return null; }
 async function sgRunden(start,act,mode,H,DAY,ver,op={}){ const LO=op.lo??0.55, HI=op.hi??1.2, TRIES=op.tries??2, NMAX=op.n??3; const pf=(PACE[S.settings.pace]||PACE.moderat).f; const v=(mode==="foot"?3.4:act==="rad"?20:act==="emtb"?13:act==="mtb"?10:9)/pf; const Ht=DAY?6:H;
   const RICHT=["Norden","Nordosten","Osten","Südosten","Süden","Südwesten","Westen","Nordwesten"]; const kx=111320*Math.cos(start.lat*Math.PI/180), ky=110540;
   const pt=(b,m)=>({lng:start.lng+Math.sin(b*Math.PI/180)*m/kx,lat:start.lat+Math.cos(b*Math.PI/180)*m/ky});
@@ -5215,20 +5222,35 @@ async function sgRunden(start,act,mode,H,DAY,ver,op={}){ const LO=op.lo??0.55, H
      2. Startabstand zu Fuß gleich um ein Drittel größer (das Abschneiden der Stichwege kürzt die erste Runde fast immer um rund 30 %),
      (Früher aufgeben bei aussichtslosen Richtungen wurde getestet und wieder verworfen: kostete bei 1 h eine Runde.)
      Regeln bleiben: Start genau am Punkt, Zeit ±15 %, keine Stichwege, höchstens 15 % doppelt, verschiedene Richtungen. */
-  const out=[]; let warten=0; for(const b0 of (op.dirs||[0,120,240])){ if(ver!==SG.ver||out.length>=NMAX) break; const rad0=Ht*v*1000/3.2*(mode==="foot"?1.35:1); let rad=rad0;
-    if(out.some(o=>Math.abs(((o._b0-b0+540)%360)-180)<45)) continue; // v2084: nicht zweimal fast dieselbe Richtung
-    let rU=0, rO=0; for(let versuch=0, spr=60;versuch<TRIES+2;versuch++){ const A=amOrt(pt(b0,rad),rad), B=amOrt(pt(b0+spr,rad),rad); if(!A||!B||hav(A,B)<rad*0.3) break;
-      const Ls=[]; for(const [a,z] of [[start,A],[A,B],[B,start]]){ const L=await Promise.race([routeLeg(a,z,act,0,"",true),sleep(15000).then(()=>null)]).catch(()=>null); if(!L||L.straight||!L.coords?.length) { Ls.length=0; break; } Ls.push(L); }
-      if(Ls.length<3){ const rest=BR_PAUSE-(Date.now()-brouterBusyAt); if(rest>0&&warten<4&&ver===SG.ver){ warten++; if(!out.length&&!SG_VORAB) $("#sgInfo").textContent="Routenserver kurz ausgelastet – die Suche geht gleich weiter …"; await sleep(rest+500); versuch--; continue; } break; } // v2108: Routenserver kurz gesperrt → abwarten statt Richtung aufgeben
+  /* v2178 (Marcel 30.12.2026: „über eine minute warten müssen“): Gemessen bei Schnifis, Laufen 1 h: 90 s, 39 Anfragen nacheinander. Zwei Ursachen: jede Runde in drei
+     Einzelanfragen, und je Richtung viele fast gleiche Versuche (die Länge springt, weil der Weg an einer Stelle kippt). Jetzt: ganze Runde in einer Anfrage (rundeNetz),
+     reihum alle Richtungen statt eine nach der anderen (leichte Richtungen kommen zuerst), und wenn die Länge springt oder viel abgeschnitten wurde, andere Form
+     (Öffnung/Drehung) statt nur anderer Abstand. Regeln oben gelten unverändert. */
+  const out=[], fs=[], t0=Date.now(); let warten=0; const RAD0=Ht*v*1000/3.2*(mode==="foot"?1.35:1); const fak=()=>{ if(!fs.length) return 1; const a=fs.slice().sort((x,y)=>x-y); return Math.max(0.5,Math.min(1.8,a[a.length>>1])); };
+  const fertig=()=>ver!==SG.ver||out.length>=NMAX||(!SG_VORAB&&out.length>=2&&Date.now()-t0>RUNDEN_ZEIT);
+  const FORM=[[0,60],[15,95],[-20,45],[25,70]]; // Drehung und Öffnung der Runde
+  const Q=(op.dirs||[0,120,240]).map(b0=>({b0,n:0,form:0,rad:0,rU:0,rO:0})); const nahe=m=>out.some(o=>Math.abs(((o._b0-m)%360+540)%360-180)<45); // v2084: nicht zweimal fast dieselbe Richtung
+  const neueForm=q=>{ q.form++; q.rad=0; q.rU=q.rO=0; return q.form<FORM.length; };
+  const einer=async()=>{ while(Q.length&&!fertig()){ const q=Q.shift(); if(q.n>=TRIES+2) continue; const [dreh,spr]=FORM[q.form], b1=q.b0+dreh, mitte=b1+spr/2; if(nahe(mitte)) continue; q.n++; if(!q.rad) q.rad=RAD0*fak(); const rad=q.rad;
+      const A=amOrt(pt(b1,rad),rad), B=amOrt(pt(b1+spr,rad),rad); if(!A||!B||hav(A,B)<rad*0.3){ if(neueForm(q)) Q.push(q); continue; }
+      let voll=false; const L=await Promise.race([rundeNetz([start,A,B,start],act,fertig,()=>{ voll=true; }),sleep(25000).then(()=>null)]).catch(()=>null); if(fertig()) return;
+      if(!L?.coords?.length){ const rest=BR_PAUSE-(Date.now()-brouterBusyAt); if((rest>0||voll)&&warten<8){ warten++; q.n--; Q.unshift(q); if(!out.length&&!SG_VORAB) $("#sgInfo").textContent="Routenserver kurz ausgelastet – die Suche geht gleich weiter …"; await sleep(rest>0?rest+500:1500); continue; } // v2108: Routenserver kurz gesperrt → abwarten statt Richtung aufgeben
+        if(neueForm(q)) Q.push(q); continue; } // Wendepunkt abseits aller Wege
       /* v2084 (Marcel 16.11.2026: „sie geht bei einer runde in mehrere straßen und wieder raus … normal sind es schöne rundwege“):
          Stichwege an den Wendepunkten abschneiden (hinein und auf demselben Weg wieder heraus); Runden, die danach noch viel doppelt laufen, verwerfen */
-      let pts=[], J=[]; Ls.forEach((L,i)=>{ const p=legPts(L); if(i){ J.push(pts.length-1); pts.push(...p.slice(1)); } else pts.push(...p); });
-      if(act==="rad"&&!Ls.every(radNurStrasse)) break; // v2093: Radrunde nur auf Straßen
-      pts=rundeOhneStiche(pts,J); const co=pts.map(p=>[p.lng,p.lat,p.ele]); const h=legHoursPts(act,pts); const st=trackStats(co);
-      if(h>Ht*HI||h<Ht*LO){ if(h<Ht) rU=Math.max(rU,rad); else rO=rO?Math.min(rO,rad):rad; rad=(rU&&rO)?(rU+rO)/2:rad*Math.max(0.5,Math.min(1.6,Math.pow(Ht/Math.max(0.2,h),0.7))); continue; } // v2084: Länge eingrenzen statt hin- und herspringen
-      const dup=rundeDoppelt(pts); if(dup>0.15){ spr=spr===60?95:spr===95?35:spr; if(spr===35&&versuch>=TRIES) break; rad*=0.9; continue; } // zu viel doppelt: Runde breiter/schmaler versuchen, sonst nächste Richtung
-      const dn=RICHT[Math.round(((b0+30)%360)/45)%8]; const at=f=>{ const k=Math.min(pts.length-1,Math.max(0,Math.round((pts.length-1)*f))); return {lng:pts[k].lng,lat:pts[k].lat}; };
-      out.push({t:{name:(act==="laufen"?"Laufrunde Richtung ":act==="rad"?"Radrunde Richtung ":"Rundtour Richtung ")+dn,type:"loop",lng:A.lng,lat:A.lat,id:"loop"+b0},act,h,km:st.km,up:st.up,route:null,loop:true,_b0:b0,dup,via:[at(0.33),at(0.66)],lines:[{coords:co,col:actColor(act)}]}); sgZwischen(out,ver); break; } }
+      if(act==="rad"&&!radNurStrasse(L)) continue; // v2093: Radrunde nur auf Straßen
+      let pts=legPts(L); const roh=trackStats(L.coords).km; const naechst=(p,ab)=>{ let k=ab, bd=1e12; for(let i=ab;i<pts.length;i++){ const d=hav(pts[i],p); if(d<bd){ bd=d; k=i; } } return k; }; const jA=naechst(A,0), jB=naechst(B,jA);
+      pts=rundeOhneStiche(pts,[jA,jB]); const co=pts.map(p=>[p.lng,p.lat,p.ele]); const h=pts.length>5?legHoursPts(act,pts):0; const st=trackStats(co); const dup=h?rundeDoppelt(pts):1;
+      if(h<Ht*0.2||dup>0.15||(st.km<roh*0.55&&h<Ht*LO)){ if(neueForm(q)) Q.push(q); continue; } // fast alles Stichweg oder zu viel doppelt: andere Form
+      fs.push(Math.max(0.4,Math.min(2.5,rad/RAD0*Math.pow(Ht/h,0.8))));
+      if(h>Ht*HI||h<Ht*LO){ if(h<Ht) q.rU=Math.max(q.rU,rad); else q.rO=q.rO?Math.min(q.rO,rad):rad;
+        if(q.rU&&q.rO&&Math.abs(q.rO/q.rU-1)<0.14){ if(neueForm(q)) Q.push(q); continue; } // Länge springt an dieser Stelle: weiteres Eingrenzen bringt nichts
+        q.rad=(q.rU&&q.rO)?(q.rU+q.rO)/2:rad*Math.max(0.5,Math.min(1.6,Math.pow(Ht/h,0.8))); Q.unshift(q); continue; } // v2084: Länge eingrenzen statt hin- und herspringen
+      if(nahe(mitte)) continue;
+      const dn=RICHT[Math.round(((mitte%360+360)%360)/45)%8]; const at=f=>{ const k=Math.min(pts.length-1,Math.max(0,Math.round((pts.length-1)*f))); return {lng:pts[k].lng,lat:pts[k].lat}; };
+      out.push({t:{name:(act==="laufen"?"Laufrunde Richtung ":act==="rad"?"Radrunde Richtung ":"Rundtour Richtung ")+dn,type:"loop",lng:A.lng,lat:A.lat,id:"loop"+q.b0},act,h,km:st.km,up:st.up,route:null,loop:true,_b0:mitte,dup,via:[at(0.33),at(0.66)],lines:[{coords:co,col:actColor(act)}]}); sgZwischen(out,ver);
+      if(!SG_VORAB&&!fertig()) $("#sgInfo").textContent=`${out.length} ${out.length===1?"Runde ist":"Runden sind"} schon da – suche noch weitere …`; } };
+  await Promise.all([einer(),einer()]);
   return out; }
 // --- „Was passt heute?“
 async function suggestTours(){
@@ -5248,6 +5270,8 @@ async function suggestTours(){
     const ortM=o.typ==="ort"; // v2109: Ort gewählt – Touren ab dem Ort oder durch den Ort, nicht Ziele rundherum
     const fussUm=mode==="foot"&&!o.view&&!vomPunkt&&!ortM; if(fussUm&&!o.area) o.um=Math.max(10000,Math.min(20000,8000+H*2500));
     /* v2066: zuerst die vorab berechneten Touren (sofort da). Nur wenn für das Gebiet nichts vorliegt oder zu wenig passt, wird wie bisher gerechnet. */
+    /* v2178: beim Ort Startpunkt und Ziele gleichzeitig mit den Vorab-Touren holen statt danach */
+    const nurRunde=(act==="laufen"||act==="rad")&&SG.rund, frueh=ortM?{s:sgStartPoint(start).catch(()=>null),c:nurRunde?null:sgCandidates(start,R,act==="rad"?"rad":mode,false)}:null; frueh?.c?.catch(()=>{});
     let ortVorab=[]; /* v2110: beim Ort wenige Vorab-Touren behalten und mit der Live-Suche zusammenführen */
     { const DAYv=H>8, WANTv=10; /* v2067 (Marcel 14.11.2026: „bei entdecken will ich auch mehr tourenvorschläge“): aus den vorab berechneten Touren bis zu 10 */ SG._zs=null; SG._zw=""; SG.mode=mode; let oV=o; if(ortM){ const ab=r=>hav(r.start,o.c)<=1800, durch=r=>(r.lines||[]).some(l=>(l.coords||[]).some(p=>hav({lng:p[0],lat:p[1]},o.c)<=450));
         oV={...o,vorabVor:x=>hav({lat:x.s.la,lng:x.s.lo},o.c)<=9000,vorabNach:r=>{ if(ab(r)) return true; if(durch(r)){ r._durch=true; return true; } return false; }}; }
@@ -5258,15 +5282,15 @@ async function suggestTours(){
         $("#sgInfo").textContent=`${v.length} Vorschläge für ${DAYv?"einen ganzen Tag (bis 8 h, längste zuerst)":"ca. "+sgHTxt(SG.h)+(SG.rund?" (hin und zurück)":" (Hinweg)")} ${o.view?"im sichtbaren Kartenausschnitt":o.area?"im gewählten Gebiet":ortM?`ab oder durch ${o.name}`:`im Umkreis von ${Math.round(o.um/1000)} km um ${o.label}`}${ortM?"":", Start jeweils am Parkplatz bzw. Talpunkt beim Ziel"} – ${SG.rund?"hin und zurück":"nur Hinweg"}, Tempo ${(PACE[S.settings.pace]||PACE.moderat).l}.`;
         SG._zw=""; renderSgList(v); sgShowLines(sgUeberblick(v)); $("#sgHide").hidden=false; sgMembers(start,R,H,mode); return; } }
     if((act==="laufen"||act==="rad")&&SG.rund){ /* v2093: Rad-Rundtour wie Laufen */ /* v2082 (Marcel 16.11.2026): Laufen-Rundtour – kein Ziel nötig, Runde mit großteils anderem Rückweg, Dauer = gewählte Zeit */
-      $("#sgInfo").textContent=act==="rad"?"Suche Radrunden in der gewählten Zeit …":"Suche Laufrunden in der gewählten Zeit …"; let lname=o.name; if(!vomPunkt){ const sp=await sgStartPoint(start).catch(()=>null); if(ver!==SG.ver) return; if(sp){ start={lng:sp.lng,lat:sp.lat}; lname=sp.name; } } // v2083: Start am nächsten Parkplatz bzw. Talpunkt
+      $("#sgInfo").textContent=act==="rad"?"Suche Radrunden in der gewählten Zeit …":"Suche Laufrunden in der gewählten Zeit …"; let lname=o.name; if(!vomPunkt){ const sp=await (frueh?frueh.s:sgStartPoint(start).catch(()=>null)); if(ver!==SG.ver) return; if(sp){ start={lng:sp.lng,lat:sp.lat}; lname=sp.name; } } // v2083: Start am nächsten Parkplatz bzw. Talpunkt
       SG.start=start; SG.origin={...o,name:lname}; SG._zs={start,name:lname}; SG._zw=""; SG.mode=mode;
-      const rr=await sgRunden(start,act,mode,SG.h,SG.h>8,ver,{lo:0.85,hi:1.15,tries:5,dirs:[0,60,120,180,240,300],n:4}); if(ver!==SG.ver) return;
+      const rr=await sgRunden(start,act,mode,SG.h,SG.h>8,ver,{lo:0.85,hi:1.15,tries:5,dirs:[0,120,240,60,180,300],n:4}); if(ver!==SG.ver) return;
       rr.forEach(r=>{ r.start=start; r.startName=lname; }); SG.res=rr;
       if(!rr.length&&act==="rad"){ $("#sgInfo").textContent="Keine schöne Radrunde in der Zeit gefunden (enge Täler) – suche Ziele hin und zurück …"; start=o.c; } else { // v2093: Rennrad ohne passende Runde: Pässe/Seen hin und zurück
       $("#sgInfo").textContent=rr.length?`${rr.length} ${act==="rad"?(rr.length===1?"Radrunde":"Radrunden"):(rr.length===1?"Laufrunde":"Laufrunden")} für ca. ${SG.h>8?"einen ganzen Tag":sgHTxt(SG.h)} ab ${lname}, Tempo ${(PACE[S.settings.pace]||PACE.moderat).l}.`:`Keine passende ${act==="rad"?"Radrunde":"Laufrunde"} gefunden – andere Zeit probieren.`;
       renderSgList(rr); if(rr.length) sgShowLines(sgUeberblick(rr)); sgMembers(start,R,H,mode); return; } }
-    const spP=(o.view||fussUm||vomPunkt)?Promise.resolve(null):sgStartPoint(start).catch(()=>null); // v2026: Startpunkt gleichzeitig mit den Zielen suchen
-    let cands=await sgCandidates(start,o.view?vbR:o.um?o.um:o.area?Math.max(R,Math.min(40000,hav({lat:o.area.bb[0],lng:o.area.bb[1]},{lat:o.area.bb[2],lng:o.area.bb[3]})/2)):R,act==="rad"?"rad":mode,vomPunkt); if(ver!==SG.ver) return;
+    const spP=(o.view||fussUm||vomPunkt)?Promise.resolve(null):frueh?frueh.s:sgStartPoint(start).catch(()=>null); // v2026: Startpunkt gleichzeitig mit den Zielen suchen
+    let cands=frueh?.c?await frueh.c:await sgCandidates(start,o.view?vbR:o.um?o.um:o.area?Math.max(R,Math.min(40000,hav({lat:o.area.bb[0],lng:o.area.bb[1]},{lat:o.area.bb[2],lng:o.area.bb[3]})/2)):R,act==="rad"?"rad":mode,vomPunkt); if(ver!==SG.ver) return;
     if(o.area){ cands=cands.filter(c=>inArea(o.area,c)); showArea(); }
     $("#sgInfo").textContent="Suche einen guten Startpunkt …";
     const sp=await spP; if(ver!==SG.ver) return; let spName=o.name;
