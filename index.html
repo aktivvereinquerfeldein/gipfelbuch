@@ -824,7 +824,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2178</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2179</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -5127,6 +5127,33 @@ async function sgVorab(ix,iy){ SG_VORAB=true; BR_MAX=1e9; BR_PAR=6; BR_ABSTAND=0
   // je Ziel höchstens 2 Minuten; ein Ziel, das hängt, zählt als Fehler (das Kartenstück wird dann wiederholt)
   await pool(gut,4,t=>grenze(eins(t),200000,"Ziel "+t.name).catch(e=>{ stat.fehler=(stat.fehler||0)+1; stat.fehlerText=String(e.message||e).slice(0,80)+" "+JSON.stringify(ph); }));
   stat.sek.routen=Math.round((Date.now()-T1)/1000); stat.touren=out.length; return {touren:out,linien:lin,stat}; }
+/* v2179 (Marcel 30.12.2026: „Ja, vorab rechnen“): Laufrunden je Ort vorab rechnen (Ablauf „Laufrunden berechnen“, eigener Routenrechner). Je Ort derselbe Startpunkt wie bei der
+   Suche (sgStartPoint: Wanderstart, Parkplatz, sonst Bahnhof, Haltestelle, Ort), dann sgRunden() mit denselben Regeln für jede Dauer (h bei Tempo „Moderat“). */
+const RV_DAUER=[0.5,0.75,1,1.5,2,2.5,3,4];
+async function sgVorabRunden(ix,iy){ SG_VORAB=true; BR_MAX=1e9; BR_PAR=6; BR_ABSTAND=0; S.settings.pace="moderat"; SG._mix=true; SG.ver=SG.ver||1; SG.act="laufen"; const T0=Date.now();
+  const w=ix*VT_ZELLE, s=iy*VT_ZELLE, e=w+VT_ZELLE, n=s+VT_ZELLE, c={lat:s+VT_ZELLE/2,lng:w+VT_ZELLE/2}, rad=hav({lat:s,lng:w},{lat:n,lng:e})/2+200;
+  const base=await sgBaseQuery(c,rad+3000); if(!base) throw new Error("Startpunkte nicht geladen");
+  const pk=((await sgStartServer(c,rad+3000).catch(()=>null))?.elements||[]).filter(x=>!/^(underground|multi-storey|rooftop)$/.test(x.tags.parking||"")).map(x=>({lat:x.center.lat,lng:x.center.lon,kind:"Parkplatz",name:x.tags.name||"Parkplatz",tags:x.tags}));
+  const orte=base.filter(b=>b.kind==="Ort"), hier=orte.filter(o=>o.lng>=w&&o.lng<e&&o.lat>=s&&o.lat<n), alle=base.filter(b=>b.kind!=="Bergstation"&&b.kind!=="Alpe").concat(pk);
+  const GEW={Wanderstartpunkt:0,Wanderparkplatz:0,Parkplatz:0.15,Bahnhof:0.4,Haltestelle:0.8,Ort:1.1};
+  const starts=[]; for(const o of hier){ let b=null, bs=1e9; for(const x of alle){ const d=hav(o,x); if(d>2500) continue; const sc=d/1000+(GEW[x.kind]??1); if(sc<bs){ bs=sc; b=x; } } if(b&&!starts.some(x=>hav(x,b)<400)) starts.push({...b,name:/^(P|P\s*\d+|Parkplatz|Wanderparkplatz)$/i.test((b.name||"").trim())?`${/^Wander/i.test(b.name)?"Wanderparkplatz":"Parkplatz"} ${o.name}`:b.name}); }
+  const stat={ziele:starts.length,orte:hier.length,startpunkte:base.length,routen:0,ohne:0,sek:{start:Math.round((Date.now()-T0)/1000)}}, out=[], lin=[]; const T1=Date.now();
+  await pool(starts,3,async st=>{ let da=0; for(const H of RV_DAUER){ const rr=await sgRunden(st,"laufen","foot",H,false,SG.ver,{lo:0.85,hi:1.15,tries:5,dirs:[0,120,240,60,180,300],n:4});
+      for(const r of rr){ const co=r.lines[0].coords; if(out.some(x=>x.s.la===+st.lat.toFixed(6)&&x.s.lo===+st.lng.toFixed(6)&&Math.abs(x.km-r.km)<0.05&&x.up===Math.round(r.up))) continue; // dieselbe Runde bei zwei Dauern
+        out.push({a:"laufen",t:{n:r.t.name,ty:"loop",la:+r.t.lat.toFixed(6),lo:+r.t.lng.toFixed(6)},s:{n:st.name,k:st.kind,la:+st.lat.toFixed(6),lo:+st.lng.toFixed(6)},km:+r.km.toFixed(2),up:Math.round(r.up),h:+r.h.toFixed(3),b0:Math.round(r._b0),dp:+r.dup.toFixed(2),v:r.via.map(p=>[+p.lng.toFixed(6),+p.lat.toFixed(6)])}); lin.push(vtKurz(co)); da++; } } if(!da) stat.ohne++; });
+  legCache.clear(); stat.sek.routen=Math.round((Date.now()-T1)/1000); stat.touren=out.length; return {touren:out,linien:lin,stat}; }
+// Fertige Laufrunden zu einem Ausgangspunkt: nächster Startpunkt zuerst (bis 2,5 km), Dauer ±15 %, bis 4 verschiedene Richtungen, nichts Gesperrtes. null = nichts vorhanden, dann rechnet die App selbst
+const rvMem=new Map();
+function rvDatei(k){ if(!rvMem.has(k)) rvMem.set(k,(async()=>{ const r=await ksFetch(`/karte/runden/${k}.json`,8000); if(r.status===404) return null; if(!r.ok) throw new Error("runden "+r.status); return r.json(); })().catch(()=>{ rvMem.delete(k); return null; })); return rvMem.get(k); }
+async function sgRundenVorab(c,ver){ if(!KS.ok||SG.h>8) return null; const dy=2500/110540, dx=2500/(111320*Math.cos(c.lat*Math.PI/180)), ids=[];
+  for(let x=Math.floor((c.lng-dx)/VT_ZELLE);x<=Math.floor((c.lng+dx)/VT_ZELLE);x++) for(let y=Math.floor((c.lat-dy)/VT_ZELLE);y<=Math.floor((c.lat+dy)/VT_ZELLE);y++) ids.push(x+"_"+y);
+  const zs=await Promise.all(ids.map(rvDatei)); if(ver!==SG.ver) return null; const pf=paceF(), nach=new Map();
+  zs.forEach((j,z)=>(j?.touren||[]).forEach((x,i)=>{ const h=x.h*pf; if(h<SG.h*0.85||h>SG.h*1.15) return; const d=hav(c,{lat:x.s.la,lng:x.s.lo}); if(d>2500) return; const k=x.s.la+","+x.s.lo; if(!nach.has(k)) nach.set(k,{d,l:[]}); nach.get(k).l.push({...x,_z:ids[z],_i:i}); }));
+  const res=[]; for(const g of [...nach.values()].sort((a,b)=>a.d-b.d)){ if(res.length>=2) break; const hat=[];
+    for(const x of g.l.sort((a,b)=>Math.abs(a.h*pf-SG.h)-Math.abs(b.h*pf-SG.h))){ if(res.length>=4) break; if(hat.some(b=>Math.abs(((b-x.b0)%360+540)%360-180)<45)) continue;
+      const l=(await rvDatei(x._z+"-l"))?.linien?.[x._i]; if(ver!==SG.ver) return null; if(!l) continue; const co=vtLinie(l); if(await sgGesperrt({coords:co},"laufen")) continue; if(ver!==SG.ver) return null; hat.push(x.b0);
+      res.push({t:{name:x.t.n,type:"loop",lng:x.t.lo,lat:x.t.la,id:"rv"+x._z+"_"+x._i},vorab:true,act:"laufen",h:x.h*pf,km:x.km,up:x.up,route:null,loop:true,_b0:x.b0,dup:x.dp,via:x.v.map(p=>({lng:p[0],lat:p[1]})),lines:[{coords:co,col:actColor("laufen")}],start:{lng:x.s.lo,lat:x.s.la},startName:x.s.n,startKind:x.s.k}); } }
+  return res.length?res:null; }
 // --- Anzeige in der App
 const vtMem=new Map();
 function vtZelle(ix,iy){ const k=ix+"_"+iy; if(!vtMem.has(k)) vtMem.set(k,(async()=>{ try{ const r=await ksFetch(`/karte/touren/${k}.json`,8000); if(r.status===404) return null; if(!r.ok) throw new Error("touren "+r.status); const j=await r.json(); return (j.touren||[]).map((x,i)=>({...x,_z:k,_i:i})); }catch(e){ vtMem.delete(k); return null; } })()); return vtMem.get(k); }
@@ -5270,6 +5297,11 @@ async function suggestTours(){
     const ortM=o.typ==="ort"; // v2109: Ort gewählt – Touren ab dem Ort oder durch den Ort, nicht Ziele rundherum
     const fussUm=mode==="foot"&&!o.view&&!vomPunkt&&!ortM; if(fussUm&&!o.area) o.um=Math.max(10000,Math.min(20000,8000+H*2500));
     /* v2066: zuerst die vorab berechneten Touren (sofort da). Nur wenn für das Gebiet nichts vorliegt oder zu wenig passt, wird wie bisher gerechnet. */
+    /* v2179: Laufen als Runde – zuerst die fertig gerechneten Laufrunden ab dem nächsten Startpunkt (sofort da) */
+    if(act==="laufen"&&SG.rund&&!vomPunkt&&!o.area){ SG.mode=mode; const rv=await sgRundenVorab(o.c,ver).catch(()=>null); if(ver!==SG.ver) return;
+      if(rv){ const st0=rv[0], lname=st0.startName; start=st0.start; SG.start=start; SG.origin={...o,name:lname}; SG.res=rv;
+        $("#sgInfo").textContent=`${rv.length} ${rv.length===1?"Laufrunde":"Laufrunden"} für ca. ${sgHTxt(SG.h)} ab ${lname}, Tempo ${(PACE[S.settings.pace]||PACE.moderat).l}.`;
+        SG._zw=""; renderSgList(rv); sgShowLines(sgUeberblick(rv)); $("#sgHide").hidden=false; sgMembers(start,R,H,mode); return; } }
     /* v2178: beim Ort Startpunkt und Ziele gleichzeitig mit den Vorab-Touren holen statt danach */
     const nurRunde=(act==="laufen"||act==="rad")&&SG.rund, frueh=ortM?{s:sgStartPoint(start).catch(()=>null),c:nurRunde?null:sgCandidates(start,R,act==="rad"?"rad":mode,false)}:null; frueh?.c?.catch(()=>{});
     let ortVorab=[]; /* v2110: beim Ort wenige Vorab-Touren behalten und mit der Live-Suche zusammenführen */

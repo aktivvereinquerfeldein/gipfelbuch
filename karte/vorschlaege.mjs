@@ -35,6 +35,7 @@ process.on("uncaughtException", (e) => {
 const HTML = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 fs.mkdirSync(AUS, { recursive: true });
 
+const RUNDEN = process.env.MODUS === "runden";   // 30.12.2026: Laufrunden je Ort (Ablauf „Laufrunden berechnen“)
 const zellen = [];
 for (let x = Math.floor(W / Z + 1e-9); x <= Math.floor(E / Z - 1e-9); x++) for (let y = Math.floor(S / Z + 1e-9); y <= Math.floor(N / Z - 1e-9); y++) zellen.push([x, y]);
 // Ab 15.11.2026 bekommt jeder Rechner seine Kartenstücke als Liste (ZELLEN, zusammenhängendes Paket); sonst wie früher jedes VON-te
@@ -128,7 +129,7 @@ for (const [ix, iy] of meine) {
       if (seit >= 25) { await S0.ctx.close(); S0 = await neueSeite(); seit = 0; }
       const t0 = Date.now();
       const r = await Promise.race([
-        S0.page.evaluate(([x, y]) => sgVorab(x, y), [ix, iy]),
+        S0.page.evaluate(([x, y, r]) => (r ? sgVorabRunden(x, y) : sgVorab(x, y)), [ix, iy, RUNDEN]),
         new Promise((_, no) => setTimeout(() => no(new Error(`Zeit (${ZELLE_MIN} min)`)), ZELLE_MIN * 60000)),
       ]);
       if (r.stat.fehler) throw new Error(`${r.stat.fehler} Ziele mit Fehler (${r.stat.fehlerText || ""})`);
@@ -156,5 +157,5 @@ fs.writeFileSync(path.join(AUS, `stat-${TEIL}.json`), JSON.stringify(stat));
 console.log(JSON.stringify(stat));
 // zu viele Ausfälle = der Lauf zählt nicht (nichts wird freigeschaltet)
 if (stat.fehler.length > Math.max(1, meine.length * 0.1)) { console.log("::error::zu viele Kartenstücke ohne Ergebnis"); process.exit(2); }
-if (routen > 50 && routenFehler > routen * 0.5) { console.log("::error::Routenrechner lieferte überwiegend Fehler"); process.exit(3); }
+if (!RUNDEN && routen > 50 && routenFehler > routen * 0.5) { console.log("::error::Routenrechner lieferte überwiegend Fehler"); process.exit(3); }
 process.exit(0);   // offene Zeitgrenzen (20 min je Kartenstück) würden den Ablauf sonst unnötig offen halten

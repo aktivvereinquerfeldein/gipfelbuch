@@ -1,0 +1,145 @@
+# qfe-active – Laufrunden je Ort vorab berechnen (v2179, Marcel 30.12.2026: „Ja, vorab rechnen“). Ohne KI. Aufbau wie vorschlaege.yml, eigener Speicherplatz.
+# Je Ort der nächste sinnvolle Startpunkt, dann Runden für 30 min bis 4 h (sgVorabRunden in index.html). Ergebnis: R2 karte/runden/<stand>/,
+# freigeschaltet über karte/runden/aktuell.json, Auslieferung /karte/runden/<ix>_<iy>.json. Orte ohne Datei rechnet die App selbst.
+name: Laufrunden berechnen
+
+on:
+  workflow_dispatch:
+    inputs:
+      regionen:
+        description: "Regionen, durch Komma getrennt (Vorarlberg, Tirol, Salzburg, Kärnten, Südtirol, Steiermark, Oberösterreich, Niederösterreich)"
+        default: "Vorarlberg"
+      teile:
+        description: "Kartenstücke je Rechner (Standard 20)"
+        default: "20"
+      zellen:
+        description: "nur diese Kartenstücke nachrechnen, z. B. 121_470,140_473 (leer = ganze Regionen); übrige Stücke bleiben"
+        default: ""
+      box:
+        description: "nur zum Testen: eigenes Rechteck W,S,E,N statt einer Region (wird nicht freigeschaltet)"
+        default: ""
+  schedule:
+    - cron: "37 1 9 * *"   # am 9. jedes Monats alle bisher berechneten Regionen neu
+
+concurrency: laufrunden
+
+permissions:
+  contents: write
+
+env:
+  BUCKET: qfeaktivfotos
+  WORKER: https://gipfelbuch.quer-feld-ein.workers.dev
+  BR_VERSION: "1.7.10"
+  RCLONE_CONFIG_R2_TYPE: s3
+  RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+  RCLONE_CONFIG_R2_ENDPOINT: https://fbcade196ec6ad17a597c7ae5d75b31b.r2.cloudflarestorage.com
+  RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      auftraege: ${{ steps.p.outputs.auftraege }}
+      stand: ${{ steps.p.outputs.stand }}
+      regionen: ${{ steps.p.outputs.regionen }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Werkzeuge
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq rclone > /dev/null
+      - id: p
+        env:
+          EIN_REGIONEN: ${{ github.event.inputs.regionen }}
+          EIN_TEILE: ${{ github.event.inputs.teile || '20' }}
+          EIN_BOX: ${{ github.event.inputs.box }}
+          EIN_ZELLEN: ${{ github.event.inputs.zellen }}
+        run: |
+          R="$EIN_REGIONEN"
+          if [ -z "$R" ]; then   # Zeitplan: alle Regionen, die schon einmal berechnet wurden
+            rclone copyto "r2:$BUCKET/karte/runden/aktuell.json" alt.json 2>/dev/null || true
+            R=$(python3 -c "import json;print(','.join(json.load(open('alt.json')).get('regionen',{}).keys()))" 2>/dev/null || true)
+            [ -n "$R" ] || R="Vorarlberg"
+          fi
+          python3 karte/vorschlaege_plan.py "$R" "$EIN_TEILE" "$EIN_BOX" "$EIN_ZELLEN" >> "$GITHUB_OUTPUT"
+          echo "stand=$(date -u +%Y-%m-%d-%H%M)" >> "$GITHUB_OUTPUT"
+
+  rechnen:
+    needs: plan
+    runs-on: ubuntu-24.04   # 19.11.2026: Playwright 1.56 kann auf Ubuntu 26.04 (neues ubuntu-latest) nichts installieren
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        a: ${{ fromJSON(needs.plan.outputs.auftraege) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Werkzeuge
+        run: |
+          cd karte && npm i --no-save --silent playwright@1.56.0
+          # 19.11.2026: Ubuntu-Paketserver war kurz nicht synchron („Mirror sync in progress“) – bis zu 3 Versuche
+          for i in 1 2 3; do npx playwright install --with-deps chromium > /dev/null && break; [ $i = 3 ] && exit 1; sleep 30; done
+      - name: Routenrechner starten (BRouter mit den Wegdaten der Region)
+        run: |
+          mkdir -p br/segments4 br/customprofiles && cd br
+          curl -sSfL --retry 3 -o br.zip "https://github.com/abrensch/brouter/releases/download/v${BR_VERSION}/brouter-${BR_VERSION}.zip"
+          unzip -oq br.zip
+          for k in ${{ matrix.a.kacheln }}; do curl -sSfL --retry 3 -o "segments4/$k.rd5" "https://brouter.de/brouter/segments4/$k.rd5"; done
+          ls -la segments4
+          nohup java -Xmx4g -DmaxRunningTime=15 -cp "brouter-${BR_VERSION}/brouter-${BR_VERSION}-all.jar" btools.server.RouteServer segments4 "brouter-${BR_VERSION}/profiles2" customprofiles 17777 8 > br.log 2>&1 &
+          C=000   # der Routenrechner braucht je nach Rechner 5 bis 40 s zum Starten
+          for i in $(seq 1 30); do
+            C=$(curl -s -o /dev/null -m 20 -w "%{http_code}" "http://127.0.0.1:17777/brouter?lonlats=${{ matrix.a.probe }}&profile=hiking-mountain&alternativeidx=0&format=geojson" || true)
+            [ "$C" != "000" ] && break; sleep 3
+          done
+          echo "Routenrechner antwortet mit $C"; [ "$C" != "000" ] || { echo "::error::Routenrechner antwortet nicht"; tail -20 br.log; exit 1; }
+      - name: Laufrunden berechnen
+        run: |
+          ( while sleep 60; do echo "Rechnerlast: $(cut -d' ' -f1-3 /proc/loadavg), frei $(free -m | awk '/Mem/{print $7}') MB"; done ) &
+          MODUS=runden ZELLE_MIN=60 ZELLEN="${{ matrix.a.zellen }}" REGION="${{ matrix.a.region }}" node karte/vorschlaege.mjs "$WORKER" "${{ matrix.a.box }}" aus "${{ matrix.a.teil }}" "${{ matrix.a.von }}" "${{ needs.plan.outputs.stand }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: touren-${{ matrix.a.region }}-${{ matrix.a.teil }}
+          path: aus
+          retention-days: 3
+
+  einspielen:
+    needs: [plan, rechnen]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Werkzeuge
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq rclone > /dev/null
+      - uses: actions/download-artifact@v4
+        with: { path: art }
+      - name: Prüfen, hochladen, freischalten
+        env:
+          BEREICH: runden
+          STAND: ${{ needs.plan.outputs.stand }}
+          REGIONEN: ${{ needs.plan.outputs.regionen }}
+          TEST_BOX: ${{ github.event.inputs.box }}
+          NACH: ${{ github.event.inputs.zellen }}
+        run: python3 karte/vorschlaege_einspielen.py art "$STAND" "$REGIONEN" "$TEST_BOX"
+      - name: Bericht ins Repo
+        if: always()
+        run: |
+          git config user.name "gipfelbuch-bot" && git config user.email "bot@quer-feld-ein"
+          # 17.11.2026: Berichte auf den neuesten Stand von main legen statt rebasen (sonst Konflikt, wenn ein anderer Lauf
+          # inzwischen seine Berichte eingetragen hat – so geschehen bei Lauf 43948729357). Unsere Berichte sind die neueren.
+          B="$RUNNER_TEMP/bericht"; mkdir -p "$B" daten/laufrunden && cp -r daten/laufrunden/. "$B/"
+          for i in 1 2 3 4 5; do
+            git fetch -q --depth 1 origin main && git reset -q --hard origin/main
+            mkdir -p daten/laufrunden && cp -r "$B/." daten/laufrunden/
+            git add daten/laufrunden
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Laufrunden berechnen: Bericht $(date +%F)" && git push -q && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::Bericht konnte nicht ins Repo geschrieben werden"; exit 1

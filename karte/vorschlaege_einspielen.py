@@ -13,15 +13,17 @@ ART, STAND, REGIONEN = sys.argv[1], sys.argv[2], [r.strip() for r in sys.argv[3]
 TEST = (sys.argv[4] if len(sys.argv) > 4 else "").strip()
 B = os.environ.get("BUCKET", "qfeaktivfotos")
 NACH = bool(os.environ.get("NACH", "").strip()) and not TEST
+BEREICH = os.environ.get("BEREICH", "touren")   # touren oder runden (Laufrunden, 30.12.2026)
+BERICHT = "daten/vorschlaege" if BEREICH == "touren" else "daten/laufrunden"
 def rc(*a, check=True): return subprocess.run(["rclone", *a], check=check, capture_output=True, text=True)
-os.makedirs("daten/vorschlaege", exist_ok=True)
+os.makedirs(BERICHT, exist_ok=True)
 # alle Sportarten, die sgVorab liefert (v2083: Laufen, Klettersteig, Rad dazu). Vorher kannte die Prüfung nur die ersten drei und
 # sortierte Kartenstücke aus, deren erste Tour z. B. Laufen war (Lauf 43948729357: 150 Dateien „unbrauchbar“).
 SPORTARTEN = ("wandern", "bergsteigen", "bh", "laufen", "rad", "klettersteig")
 regs = ["Test"] if TEST else REGIONEN
 alt = {}
 if not TEST:
-    if rc("copyto", f"r2:{B}/karte/touren/aktuell.json", "alt.json", check=False).returncode == 0 and os.path.exists("alt.json"):
+    if rc("copyto", f"r2:{B}/karte/{BEREICH}/aktuell.json", "alt.json", check=False).returncode == 0 and os.path.exists("alt.json"):
         try: alt = json.load(open("alt.json"))
         except Exception: alt = {}
 os.makedirs("neu", exist_ok=True)
@@ -65,23 +67,23 @@ for r in regs:
         for k in ("zellen", "touren", "ziele", "ziele_ohne_tour", "routen"): info[r][k] = vor.get(k, 0) + neu_r[k]
         info[r]["je"] = {k: vor.get("je", {}).get(k, 0) + neu_r["je"].get(k, 0) for k in set(vor.get("je", {})) | set(neu_r["je"])}
         info[r]["ohne_ergebnis"] = fehler
-    with open(f"daten/vorschlaege/{r}{'-nachgerechnet' if NACH else ''}.md", "w") as f:
+    with open(f"{BERICHT}/{r}{'-nachgerechnet' if NACH else ''}.md", "w") as f:
         i = info[r]
-        f.write(f"# Vorschläge {'nachgerechnet' if NACH else 'berechnen'} {r} ({STAND})\n\n")
+        f.write(f"# {'Vorschläge' if BEREICH == 'touren' else 'Laufrunden'} {'nachgerechnet' if NACH else 'berechnen'} {r} ({STAND})\n\n")
         f.write(f"- Kartenstücke berechnet: {fertig} von {n_zellen}" + (f", ohne Ergebnis: {', '.join(fehler[:40])}" if fehler else "") + "\n")
         f.write(f"- Ziele: {i['ziele']}, davon ohne Tour: {i['ziele_ohne_tour']}\n")
         f.write(f"- Touren: {touren} (" + ", ".join(f"{k}: {v}" for k, v in sorted(je.items())) + ")\n")
         f.write(f"- Routenberechnungen: {i['routen']}\n")
         if vor.get("touren"): f.write(f"- Letzter Lauf ({vor.get('stand')}): {vor['touren']} Touren\n")
         f.write(f"- Ergebnis: {'NICHT freigeschaltet – ' + grund if grund else ('Test, nicht freigeschaltet' if TEST else 'freigeschaltet')}\n")
-    print(open(f"daten/vorschlaege/{r}{'-nachgerechnet' if NACH else ''}.md").read())
+    print(open(f"{BERICHT}/{r}{'-nachgerechnet' if NACH else ''}.md").read())
 if TEST: sys.exit(0)
 gut = [r for r in regs if not any(x.startswith(r + ":") for x in schlecht)]
 for r in gut:
     for f in glob.glob(f"reg/{r}/*"): os.replace(f, "neu/" + os.path.basename(f))
 if not gut:
     print("::error::Nichts freigeschaltet: " + "; ".join(schlecht)); sys.exit(1)
-P = f"karte/touren/{STAND}/"
+P = f"karte/{BEREICH}/{STAND}/"
 if alt.get("pfad"):   # bisherige Kartenstücke übernehmen (andere Regionen), im Speicher kopiert
     rc("copy", f"r2:{B}/{alt['pfad']}", f"r2:{B}/{P}", "--transfers", "32")
 rc("copy", "neu", f"r2:{B}/{P}", "--transfers", "32")
@@ -89,7 +91,7 @@ n = len(rc("lsf", f"r2:{B}/{P}").stdout.split())
 if n < len(os.listdir("neu")): print("::error::Hochladen unvollständig"); sys.exit(1)
 neu = {"pfad": P, "stand": STAND, "erzeugt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "zellen": n, "regionen": {**(alt.get("regionen") or {}), **{r: {k: v for k, v in info[r].items() if k not in ("ohne_ergebnis",)} for r in gut}}}
 json.dump(neu, open("neu.json", "w"), ensure_ascii=False)
-rc("copyto", "neu.json", f"r2:{B}/karte/touren/aktuell.json")
+rc("copyto", "neu.json", f"r2:{B}/karte/{BEREICH}/aktuell.json")
 print(f"Freigeschaltet: {P} mit {n} Kartenstücken, Regionen: {', '.join(gut)}")
 if schlecht: print("::error::Nicht freigeschaltet (bisheriger Stand bleibt): " + "; ".join(schlecht)); sys.exit(1)
 with open(os.environ.get("GITHUB_STEP_SUMMARY", "/dev/null"), "a") as f: f.write(f"Vorschläge {STAND} freigeschaltet: {n} Kartenstücke\n")
