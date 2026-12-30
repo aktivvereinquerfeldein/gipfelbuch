@@ -824,7 +824,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2179</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2180</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -3284,7 +3284,7 @@ async function popList0(c,name,kind,opts={}){
 // v2027: Schnellliste nur aus der eigenen Foto-Datenbank (KI-geprüft, schon zugeordnet) – kommt in Bruchteilen einer Sekunde,
 // die vollständige Liste (Commons, Wikipedia, Webseite, Panoramax) ersetzt sie danach; das angezeigte Foto bleibt dabei stehen.
 // v2027: Verbindung zur Foto-Datenbank gleich nach dem Kartenstart aufbauen (sonst wartet das erste angetippte Fenster darauf)
-map.once("idle",()=>setTimeout(()=>{ try{ if(sb&&!kiFehlt) sb.from("gb_fotos").select("id").limit(1).then(()=>{},()=>{}); }catch(e){} },300));
+map.once("idle",()=>setTimeout(()=>{ kfAn(); try{ if(sb&&!kiFehlt) sb.from("gb_fotos").select("id").limit(1).then(()=>{},()=>{}); }catch(e){} },300));
 async function popQuick(c,name,kind,opts={}){ if(opts.strict||!sb||kiFehlt) return []; const umk=!name&&!kind; const art=zielArt(kind,opts), r2=umk?UMK_R:fotoR(kind);
   const [zr,ur]=await Promise.all([art?kiZiel(c,art):Promise.resolve([]),kiUm(c,700)]);
   const near=ur.filter(q=>q.ok!==false&&q.src&&q.lat!=null&&hav(c,q)<=r2).map(q=>({...kiPh(q),dist:hav(c,q)}));
@@ -4200,15 +4200,34 @@ async function kiQuery(key,build){ if(!sb||kiFehlt) return []; if(kiCache.has(ke
       out.push(...(data||[])); if(!data||data.length<1000) break; } }catch(e){}
     return out; })();
   kiCache.set(key,p); if(kiCache.size>200) kiCache.delete(kiCache.keys().next().value); return p; }
-function kiBox(b){ return kiQuery("b"+b.map(v=>v.toFixed(4)).join(","),()=>sb.from("gb_fotos").select(KI_SEL).gte("lat",b[1]).lte("lat",b[3]).gte("lng",b[0]).lte("lng",b[2]).neq("klasse","entfernt").order("id")); }
+/* v2180: Foto-Infos aus Commons/Panoramax liegen nach dem Umzug als Kartenstücke bei Cloudflare (karte/fotos_r2.py): k = alle je 0,05°, z = zugeordnete je 0,1°,
+   i = Verzeichnis nach Kennung. Die Datenbank hat dann nur noch die Fotos der Mitglieder. Bis zum Umschalten (status.aktiv) gilt der bisherige Weg. */
+let kfP=null; const kfCache=new Map();
+function kfAn(){ return kfP||(kfP=fetch(GB_ORIGIN+"/karte/fotos/status").then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>!!j.aktiv).catch(()=>{ kfP=null; return false; })); }
+function kfDatei(k){ let p=kfCache.get(k); if(p){ kfCache.delete(k); kfCache.set(k,p); return p; }
+  p=fetch(GB_ORIGIN+"/karte/fotos/"+k+".json").then(r=>{ if(!r.ok) throw 0; return r.json(); }).catch(()=>{ kfCache.delete(k); return []; });
+  kfCache.set(k,p); if(kfCache.size>120) kfCache.delete(kfCache.keys().next().value); return p; }
+async function kfDateien(ks){ return (await pool([...ks],8,kfDatei)).flat().filter(Boolean); }
+const kfSort=l=>l.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+async function kfBox(t,n,b,pts){ const ks=new Set(), f=Math.floor;
+  if(pts) pts.forEach(q=>{ for(const dx of [-.0005,.0005]) for(const dy of [-.0004,.0004]) ks.add(t+"/"+f((q.lng+dx)*n)+"_"+f((q.lat+dy)*n)); }); // Route: nur Stücke, durch die sie führt
+  else for(let x=f(b[0]*n);x<=f(b[2]*n);x++) for(let y=f(b[1]*n);y<=f(b[3]*n);y++) ks.add(t+"/"+x+"_"+y);
+  return (await kfDateien(ks)).filter(r=>r.lng>=b[0]&&r.lng<=b[2]&&r.lat>=b[1]&&r.lat<=b[3]); }
+async function kiBox(b,opt={}){ const kf=await kfAn(), mg=kf||opt.mg;
+  const db=kiQuery((mg?"m":"b")+b.map(v=>v.toFixed(4)).join(","),()=>{ const q=sb.from("gb_fotos").select(KI_SEL).gte("lat",b[1]).lte("lat",b[3]).gte("lng",b[0]).lte("lng",b[2]).neq("klasse","entfernt"); return (mg?q.eq("quelle","mitglied"):q).order("id"); });
+  if(!kf||opt.mg) return db; const [a,c]=await Promise.all([db,kfBox("k",20,b,opt.pts)]); return kfSort([...a,...c]); }
 function kiUm(c,r){ return kiBox(bboxAround(c,Math.max(50,r))); }
 // Fotos, die der Ablauf einem Gipfel bzw. einer Hütte zugeordnet hat (Bild kann auch weiter weg aufgenommen sein, z. B. der Berg vom Tal)
 // v2060: See und Joch stehen als werte.see / werte.joch am Foto (Gipfel und Hütte in eigenen Spalten)
 const ZIEL_FLD={gipfel:"gipfel_name",huette:"huette_name",see:"werte->>see",joch:"werte->>joch"};
 const kiZielName=(k,art)=>!k?null:art==="see"?(k.werte?.see||null):art==="joch"?(k.werte?.joch||null):art==="gipfel"?k.gipfel_name:art==="huette"?k.huette_name:null;
-function kiZiel(c,art){ const fld=ZIEL_FLD[art]; if(!fld) return Promise.resolve([]); const b=bboxAround(c,art==="gipfel"?7000:art==="huette"?2500:3000);
-  return kiQuery("z"+art+b.map(v=>v.toFixed(3)).join(","),()=>sb.from("gb_fotos").select(KI_SEL).not(fld,"is",null).gte("lat",b[1]).lte("lat",b[3]).gte("lng",b[0]).lte("lng",b[2]).order("id")); }
-async function kiIds(ids){ ids=[...new Set(ids)].filter(Boolean); if(!sb||kiFehlt||!ids.length) return []; const out=[];
+async function kiZiel(c,art){ const fld=ZIEL_FLD[art]; if(!fld) return []; const b=bboxAround(c,art==="gipfel"?7000:art==="huette"?2500:3000), kf=await kfAn();
+  const db=kiQuery((kf?"y":"z")+art+b.map(v=>v.toFixed(3)).join(","),()=>{ const q=sb.from("gb_fotos").select(KI_SEL).not(fld,"is",null).gte("lat",b[1]).lte("lat",b[3]).gte("lng",b[0]).lte("lng",b[2]); return (kf?q.eq("quelle","mitglied"):q).order("id"); });
+  if(!kf) return db; const [a,d]=await Promise.all([db,kfBox("z",10,b)]); return kfSort([...a,...d.filter(r=>kiZielName(r,art))]); }
+async function kiIds(ids){ ids=[...new Set(ids)].filter(Boolean); if(!ids.length) return []; const out=[];
+  if(ids.some(i=>i[0]!=="g")&&await kfAn()){ const c=new Set(ids.filter(i=>/^c\d+$/.test(i))); ids=ids.filter(i=>i[0]==="g");
+    if(c.size) out.push(...(await kfDateien(new Set([...c].map(i=>"i/"+(+i.slice(1)%4096))))).filter(r=>c.has(r.id))); }
+  if(!sb||kiFehlt) return out;
   for(let i=0;i<ids.length;i+=80){ try{ const {data}=await sb.from("gb_fotos").select(KI_SEL).in("id",ids.slice(i,i+80)); out.push(...(data||[])); }catch(e){} } return out; }
 const monAus=d=>{ const m=String(d||"").match(/(?:19|20)\d\d[-:\/.](\d\d)/); return m&&+m[1]>=1&&+m[1]<=12?+m[1]:null; };
 // v2173: Seite des Fotos (Urheber/Lizenz) steht nicht mehr in der Tabelle, sie ergibt sich aus der Kennung (c… Commons, p… Panoramax)
@@ -4300,7 +4319,7 @@ function monRegler(box,list,onChange){
   draw(); }
 // Trailview-Abdeckung: Weg-Fotos aus öffentlichen Touren der Mitglieder als grüne Punkte
 async function tvMitglieder(){ if(!map.getLayer("gb-tv")||map.getLayoutProperty("gb-tv","visibility")==="none"||map.getZoom()<11) return;
-  const b=map.getBounds(); const rows=await kiBox([b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].map(v=>+v.toFixed(3)));
+  const b=map.getBounds(); const rows=await kiBox([b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].map(v=>+v.toFixed(3)),{mg:true});
   TV_PTS=rows.filter(r=>r.quelle==="mitglied"&&KI_WEG.has(r.klasse)&&r.ok!==false&&r.lat!=null).map(r=>{ const p=kiPh(r); if(!p.src&&r.datei) p.src=p.big=fotoUrl(r.datei); return p; });
   map.getSource("gbtv")?.setData(fc(TV_PTS.map((p,i)=>({type:"Feature",properties:{i},geometry:{type:"Point",coordinates:[p.lng,p.lat]}})))); }
 // Grüne Punkte: Maus darüber = kleine Vorschau, Klick/Tippen = Foto groß (v1953, Marcel 03.11.2026)
@@ -4332,7 +4351,7 @@ async function photosAlongRoute(ver){
     pool(samples,4,s=>commonsAround(s,radius,30)),
     S.settings.mly?pool(samples.filter((s,i)=>i%2===0),3,s=>mapillaryAround(s,radius*.6,12)):Promise.resolve([]),
     pool(samples.filter((s,i)=>i%3===0),2,s=>gbPhotosAround(s,Math.max(radius,step*1.6))),
-    kiBox([lo0-.0005,la0-.0004,lo1+.0005,la1+.0004])
+    kiBox([lo0-.0005,la0-.0004,lo1+.0005,la1+.0004],{pts})
   ]);
   await Promise.race([pP,new Promise(r=>setTimeout(r,1500))]);
   busy(false);

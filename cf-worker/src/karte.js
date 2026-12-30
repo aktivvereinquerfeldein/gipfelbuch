@@ -307,6 +307,26 @@ export async function karte(req, env, ctx, p) {
     });
   }
 
+  // Foto-Infos (Commons, Panoramax) als Kartenstücke, geschrieben von karte/fotos_r2.py: k = alle je 0,05°, z = zugeordnete je 0,1°, i = nach Kennung.
+  // Solange nicht umgeschaltet ist (aktiv), nimmt die App die Datenbank.
+  if (p === "/karte/fotos/status") {
+    const f = await zusatzAktuell(env, "fotos");
+    return new Response(JSON.stringify(f && f.aktiv ? { aktiv: true, stand: f.stand } : { aktiv: false }),
+      { headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "public, max-age=300" } });
+  }
+  m = p.match(/^\/karte\/fotos\/(k|z|i)\/(-?\d{1,5}(?:_-?\d{1,5})?)\.json$/);
+  if (m) {
+    const f = await zusatzAktuell(env, "fotos");
+    if (!f || !f.aktiv || !f.pfad) return new Response("Fotos noch nicht umgezogen", { status: 404, headers: CORS });
+    return edgeCache(req, ctx, `fotos/${f.stand}/${m[1]}/${m[2]}`, async () => {
+      const h = new Headers(CORS); h.set("Content-Type", "application/json; charset=utf-8"); h.set("Cache-Control", "public, max-age=3600");
+      const o = await env.FOTOS.get(`${f.pfad}${m[1]}/${m[2]}.json.gz`);
+      if (!o) return new Response("[]", { headers: h }); // dort gibt es keine Fotos
+      h.set("X-Gz", "1");
+      return new Response(o.body, { headers: h });
+    });
+  }
+
   // v2130: Welt – Wege-Kacheln Zoom 10 (schmale Straßen, lange Forststraßen, Lifte ab 10,4/10,5). Nur, wenn das Weltpaket sie erst ab Zoom 11
   // enthält (Region welt: wegeAb > 10), sonst leer – dann stecken sie schon in der Paket-Kachel.
   m = p.match(/^\/karte\/welt\/wege\/(\d{1,2})\/(\d{1,6})\/(\d{1,6})\.pbf$/);

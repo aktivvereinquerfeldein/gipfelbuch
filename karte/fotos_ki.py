@@ -83,6 +83,15 @@ def sb(method, path, body=None, prefer=None):
         detail = e.read().decode("utf-8", "replace")[:500]
         raise RuntimeError(f"Supabase {method} {path} -> {e.code}: {detail}") from None
 
+_r2 = False
+def r2():
+    """Cloudflare-Speicher für Commons/Panoramax (karte/fotos_r2.py), None solange nicht umgeschaltet ist. Mitglieder-Fotos bleiben in gb_fotos."""
+    global _r2
+    if _r2 is False:
+        import fotos_r2
+        _r2 = fotos_r2.oeffnen()
+    return _r2
+
 def norm(s):
     s = unicodedata.normalize("NFKD", (s or "").lower())
     s = "".join(c for c in s if not unicodedata.combining(c)).replace("ß", "ss")
@@ -357,6 +366,9 @@ def mitglieder_fertig(mg):
     return fertig
 
 def vorhanden(W, S, E, N, seit="", klasse="", stand=None):   # seit: nur Fotos zählen, die seit diesem Zeitpunkt (ISO) geprüft wurden (Fortsetzung einer Neuprüfung)
+    if r2():
+        return {r["id"] for r in r2().bereich(W, S, E, N) if (not seit or (r.get("geprueft") or "")[:19] >= seit[:19])
+                and (stand is None or (r.get("werte") or {}).get("v") == stand) and (not klasse or r.get("klasse") == klasse)}
     if not os.environ.get("SUPABASE_SERVICE_KEY"): return set()
     ids = set()
     # kachelweise (0,1° x 0,1°) abfragen: kleine Bereiche nutzen den Ortsindex und bleiben unter der Zeitgrenze der Datenbank
@@ -394,6 +406,12 @@ def sammeln(region, zpath, aus):
     alt = vorhanden(W, S, E, N, seit, stand=VERSION) if os.environ.get("ALLE") == "1" else vorhanden(W, S, E, N)
     nk = os.environ.get("NUR_KLASSE", "").strip()   # nur Fotos dieser Klasse (z. B. gesicht) noch einmal prüfen, alles andere gilt als erledigt
     if nk:   # Schnellweg: die Fotos dieser Klasse stehen schon in der Datenbank, kein neues Abklappern von Commons/Panoramax nötig
+        if r2():
+            rows = sorted((r for r in r2().bereich(W, S, E, N) if r.get("klasse") == nk), key=lambda r: r["id"])
+            with open(aus, "w") as f:
+                for k in rows: k.pop("geprueft", None); f.write(json.dumps(k, ensure_ascii=False) + "\n")
+            print(f"Klasse {nk} in {region}: Kandidaten gesamt: {len(rows)} (Grenze je Lauf: {MAX_BILDER})")
+            return
         ids = sorted(vorhanden(W, S, E, N, klasse=nk))
         print(f"Klasse {nk} in {region}: {len(ids)} Fotos zum erneuten Prüfen")
         n = 0
@@ -545,6 +563,9 @@ def pruefen(region, zpath, kpath, bericht):
     P = Pruefer()
     stat, fertig, fehler = {}, [], 0
     db = bool(os.environ.get("SUPABASE_SERVICE_KEY"))
+    puffer = []   # Commons/Panoramax für Cloudflare: gesammelt schreiben, sonst würde jede Datei sehr oft geändert
+    def leeren():
+        if puffer: r2().eintragen(puffer); puffer.clear()
     def laden(k): return bild(k.get("_laden") or k["src"])
     t0 = time.time()
     for i in range(0, len(K), 64):
@@ -562,6 +583,9 @@ def pruefen(region, zpath, kpath, bericht):
             row = {f: k.get(f) for f in FELDER}; row["geprueft"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())   # Zeitpunkt der Prüfung (wurde bisher beim Neuprüfen nicht aktualisiert)
             rows.append(schlank(row))
             fertig.append(k)
+        if r2():
+            puffer += [x for x in rows if x["quelle"] != "mitglied"]; rows = [x for x in rows if x["quelle"] == "mitglied"]
+            if len(puffer) >= 2500: leeren()
         if db and rows:
             try:
                 sb("POST", "gb_fotos?on_conflict=id", rows, "resolution=merge-duplicates,return=minimal")
@@ -573,6 +597,7 @@ def pruefen(region, zpath, kpath, bericht):
                     except Exception as e2:
                         print(f"Warnung: Foto {row.get('id')} übersprungen: {e2}", flush=True)
         if (i // 64) % 20 == 0: print(f"{i + len(chunk)}/{len(K)} geprüft, {round(time.time() - t0)} s", flush=True)
+    if r2(): leeren()
     # Mitglieder-Fotos, die es nicht mehr gibt: nur markieren, nicht löschen
     entfernt = 0
     mp = kpath + ".mitglieder.json"

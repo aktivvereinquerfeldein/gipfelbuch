@@ -1,0 +1,48 @@
+# qfe-active – Foto-Infos (Commons, Panoramax) aus der Datenbank nach Cloudflare R2 bringen (karte/fotos_r2.py). Nur von Hand.
+# Reihenfolge: umzug (schreibt und prüft nur) → an (App und „Fotos prüfen“ lesen von R2). „aus“ schaltet zurück.
+# In der Datenbank wird hier nichts gelöscht. Fotos der Mitglieder bleiben immer dort.
+name: Fotos Umzug
+
+on:
+  workflow_dispatch:
+    inputs:
+      schritt:
+        description: "umzug = kopieren und prüfen, umzug-und-an = danach gleich umschalten, an / aus = umschalten, stand = nur zeigen"
+        type: choice
+        options: [stand, umzug, umzug-und-an, an, aus]
+        default: stand
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency: fotos-umzug
+
+jobs:
+  umzug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      R2_ENDPOINT: https://fbcade196ec6ad17a597c7ae5d75b31b.r2.cloudflarestorage.com
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      SCHRITT: ${{ inputs.schritt }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q boto3
+      - name: Läuft gerade „Fotos prüfen“?
+        if: inputs.schritt != 'stand'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for S in in_progress queued; do
+            N=$(gh api "repos/${{ github.repository }}/actions/workflows/fotos-pruefen.yml/runs?status=$S" --jq .total_count)
+            if [ "$N" != 0 ]; then echo "::error::„Fotos prüfen“ läuft gerade, bitte danach noch einmal starten"; exit 1; fi
+          done
+      - name: Ausführen
+        run: |
+          case "$SCHRITT" in
+            umzug-und-an) python3 karte/fotos_r2.py umzug && python3 karte/fotos_r2.py an ;;
+            *) python3 karte/fotos_r2.py "$SCHRITT" ;;
+          esac
