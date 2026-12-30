@@ -1,7 +1,7 @@
-# Laufrunden berechnen Test (2026-12-30-1311)
+# Laufrunden berechnen Test (2026-12-30-1600)
 
-- Kartenstücke berechnet: 6 von 6
-- Ziele: 67, davon ohne Tour: 1
-- Touren: 1142 (laufen: 1142)
-- Routenberechnungen: 11458
+- Kartenstücke berechnet: 2 von 2
+- Ziele: 25, davon ohne Tour: 1
+- Touren: 319 (laufen: 319)
+- Routenberechnungen: 4155
 - Ergebnis: Test, nicht freigeschaltet
