@@ -91,7 +91,7 @@ jobs:
           unzip -oq br.zip
           for k in ${{ matrix.a.kacheln }}; do curl -sSfL --retry 3 -o "segments4/$k.rd5" "https://brouter.de/brouter/segments4/$k.rd5"; done
           ls -la segments4
-          nohup java -Xmx4g -DmaxRunningTime=15 -cp "brouter-${BR_VERSION}/brouter-${BR_VERSION}-all.jar" btools.server.RouteServer segments4 "brouter-${BR_VERSION}/profiles2" customprofiles 17777 8 > br.log 2>&1 &
+          nohup java -Xmx4g -DmaxRunningTime=5 -cp "brouter-${BR_VERSION}/brouter-${BR_VERSION}-all.jar" btools.server.RouteServer segments4 "brouter-${BR_VERSION}/profiles2" customprofiles 17777 8 > br.log 2>&1 &
           C=000   # der Routenrechner braucht je nach Rechner 5 bis 40 s zum Starten
           for i in $(seq 1 30); do
             C=$(curl -s -o /dev/null -m 20 -w "%{http_code}" "http://127.0.0.1:17777/brouter?lonlats=${{ matrix.a.probe }}&profile=hiking-mountain&alternativeidx=0&format=geojson" || true)

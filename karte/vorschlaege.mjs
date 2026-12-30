@@ -64,7 +64,8 @@ async function neueSeite() {
       const tq = Date.now();
       const r = await brFetch(BR + u.pathname + u.search, req.method(), req.method() === "POST" ? req.postDataBuffer() : undefined);
       const dq = Date.now() - tq; brMs += dq; if (dq > brMax) brMax = dq; if (dq > 5000) zaehl("route>5s");
-      if (!r.ok) routenFehler++;
+      if (!r.ok) { routenFehler++; zaehl("Fehler: " + r.body.toString("utf8", 0, 90).replace(/[\d.:]+/g, "#").trim()); }
+      else if (dq > 3000) zaehl("gute Route>3s");
       await route.fulfill({ status: r.status, headers: { "access-control-allow-origin": "*", "content-type": r.ct || "application/json" }, body: r.body });
     } catch (e) { routenFehler++; await route.fulfill({ status: 503, headers: { "access-control-allow-origin": "*" }, body: "Routenrechner nicht erreichbar" }); }
   });

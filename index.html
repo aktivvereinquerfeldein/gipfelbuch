@@ -5280,7 +5280,7 @@ async function sgRunden(start,act,mode,H,DAY,ver,op={}){ const LO=op.lo??0.55, H
   const einer=async()=>{ while(Q.length&&!fertig()){ const q=Q.shift(); if(q.n>=TRIES+2) continue; const [dreh,spr]=FORM[q.form], b1=q.b0+dreh, mitte=b1+spr/2; if(nahe(mitte)) continue; q.n++; if(!q.rad) q.rad=RAD0*fak(); const rad=q.rad;
       const A=amOrt(pt(b1,rad),rad), B=amOrt(pt(b1+spr,rad),rad); if(!A||!B||hav(A,B)<rad*0.3){ if(neueForm(q)) Q.push(q); continue; }
       let voll=false; const L=await Promise.race([rundeNetz([start,A,B,start],act,fertig,()=>{ voll=true; }),sleep(25000).then(()=>null)]).catch(()=>null); if(fertig()) return;
-      if(!L?.coords?.length){ const rest=BR_PAUSE-(Date.now()-brouterBusyAt); if((rest>0||voll)&&warten<8){ warten++; q.n--; Q.unshift(q); if(!out.length&&!SG_VORAB) $("#sgInfo").textContent="Routenserver kurz ausgelastet – die Suche geht gleich weiter …"; await sleep(rest>0?rest+500:1500); continue; } // v2108: Routenserver kurz gesperrt → abwarten statt Richtung aufgeben
+      if(!L?.coords?.length){ const rest=BR_PAUSE-(Date.now()-brouterBusyAt); if((rest>0||voll)&&warten<8&&!SG_VORAB){ warten++; q.n--; Q.unshift(q); if(!out.length&&!SG_VORAB) $("#sgInfo").textContent="Routenserver kurz ausgelastet – die Suche geht gleich weiter …"; await sleep(rest>0?rest+500:1500); continue; } // v2108: Routenserver kurz gesperrt → abwarten statt Richtung aufgeben
         if(neueForm(q)) Q.push(q); continue; } // Wendepunkt abseits aller Wege
       /* v2084 (Marcel 16.11.2026: „sie geht bei einer runde in mehrere straßen und wieder raus … normal sind es schöne rundwege“):
          Stichwege an den Wendepunkten abschneiden (hinein und auf demselben Weg wieder heraus); Runden, die danach noch viel doppelt laufen, verwerfen */
