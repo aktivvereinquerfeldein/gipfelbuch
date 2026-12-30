@@ -824,7 +824,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2180</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2181</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -5583,8 +5583,9 @@ function sgSaveTour(r){
   if(r.b){ const be={lng:r.b.end.lng,lat:r.b.end.lat,name:"Rad abstellen"};
     wps=[{...st,act:"emtb",name:sn},{...be,act:"emtb"},{lng:r.t.lng,lat:r.t.lat,act:"bergsteigen",name:r.t.name},{...be,act:"bergsteigen"},{lng:st.lng,lat:st.lat,act:"emtb",name:sn}];
     acts=["emtb","bergsteigen","bergsteigen","emtb"]; there=[...r.bike.L.coords,...r.hike.L.coords]; }
+  else if(r.loop&&r.via){ const a=r.act||SG.act, s0={lng:st.lng,lat:st.lat,act:a,name:sn}; wps=[s0,...r.via.map((v,i)=>({lng:v.lng,lat:v.lat,act:a,name:"Wendepunkt "+(i+1)})),{...s0}]; acts=wps.slice(1).map(()=>a); there=r.lines[0].coords; } // v2181: Runden ließen sich nicht speichern (keine Hin-Route)
   else { const a=r.act||SG.act; wps=[{lng:st.lng,lat:st.lat,act:a,name:sn},{lng:r.t.lng,lat:r.t.lat,act:a,name:r.t.name},{lng:st.lng,lat:st.lat,act:a,name:sn}]; acts=[a,a]; there=r.route.L.coords; }
-  const full=[...there,...there.slice().reverse()]; const ts=trackStats(full);
+  const full=r.loop&&r.via?there:[...there,...there.slice().reverse()]; const ts=trackStats(full); if(r.vorab&&!ts.up&&r.up) ts.up=ts.down=r.up; // v2181: fertige Linien haben keine Höhen → mitgelieferte Höhenmeter
   const tours=store.get("tours",[]);
   tours.unshift({id:Date.now(),name:tourTitle(acts,sn==="Start"?"":sn.split(",")[0].trim(),r.t.name,r.t.name),date:new Date().toISOString(),wps:wps.map(({lng,lat,act,name})=>({lng,lat,act,name})),fixed:null,track:simplify(full),acts,stats:{m:ts.km*1000,up:ts.up,down:ts.down,h:r.h},src:"entdecken"});
   if(store.set("tours",tours)) toast(`„${r.t.name}“ gespeichert – zu finden unter Mein Profil → Touren.`);
