@@ -1,8 +1,8 @@
-# Laufrunden nachgerechnet Tirol (2026-12-31-0052)
+# Laufrunden nachgerechnet Tirol (2026-12-31-0125)
 
-- Kartenstücke berechnet: 12 von 12
-- Ziele: 4051, davon ohne Tour: 28
-- Touren: 3269 (laufen: 3269)
-- Routenberechnungen: 616230
-- Letzter Lauf (2026-12-30-1642): 61208 Touren
+- Kartenstücke berechnet: 27 von 27
+- Ziele: 4717, davon ohne Tour: 28
+- Touren: 13323 (laufen: 13323)
+- Routenberechnungen: 705309
+- Letzter Lauf (2026-12-30-1642): 64477 Touren
 - Ergebnis: freigeschaltet
