@@ -80,6 +80,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
       - name: Werkzeuge
+        timeout-minutes: 20   # 31.12.2026: Tirol-18 hing hier 350 min
         run: |
           cd karte && npm i --no-save --silent playwright@1.56.0
           # 19.11.2026: Ubuntu-Paketserver war kurz nicht synchron („Mirror sync in progress“) – bis zu 3 Versuche

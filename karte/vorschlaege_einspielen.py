@@ -71,6 +71,7 @@ for r in regs:
         i = info[r]
         f.write(f"# {'Vorschläge' if BEREICH == 'touren' else 'Laufrunden'} {'nachgerechnet' if NACH else 'berechnen'} {r} ({STAND})\n\n")
         f.write(f"- Kartenstücke berechnet: {fertig} von {n_zellen}" + (f", ohne Ergebnis: {', '.join(fehler[:40])}" if fehler else "") + "\n")
+        if fehlt_teile > 0: f.write(f"- ACHTUNG: {fehlt_teile} von {von} Paketen ohne Ergebnis, deren Kartenstücke fehlen oben und müssen nachgerechnet werden\n")
         f.write(f"- Ziele: {i['ziele']}, davon ohne Tour: {i['ziele_ohne_tour']}\n")
         f.write(f"- Touren: {touren} (" + ", ".join(f"{k}: {v}" for k, v in sorted(je.items())) + ")\n")
         f.write(f"- Routenberechnungen: {i['routen']}\n")

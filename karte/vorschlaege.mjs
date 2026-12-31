@@ -30,6 +30,8 @@ function brFetch(url, method, body) {
 }
 process.on("uncaughtException", (e) => {
   if (e?.code === "ERR_ASSERTION" && /undici/.test(e.stack || "")) { console.log("undici-Fehler abgefangen (Lauf geht weiter):", String(e.message).split("\n")[0]); return; }
+  // 31.12.2026: Playwright räumt bei sehr vielen Anfragen alte weg; das beendete Salzburg-1 in Lauf 52789189431. Die App fragt nach ihrer Zeitgrenze neu.
+  if (/object has been collected/.test(String(e?.message || e))) { console.log("weggeräumte Anfrage abgefangen (Lauf geht weiter)"); return; }
   console.error(e); process.exit(1);
 });
 const HTML = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -127,7 +129,7 @@ for (const [ix, iy] of meine) {
   let ok = null;
   for (let v = 0; v < 3 && !ok; v++) {
     try {
-      if (seit >= 25) { await S0.ctx.close(); S0 = await neueSeite(); seit = 0; }
+      if (seit >= (RUNDEN ? 4 : 25)) { await S0.ctx.close(); S0 = await neueSeite(); seit = 0; }
       const t0 = Date.now();
       const r = await Promise.race([
         S0.page.evaluate(([x, y, r]) => (r ? sgVorabRunden(x, y) : sgVorab(x, y)), [ix, iy, RUNDEN]),
