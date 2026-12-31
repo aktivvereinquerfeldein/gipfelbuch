@@ -824,7 +824,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2182</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2183</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
@@ -5178,6 +5178,37 @@ async function sgRundenVorab(c,ver){ if(!KS.ok||SG.h>8) return null; const dy=25
       const co=await pruef(x); if(ver!==SG.ver) return null; if(!co) continue; hat.push(x.b0);
       res.push({t:{name:x.t.n,type:"loop",lng:x.t.lo,lat:x.t.la,id:"rv"+x._z+"_"+x._i},vorab:true,act:"laufen",h:x.h*pf,km:x.km,up:x.up,route:null,loop:true,_b0:x.b0,dup:x.dp,via:x.v.map(p=>({lng:p[0],lat:p[1]})),lines:[{coords:co,col:actColor("laufen")}],start:{lng:x.s.lo,lat:x.s.la},startName:x.s.n,startKind:x.s.k}); } }
   return res.length?res:null; }
+/* v2183 (Marcel 31.12.2026: „in schnifis lädt es immer noch so ewig“): „Punkt auf Karte“ rechnete jede Runde live (64 s). Jetzt: fertige Runden in der Nähe
+   (bis 450 m Weg) starten genau am Punkt; das Stück bis zur Runde kommt aus den Wegen der Karte und der fertigen Runden, ohne Routenserver. Stichweg am alten Startplatz wird abgeschnitten; Regeln wie bei der Suche:
+   Zeit ±15 %, höchstens 15 % doppelt, verschiedene Richtungen, nichts Gesperrtes. Reicht das nicht, sucht die App live weiter. */
+async function sgRundenPunkt(P,ver){ if(!KS.ok||SG.h>8) return []; const pf=paceF(), kx=111320*Math.cos(P.lat*Math.PI/180), ky=110540, WEIT=4000, WEG=450, Z=6, ids=[];
+  for(let x=Math.floor((P.lng-WEIT/kx)/VT_ZELLE);x<=Math.floor((P.lng+WEIT/kx)/VT_ZELLE);x++) for(let y=Math.floor((P.lat-WEIT/ky)/VT_ZELLE);y<=Math.floor((P.lat+WEIT/ky)/VT_ZELLE);y++) ids.push(x+"_"+y);
+  const zs=await Promise.all(ids.map(k=>Promise.all([rvDatei(k),rvDatei(k+"-l")]))); if(ver!==SG.ver) return [];
+  const m=c=>[(c[0]-P.lng)*kx,(c[1]-P.lat)*ky], lang=co=>{ let t=0; for(let i=1;i<co.length;i++) t+=Math.hypot((co[i][0]-co[i-1][0])*kx,(co[i][1]-co[i-1][1])*ky); return t; };
+  const dicht=co=>{ const o=[]; for(let i=0;i<co.length;i++){ const b=co[i]; if(i){ const a=co[i-1], n=Math.ceil(Math.hypot((b[0]-a[0])*kx,(b[1]-a[1])*ky)/10); for(let k=1;k<n;k++) o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]); } o.push(b); } return o; };
+  const key=q=>Math.round(q[0]/Z)+","+Math.round(q[1]/Z), N=new Map(), K=[]; // N: Wegenetz aus den fertigen Runden rund um den Punkt (Raster 6 m)
+  const insNetz=co=>{ let v=null; for(const c of co){ const q=m(c); if(Math.abs(q[0])>WEG||Math.abs(q[1])>WEG){ v=null; continue; } const k=key(q); if(!N.has(k)) N.set(k,{c,q,e:new Set(),d:1e9,v:null}); if(v&&v!==k){ N.get(v).e.add(k); N.get(k).e.add(v); } v=k; } };
+  zs.forEach(([j,l],z)=>(j?.touren||[]).forEach((x,i)=>{ const h=x.h*pf, passt=h>=SG.h*0.75&&h<=SG.h*1.3, netz=x.km<=8; if((!passt&&!netz)||!l?.linien?.[i]) return; const roh=vtLinie(l.linien[i]);
+    if(!roh.some(c=>{ const q=m(c); return Math.abs(q[0])<WEG+150&&Math.abs(q[1])<WEG+150; })) return; const co=dicht(roh); if(passt) K.push({x,co,id:ids[z]+"_"+i});
+    if(netz) insNetz(co); }));
+  // dazu die Wege und Nebenstraßen aus dem geladenen Kartenbild (der Punkt wurde ja gerade dort angetippt)
+  try{ map.querySourceFeatures("ofm",{sourceLayer:"transportation"}).forEach(f=>{ const p=f.properties; if(!/^(minor|service|track|path|tertiary|secondary|pedestrian)$/.test(p.class||"")||p.access==="no"||p.brunnel==="tunnel") return; const g=f.geometry; (g.type==="LineString"?[g.coordinates]:g.type==="MultiLineString"?g.coordinates:[]).forEach(L=>{ if(L.some(c=>{ const q=m(c); return Math.abs(q[0])<WEG+300&&Math.abs(q[1])<WEG+300; })) insNetz(dicht(L)); }); }); }catch(e){}
+  // kürzeste Wege vom Punkt in dieses Netz (nächster Weg höchstens 150 m entfernt)
+  const nachbar=(q,r)=>{ const o=[], gx=Math.round(q[0]/Z), gy=Math.round(q[1]/Z); for(let a=-r;a<=r;a++) for(let b=-r;b<=r;b++){ const k=(gx+a)+","+(gy+b); if(N.has(k)) o.push(k); } return o; };
+  let nah=1e9; N.forEach(n=>{ nah=Math.min(nah,Math.hypot(...n.q)); }); if(nah>150) return []; const off=[]; N.forEach((n,k)=>{ const d=Math.hypot(...n.q); if(d<=nah+5){ n.d=d-nah; off.push(k); } });
+  const Q=new Set(off); while(Q.size){ let k=null, bd=1e9; for(const x of Q) if(N.get(x).d<bd){ bd=N.get(x).d; k=x; } Q.delete(k); const n=N.get(k); if(n.f) continue; n.f=1; for(const y of new Set([...n.e,...nachbar(n.q,1)])){ const t=N.get(y), d=bd+Math.hypot(t.q[0]-n.q[0],t.q[1]-n.q[1]); if(d<t.d&&d<=WEG){ t.d=d; t.v=k; Q.add(y); } } }
+  const RICHT=["Norden","Nordosten","Osten","Südosten","Süden","Südwesten","Westen","Nordwesten"], nahe=(a,b)=>Math.abs(((a-b)%360+540)%360-180)<45, B=[], res=[];
+  for(const c of K){ let bk=-1, bn=null, bd=1e9; for(let i=0;i<c.co.length;i++){ const q=m(c.co[i]); if(Math.abs(q[0])>WEG||Math.abs(q[1])>WEG) continue; for(const y of nachbar(q,2)){ const t=N.get(y), d=t.d+Math.hypot(t.q[0]-q[0],t.q[1]-q[1]); if(d<bd){ bd=d; bk=i; bn=y; } } } if(!bn||bd>WEG) continue;
+    const w=[]; for(let y=bn;y;y=N.get(y).v) w.push(N.get(y).c); if(nah<=25) w.push([P.lng,P.lat]); w.reverse(); // weiter weg: Start am nächsten Weg, wie beim Routenserver
+     const n=c.co.length;
+    let pts=[...c.co.slice(bk),...c.co.slice(1,bk+1)].map(p=>({lng:p[0],lat:p[1]})); pts=rundeOhneStiche(pts,[n-1-bk]); const rund=pts.map(p=>[p.lng,p.lat]), anteil=lang(rund)/Math.max(1,lang(c.co)); if(anteil<0.55) continue;
+    const h=(c.x.h*anteil+2*lang(w)/1000*c.x.h/c.x.km)*pf; if(h<SG.h*0.85||h>SG.h*1.15) continue;
+    const ganz=[...w,...rund,...w.slice().reverse()], gp=ganz.map(p=>({lng:p[0],lat:p[1]})), at=f=>gp[Math.min(gp.length-1,Math.round((gp.length-1)*f))], A=at(0.33), E=at(0.66), b0=(Math.atan2(((A.lng+E.lng)/2-P.lng)*kx,((A.lat+E.lat)/2-P.lat)*ky)*180/Math.PI+360)%360;
+    B.push({c,ganz,gp,h,b0,A,E,km:lang(ganz)/1000,up:Math.round(c.x.up*anteil)}); }
+  B.sort((a,b)=>Math.abs(a.h-SG.h)-Math.abs(b.h-SG.h));
+  for(const r of B){ if(res.length>=4) break; if(res.some(x=>nahe(x._b0,r.b0))) continue; const dup=rundeDoppelt(r.gp); if(dup>0.15) continue; if(await sgGesperrt({coords:r.ganz},"laufen")) continue; if(ver!==SG.ver) return [];
+    res.push({t:{name:"Laufrunde Richtung "+RICHT[Math.round(r.b0/45)%8],type:"loop",lng:r.A.lng,lat:r.A.lat,id:"rp"+r.c.id},vorab:true,act:"laufen",h:r.h,km:r.km,up:r.up,route:null,loop:true,_b0:r.b0,dup,via:[0.2,0.4,0.6,0.8].map(f=>r.gp[Math.round((r.gp.length-1)*f)]),lines:[{coords:r.ganz,col:actColor("laufen")}]}); }
+  return res; }
 // --- Anzeige in der App
 const vtMem=new Map();
 function vtZelle(ix,iy){ const k=ix+"_"+iy; if(!vtMem.has(k)) vtMem.set(k,(async()=>{ try{ const r=await ksFetch(`/karte/touren/${k}.json`,8000); if(r.status===404) return null; if(!r.ok) throw new Error("touren "+r.status); const j=await r.json(); return (j.touren||[]).map((x,i)=>({...x,_z:k,_i:i})); }catch(e){ vtMem.delete(k); return null; } })()); return vtMem.get(k); }
@@ -5277,7 +5308,7 @@ async function sgRunden(start,act,mode,H,DAY,ver,op={}){ const LO=op.lo??0.55, H
      Einzelanfragen, und je Richtung viele fast gleiche Versuche (die Länge springt, weil der Weg an einer Stelle kippt). Jetzt: ganze Runde in einer Anfrage (rundeNetz),
      reihum alle Richtungen statt eine nach der anderen (leichte Richtungen kommen zuerst), und wenn die Länge springt oder viel abgeschnitten wurde, andere Form
      (Öffnung/Drehung) statt nur anderer Abstand. Regeln oben gelten unverändert. */
-  const out=[], fs=[], t0=Date.now(); let warten=0; const RAD0=Ht*v*1000/3.2*(mode==="foot"?1.35:1); const fak=()=>{ if(!fs.length) return 1; const a=fs.slice().sort((x,y)=>x-y); return Math.max(0.5,Math.min(1.8,a[a.length>>1])); };
+  const out=(op.vor||[]).slice(), fs=[], t0=Date.now(); let warten=0; if(out.length){ sgZwischen(out,ver); $("#sgInfo").textContent="1 Runde ist schon da – suche noch weitere …"; } /* v2183 */ const RAD0=Ht*v*1000/3.2*(mode==="foot"?1.35:1); const fak=()=>{ if(!fs.length) return 1; const a=fs.slice().sort((x,y)=>x-y); return Math.max(0.5,Math.min(1.8,a[a.length>>1])); };
   const fertig=()=>ver!==SG.ver||out.length>=NMAX||(!SG_VORAB&&out.length>=2&&Date.now()-t0>RUNDEN_ZEIT);
   const FORM=[[0,60],[15,95],[-20,45],[25,70]]; // Drehung und Öffnung der Runde
   const Q=(op.dirs||[0,120,240]).map(b0=>({b0,n:0,form:0,rad:0,rU:0,rO:0})); const nahe=m=>out.some(o=>Math.abs(((o._b0-m)%360+540)%360-180)<45); // v2084: nicht zweimal fast dieselbe Richtung
@@ -5326,6 +5357,9 @@ async function suggestTours(){
       if(rv){ const st0=rv[0], lname=st0.startName; start=st0.start; SG.start=start; SG.origin={...o,name:lname}; SG.res=rv;
         $("#sgInfo").textContent=`${rv.length} ${rv.length===1?"Laufrunde":"Laufrunden"} für ca. ${sgHTxt(SG.h)} ab ${lname}, Tempo ${(PACE[S.settings.pace]||PACE.moderat).l}.`;
         SG._zw=""; renderSgList(rv); sgShowLines(sgUeberblick(rv)); $("#sgHide").hidden=false; sgMembers(start,R,H,mode); return; } }
+    let punktVor=[]; if(act==="laufen"&&SG.rund&&vomPunkt){ SG.mode=mode; const rp=await sgRundenPunkt(start,ver).catch(e=>{ console.warn("Runden ab Punkt:",e); return []; }); if(ver!==SG.ver) return; rp.forEach(r=>{ r.start=start; r.startName=o.name; });
+      if(rp.length>=2){ SG.start=start; SG.origin={...o,name:o.name}; SG.res=rp; $("#sgInfo").textContent=`${rp.length} Laufrunden für ca. ${sgHTxt(SG.h)} ab ${o.name}, Tempo ${(PACE[S.settings.pace]||PACE.moderat).l}.`;
+        SG._zw=""; renderSgList(rp); sgShowLines(sgUeberblick(rp)); $("#sgHide").hidden=false; sgMembers(start,R,H,mode); return; } punktVor=rp; } // v2183
     /* v2178: beim Ort Startpunkt und Ziele gleichzeitig mit den Vorab-Touren holen statt danach */
     const nurRunde=(act==="laufen"||act==="rad")&&SG.rund, frueh=ortM?{s:sgStartPoint(start).catch(()=>null),c:nurRunde?null:sgCandidates(start,R,act==="rad"?"rad":mode,false)}:null; frueh?.c?.catch(()=>{});
     let ortVorab=[]; /* v2110: beim Ort wenige Vorab-Touren behalten und mit der Live-Suche zusammenführen */
@@ -5340,7 +5374,7 @@ async function suggestTours(){
     if((act==="laufen"||act==="rad")&&SG.rund){ /* v2093: Rad-Rundtour wie Laufen */ /* v2082 (Marcel 16.11.2026): Laufen-Rundtour – kein Ziel nötig, Runde mit großteils anderem Rückweg, Dauer = gewählte Zeit */
       $("#sgInfo").textContent=act==="rad"?"Suche Radrunden in der gewählten Zeit …":"Suche Laufrunden in der gewählten Zeit …"; let lname=o.name; if(!vomPunkt){ const sp=await (frueh?frueh.s:sgStartPoint(start).catch(()=>null)); if(ver!==SG.ver) return; if(sp){ start={lng:sp.lng,lat:sp.lat}; lname=sp.name; } } // v2083: Start am nächsten Parkplatz bzw. Talpunkt
       SG.start=start; SG.origin={...o,name:lname}; SG._zs={start,name:lname}; SG._zw=""; SG.mode=mode;
-      const rr=await sgRunden(start,act,mode,SG.h,SG.h>8,ver,{lo:0.85,hi:1.15,tries:5,dirs:[0,120,240,60,180,300],n:4}); if(ver!==SG.ver) return;
+      const rr=await sgRunden(start,act,mode,SG.h,SG.h>8,ver,{lo:0.85,hi:1.15,tries:5,dirs:[0,120,240,60,180,300],n:4,vor:punktVor}); if(ver!==SG.ver) return;
       rr.forEach(r=>{ r.start=start; r.startName=lname; }); SG.res=rr;
       if(!rr.length&&act==="rad"){ $("#sgInfo").textContent="Keine schöne Radrunde in der Zeit gefunden (enge Täler) – suche Ziele hin und zurück …"; start=o.c; } else { // v2093: Rennrad ohne passende Runde: Pässe/Seen hin und zurück
       $("#sgInfo").textContent=rr.length?`${rr.length} ${act==="rad"?(rr.length===1?"Radrunde":"Radrunden"):(rr.length===1?"Laufrunde":"Laufrunden")} für ca. ${SG.h>8?"einen ganzen Tag":sgHTxt(SG.h)} ab ${lname}, Tempo ${(PACE[S.settings.pace]||PACE.moderat).l}.`:`Keine passende ${act==="rad"?"Radrunde":"Laufrunde"} gefunden – andere Zeit probieren.`;
