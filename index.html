@@ -489,12 +489,39 @@ body.pcol .ptab{display:none}
 .tbtns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .tbtns .tdel{margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:4px 4px;border:0;background:none;color:#d23a2f;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
 .tbtns .tdel .si{width:15px;height:15px;color:currentColor}.tbtns .tdel:hover{text-decoration:underline}
+/* v2184: Home, Pack ich, Bild zum Teilen */
+.home{gap:24px}.home #feedlist{gap:16px}.dach{color:var(--accent)}.home .sec h2 .tlink{font:600 13px var(--f-body);letter-spacing:0;text-transform:none;padding:0}
+.hcard{border:1px solid var(--line);border-radius:16px;background:var(--on);overflow:hidden;cursor:pointer}.hwart{height:330px;opacity:.55;animation:hwart 1.4s ease-in-out infinite alternate}@keyframes hwart{to{opacity:.25}}
+.hwx{display:inline-flex;align-items:center;gap:6px;font:400 14px var(--f-body);letter-spacing:0;text-transform:none;color:var(--muted)}.hwx .si{width:17px;height:17px;color:var(--accent)}
+.hvm{height:190px}.hvm canvas,.hmap canvas{display:block;width:100%;height:100%}
+.hkopf{display:flex;align-items:center;gap:10px;padding:12px 14px}.hkopf>div{flex:1;min-width:0}.hkopf b{display:block;font-weight:600;color:var(--ink);line-height:1.3}.hkopf small{color:var(--muted);font-size:13px}.hsp{display:inline-flex}.hsp svg{width:22px;height:22px}
+.hmedia{position:relative;height:294px;background:var(--panel-2);overflow:hidden}.hmedia img{display:block;width:100%;height:100%;object-fit:cover}.hmap{height:100%}.hmap .mini{width:100%;height:100%;opacity:.5}.hmedia [hidden]{display:none}
+.hpf{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border:0;background:none;padding:5px;cursor:pointer}.hpf.next{right:6px}.hpf.prev{left:6px}.hpf i{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:rgba(252,247,238,.94);color:#26372d}.hpf svg{width:17px;height:17px}
+.hpos{position:absolute;left:12px;bottom:12px;padding:3px 10px;border-radius:999px;background:rgba(252,247,238,.94);color:#26372d;font-size:13px;font-weight:500}
+.hbody{padding:12px 14px 4px}.hbody h3{margin:0 0 2px;font:700 27px/1.1 var(--f-display);color:var(--ink);overflow-wrap:anywhere}.hbody h3.kl{font-size:23px}.hsub{margin:0;font-size:14px;color:var(--muted)}
+.hst{display:flex;flex-wrap:wrap;gap:0 20px;align-items:baseline;color:var(--muted);font-size:14px}.hst b{font:700 25px var(--f-display);color:var(--ink)}
+.hgp{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--muted)}.hgp>span{display:flex}.hgp .avt+.avt{margin-left:-6px}
+.hact{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center}.hact .tlink{min-height:44px;font-size:15px;padding:0;gap:6px}.hact .re{margin-left:auto}.hact .grau{color:var(--muted)}.hact .si{width:18px;height:18px}.hlin{border-top:1px solid var(--line);margin-top:10px}
+.hleer{border:1px solid var(--line);border-radius:16px;padding:12px 14px 4px;background:var(--on);color:var(--ink);font-size:15px}.hort{display:flex;gap:12px;align-items:center;margin-top:6px;font-size:13px;color:var(--muted)}.hort .tlink{font-size:13px;min-height:32px;color:var(--muted);text-decoration:underline}
+.hmehr{align-self:center;min-height:44px}.hende{margin:4px 0 14px;text-align:center;color:var(--muted);font-size:15px}
+.hbar{display:block;height:5px;border-radius:3px;background:var(--track);overflow:hidden}.hbar i{display:block;height:100%;border-radius:3px;background:var(--accent);transition:width .35s var(--ease)}
+.hoff{display:flex;flex-direction:column;gap:7px;width:100%;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}.hoff b{font:700 21px/1.1 var(--f-display)}.hoff small{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}.hoff em{font-style:normal;font-weight:600;color:var(--accent)}.hoff .hbar{width:100%}
+.pkm{height:170px;margin:0 0 14px;border-radius:16px;overflow:hidden;background:var(--panel-2)}.pkm canvas{display:block;width:100%;height:100%}@media (min-width:761px){.pkm{display:none}}
+.pkh{display:flex;gap:10px;align-items:flex-start}.pkh>div{flex:1;min-width:0}.pkh h3{margin:4px 0 0;font:700 27px/1.12 var(--f-display);color:var(--ink);overflow-wrap:anywhere}.pkh p{margin:4px 0 0;color:var(--muted)}.pkh svg{width:112px;height:78px;flex:none;overflow:visible}.pkh .ziel{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-dasharray:4 4}.pkh .ich{fill:color-mix(in srgb,var(--accent) 18%,transparent);stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round}
+.pkb{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 20px}.pkz{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px;font-size:14px;color:var(--muted)}.pkz b{font:700 25px var(--f-display);color:var(--ink)}
+.pkt{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}.pkt canvas{width:74px;height:54px;border-radius:9px;flex:none}.pkt>span{flex:1;min-width:0}.pkt b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pkt small{font-size:14px;color:var(--muted)}
+.pkt i{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1.6px solid var(--muted);flex:none}.pkt i .si{width:14px;height:14px;opacity:0;color:var(--accent-ink)}.pkt[aria-pressed="true"] i{background:var(--accent);border-color:var(--accent)}.pkt[aria-pressed="true"] i .si{opacity:1}.pkn{margin:8px 0 0;line-height:1.5}
+.tbw{position:relative;text-align:center}.tbw canvas{width:auto;height:min(56vh,620px);max-width:100%;aspect-ratio:9/16;border-radius:14px;background:var(--panel-2)}.tbw span{position:absolute;left:0;right:0;top:45%;color:var(--ink);font-weight:600}.tbw span[hidden]{display:none}
+.hseg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:12px 0 2px;padding:3px;border-radius:13px;background:var(--track)}.hseg button{padding:9px 4px;border:0;border-radius:10px;background:none;font:600 14px var(--f-display);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);cursor:pointer}.hseg button[aria-pressed="true"]{background:var(--on);color:var(--ink);box-shadow:var(--sh-s)}
+:root[data-theme="dark"] .tlink:not(.pri):not(.grau){color:#a9cbb5}
+.tbk{position:sticky;bottom:0;background:var(--panel);margin-top:4px}
+#hoQ{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:var(--panel);color:var(--ink)}.hor{display:flex;flex-direction:column;margin:4px 0}.hor button{padding:11px 2px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}.hor small{color:var(--muted)}
 /* v2115: Knöpfe als reine Schrift ohne Rahmen (Touren, Konto); Hauptaktion orange */
 .tlink{display:inline-flex;align-items:center;gap:5px;padding:4px 2px;border:0;background:none;box-shadow:none;color:var(--wald);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .tlink.pri{color:var(--accent)}.tlink:hover{text-decoration:underline}.tlink:disabled{opacity:.4;cursor:default;text-decoration:none}
 .tbtns{gap:16px}.setlinks{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .card .t.topen{cursor:pointer}.card .t.topen:hover{text-decoration:underline}
-.btn[id="sgRnd"]::before,.btn[id="feedReload"]::before,.btn[id="nbLoc"]::before,.btn[id="nbPickBtn"]::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.btn[id="sgRnd"]::before,.btn[id="nbLoc"]::before,.btn[id="nbPickBtn"]::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
 #sgRnd{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='3.5'/%3E%3Ccircle cx='9' cy='9' r='1' fill='black'/%3E%3Ccircle cx='15' cy='9' r='1' fill='black'/%3E%3Ccircle cx='9' cy='15' r='1' fill='black'/%3E%3Ccircle cx='15' cy='15' r='1' fill='black'/%3E%3C/svg%3E")}#feedReload{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 1 0-2.3 5.7'/%3E%3Cpath d='M20 4v7h-7'/%3E%3C/svg%3E")}#nbLoc{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3'/%3E%3C/svg%3E")}#nbPickBtn{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E")}
 
 /* PLANEN: Aktivität als schlanke Pillen statt großer Kacheln */
@@ -750,7 +777,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="si-act" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol><symbol id="si-route" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol><symbol id="si-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol><symbol id="si-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2z"/></symbol><symbol id="si-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></symbol><symbol id="si-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="si-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="si-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1z"/></symbol><symbol id="si-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="si-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="si-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="si-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol><symbol id="si-thumb" viewBox="0 0 24 24"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88z"/></symbol><symbol id="si-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="si-pencil" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol><symbol id="si-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol><symbol id="si-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol><symbol id="si-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol><symbol id="si-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="si-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol><symbol id="si-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></symbol><symbol id="si-note" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="si-haken" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-width="3"/></symbol><symbol id="si-peak" viewBox="0 0 24 24"><path d="M4 18 12 7l8 11"/></symbol><symbol id="si-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></symbol><symbol id="si-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.95A6 6 0 0 1 18 9.6 4.2 4.2 0 0 1 17.5 18Z"/></symbol><symbol id="si-act" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol><symbol id="si-route" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol><symbol id="si-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol><symbol id="si-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2z"/></symbol><symbol id="si-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></symbol><symbol id="si-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="si-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="si-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2l-5-4.9 6.9-1z"/></symbol><symbol id="si-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="si-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="si-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="si-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol><symbol id="si-thumb" viewBox="0 0 24 24"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88z"/></symbol><symbol id="si-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="si-pencil" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol><symbol id="si-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol><symbol id="si-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol><symbol id="si-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol><symbol id="si-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="si-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol><symbol id="si-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></symbol><symbol id="si-note" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol></svg>
 <div class="app">
   <div id="map" role="application" aria-label="Karte"></div>
 
@@ -824,16 +851,16 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <div class="grab" aria-hidden="true"></div>
     <div class="brand">
       <img class="mark" src="logo.png?v=1924" alt="" aria-hidden="true">
-      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2183</span>
+      <h1>qfe-active</h1><span id="ver" style="font:11px var(--f-body);color:var(--muted)">v2184</span>
       <div class="sp"></div>
       <button class="iconbtn" id="settingsbtn" title="Einstellungen">Einstellungen</button>
       <button class="iconbtn" id="pcol" title="Tourenplaner ausblenden – volle Karte" aria-label="Tourenplaner ausblenden">◀</button>
     </div>
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-tab="profile" aria-selected="false">Mein Profil</button>
+      <button class="tab" role="tab" data-tab="home" aria-selected="false">Home</button>
       <button class="tab" role="tab" data-tab="plan" aria-selected="true">Planen</button>
       <button class="tab" role="tab" data-tab="explore" aria-selected="false">Entdecken</button>
-      <button class="tab" role="tab" data-tab="feed" aria-selected="false">Feed</button>
+      <button class="tab" role="tab" data-tab="profile" aria-selected="false">Profil</button>
     </div>
 
     <!-- PLANEN -->
@@ -998,7 +1025,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <!-- MEIN PROFIL -->
     <div class="body" data-pane="profile" hidden>
       <div id="accBox" class="accbox pfhome"></div>
-      <div id="pfTop" class="pftop" hidden><button class="pfback" id="pfBack">‹ Mein Profil</button><div class="pfttl"><h2 id="pfTitle"></h2><button class="amore pfmore" id="pfMore" title="Mehr" aria-label="Mehr" hidden>⋯</button></div></div>
+      <div id="pfTop" class="pftop" hidden><button class="pfback" id="pfBack">‹ Profil</button><div class="pfttl"><h2 id="pfTitle"></h2><button class="amore pfmore" id="pfMore" title="Mehr" aria-label="Mehr" hidden>⋯</button></div></div>
       <div class="pfgrp" data-pf="act">
         <button class="pfh"><span class="pfi"><svg class="si"><use href="#si-act"/></svg></span><span class="pft">Aktivitäten<small>Gemachte und aufgezeichnete Touren</small></span><b class="pfn" id="pfnAct">0</b><span class="pfa">›</span></button>
         <div class="pfb" hidden>
@@ -1041,7 +1068,7 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
         </div>
       </div>
       <div class="pfgrp" data-pf="friends">
-        <button class="pfh"><span class="pfi"><svg class="si"><use href="#si-users"/></svg></span><span class="pft">Freunde<small>Wer deine Aktivitäten im Feed sieht</small></span><b class="pfn" id="pfnFr">0</b><span class="pfa">›</span></button>
+        <button class="pfh"><span class="pfi"><svg class="si"><use href="#si-users"/></svg></span><span class="pft">Freunde<small>Wer deine Touren auf Home sieht</small></span><b class="pfn" id="pfnFr">0</b><span class="pfa">›</span></button>
         <div class="pfb" hidden><div id="frBox"></div></div>
       </div>
       <div class="pfgrp" data-pf="set">
@@ -1055,11 +1082,14 @@ html,body{height:var(--appH,100%);min-height:100vh;min-height:100dvh}
     <!-- AKTIVITÄT (Detail) -->
     <div class="body" data-pane="act" hidden><div id="actView"></div></div>
 
-    <!-- FEED -->
-    <div class="body" data-pane="feed" hidden>
-      <div class="row" style="margin:0 0 10px;align-items:center"><span class="small" style="flex:1">Deine Aktivitäten und die deiner Freunde</span><button class="btn" id="feedReload">Aktualisieren</button></div>
-      <div id="feedlist" style="display:flex;flex-direction:column;gap:12px"></div>
+    <!-- HOME -->
+    <div class="body home" data-pane="home" hidden>
+      <div class="sec" id="hmSug"></div>
+      <div class="sec" id="hmOpen" hidden></div>
+      <div class="sec"><h2>Freunde unterwegs<button class="tlink" id="feedReload" hidden>Aktualisieren</button></h2><div id="feedlist"></div></div>
+      <p class="hende">Das war alles. Raus mit dir.</p>
     </div>
+    <div class="body" data-pane="pack" hidden><div id="packView"></div></div>
   </aside>
 </div>
 
@@ -3121,7 +3151,7 @@ map.on("click", e => {
   const lr=S.mode==="explore"?12:4; const lab=map.queryRenderedFeatures([[e.point.x-lr,e.point.y-lr],[e.point.x+lr,e.point.y+lr]],{layers:["bf-rest","bf-peak","bf-saddle","bf-peak-o","bf-saddle-o","bf-hut","bf-hut-food","bf-water-label","bf-water-label-n","bf-water-label-big"].filter(l=>map.getLayer(l))});
   if(lab.length){ labelPopup(lab[0],e.lngLat); return; }
   if(S.mode==="explore"){ const lf=map.queryRenderedFeatures([[e.point.x-6,e.point.y-6],[e.point.x+6,e.point.y+6]],{layers:["bf-lift-big","bf-lift-small"].filter(l=>map.getLayer(l))}); if(lf.length){ liftPopup(lf[0],e.lngLat); return; } }
-  if(S.mode==="plan") addWp(e.lngLat);
+  if(S.mode==="plan"){ if(curTab()==="home") switchTab("plan"); addWp(e.lngLat); } // v2184: von Home aus auf die Karte tippen = Planen beginnt
   else if(!NB?.src) exploreTap({lng:e.lngLat.lng,lat:e.lngLat.lat}); // v2091: oranger Punkt/Suche nur, wenn kein Ausgangspunkt gewählt ist
 });
 function fmtOH(o){ if(!o) return ""; const d={Mo:"Mo",Tu:"Di",We:"Mi",Th:"Do",Fr:"Fr",Sa:"Sa",Su:"So",PH:"Feiertag",off:"geschlossen",Jan:"Jän",Feb:"Feb",Mar:"Mär",Apr:"Apr",May:"Mai",Jun:"Jun",Jul:"Jul",Aug:"Aug",Sep:"Sep",Oct:"Okt",Nov:"Nov",Dec:"Dez"}; return String(o).replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|off|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,m=>d[m]).replace(/;\s*/g,"<br>").replace(/24\/7/,"durchgehend geöffnet"); }
@@ -4768,7 +4798,7 @@ async function pfCountsCloud(){ if(typeof sb==="undefined"||!sb||!ACC.user) retu
   try{ const [a,f]=await Promise.all([sb.from("activities").select("id",{count:"exact",head:true}).eq("user_id",me), sb.from("friendships").select("requester",{count:"exact",head:true}).eq("status","accepted")]);
     if(ACC.user?.id!==me) return; if(a.count!=null) $("#pfnAct").textContent=a.count; if(f.count!=null) $("#pfnFr").textContent=f.count; }catch(e){} }
 function renderProfile(){ renderTours(); renderMine(); renderAcc?.(); pfCounts();
-  const v=PF.view; if(v!=="set") SET.view=null; try{ refreshMine(); }catch(_){} $("#pfTop").hidden=!v; if(v) $("#pfTitle").textContent=v==="set"&&SET.view==="konto"?"Konto":PFT[v]; $("#pfBack").textContent=v==="set"&&SET.view?"‹ Einstellungen":"‹ Mein Profil"; $("#pfMore").hidden=v!=="act"&&v!=="gb";
+  const v=PF.view; if(v!=="set") SET.view=null; try{ refreshMine(); }catch(_){} $("#pfTop").hidden=!v; if(v) $("#pfTitle").textContent=v==="set"&&SET.view==="konto"?"Konto":PFT[v]; $("#pfBack").textContent=v==="set"&&SET.view?"‹ Einstellungen":"‹ Profil"; $("#pfMore").hidden=v!=="act"&&v!=="gb";
   $$(".pfgrp").forEach(g=>{ const me=g.dataset.pf===v; g.hidden=!!v&&!me; g.classList.toggle("sub",me); g.querySelector(".pfb").hidden=!me; });
   $$(".pfhome").forEach(e=>e.hidden=!!v);
   if(v==="merk"||v==="gb") paintIcons($(`.pfgrp[data-pf=${v}]`)); if(v==="stat") renderStats2(); if(v==="act") renderMyActs(); if(v==="friends") renderFriends(); if(v==="set") renderSettings(); }
@@ -5627,7 +5657,7 @@ function sgSaveTour(r){
   const full=r.loop&&r.via?there:[...there,...there.slice().reverse()]; const ts=trackStats(full); if(r.vorab&&!ts.up&&r.up) ts.up=ts.down=r.up; // v2181: fertige Linien haben keine Höhen → mitgelieferte Höhenmeter
   const tours=store.get("tours",[]);
   tours.unshift({id:Date.now(),name:tourTitle(acts,sn==="Start"?"":sn.split(",")[0].trim(),r.t.name,r.t.name),date:new Date().toISOString(),wps:wps.map(({lng,lat,act,name})=>({lng,lat,act,name})),fixed:null,track:simplify(full),acts,stats:{m:ts.km*1000,up:ts.up,down:ts.down,h:r.h},src:"entdecken"});
-  if(store.set("tours",tours)) toast(`„${r.t.name}“ gespeichert – zu finden unter Mein Profil → Touren.`);
+  if(store.set("tours",tours)) toast(`„${r.t.name}“ gespeichert – zu finden unter Profil → Touren.`);
 }
 async function sgPlan(r){
   const st=r.start||SG.start, o=r.start?{name:r.startName}:SG.origin; sgShowLines([]); S.fixed=null;
@@ -6057,10 +6087,10 @@ $("#gbView").onclick=async()=>{ const b=map.getBounds(); const bb=[b.getSouth(),
 // Alle bisher gespeicherten Aktivitäten nach Gipfeln durchsuchen (einmalig nachtragen; schon eingetragene Besteigungen werden nicht doppelt gezählt)
 $("#gbScan").onclick=async()=>{ if(!sb||!ACC.user){ toast("Bitte zuerst anmelden."); return; }
   const btn=$("#gbScan"), info=$("#gbScanInfo"); btn.disabled=true; info.textContent="Lade deine Aktivitäten …";
-  try{ const all=[]; for(let from=0;;from+=100){ const {data,error}=await sb.from("activities").select("id,done_at,sport,track,title,visibility,photos,photo_pos,photo_time").eq("user_id",ACC.user.id).order("done_at",{ascending:true}).range(from,from+99); if(error) throw error; all.push(...(data||[])); if((data||[]).length<100) break; }
+  try{ const all=[]; for(let from=0;;from+=100){ const {data,error}=await sb.from("activities").select("id,done_at,sport,track,title,visibility,photos,photo_pos,photo_time,activity_start(track)").eq("user_id",ACC.user.id).order("done_at",{ascending:true}).range(from,from+99); if(error) throw error; all.push(...(data||[])); if((data||[]).length<100) break; }
     let neu=0,wieder=0,fail=0,k=0,nfz=0; const keys=[];
     for(const a of all){ info.textContent=`Prüfe Aktivität ${++k} von ${all.length} … (${neu} neue Gipfel)`;
-      try{ const r=await gbAutoAct({id:a.id,sport:a.sport,done_at:a.done_at,track:a.track},{noLoc:true}); neu+=r.neu.length; wieder+=r.wieder.length; keys.push(...r.keys); }catch(_){ fail++; }
+      try{ const r=await gbAutoAct({id:a.id,sport:a.sport,done_at:a.done_at,track:a.activity_start?.track||a.track},{noLoc:true}); neu+=r.neu.length; wieder+=r.wieder.length; keys.push(...r.keys); }catch(_){ fail++; }
       try{ if(a.photos?.length){ const fz=await fotoZiele(a); nfz+=fz.n; } }catch(_){} } // v2060: Fotos den Gipfeln, Hütten, Seen und Jöchern zuordnen
     info.textContent=all.length?`Fertig: ${neu} neue Gipfel, ${wieder} weitere Besteigungen aus ${all.length} Aktivitäten${nfz?`, ${nfz} Fotos zugeordnet`:""}.${fail?` ${fail} konnten gerade nicht geprüft werden – später nochmal versuchen.`:""}`:"Noch keine Aktivitäten gespeichert.";
     gbLocFill(keys);
@@ -6131,7 +6161,7 @@ $("#save").onclick=()=>dialog(`<h2>Tour speichern</h2><label for="tn" class="sma
   d.querySelector("#ok").onclick=()=>{ const tours=store.get("tours",[]); const t=S.totals;
     tours.unshift({id:Date.now(), name:d.querySelector("#tn").value.trim()||tourName(), date:new Date().toISOString(), wps:S.wps.map(({lng,lat,act,name})=>({lng,lat,act,name})), fixed:S.fixed?{...S.fixed,coords:simplify(S.fixed.coords,1)}:null,
       track:simplify(S.track.map(p=>[p.lng,p.lat,p.ele])), acts:S.legs.map(l=>l.act), stats:{m:t.m,up:t.up,down:t.down,h:t.h}});
-    if(store.set("tours",tours)){ closeDialog(); toast("Tour gespeichert – zu finden unter Mein Profil → Touren."); renderTours(); } };
+    if(store.set("tours",tours)){ closeDialog(); toast("Tour gespeichert – zu finden unter Profil → Touren."); renderTours(); } };
   d.querySelector("#cancel").onclick=closeDialog; });
 function miniSVG(track,color){
   if(!track?.length) return ""; let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity; const k=Math.cos(track[0][1]*Math.PI/180);
@@ -6205,7 +6235,7 @@ async function accSet(u){ const was=ACC.user?.id; ACC.user=u||null;
   ownSwitch(u);
   if(u){ try{ const {data}=await sb.from("profiles").select("*").eq("id",u.id).maybeSingle(); ACC.profile=data||{name:u.email.split("@")[0]}; }catch(e){ ACC.profile={name:u.email.split("@")[0]}; } if(was!==u.id) cloudPull(); }
   else ACC.profile=null;
-  renderAcc(); pfCounts(); pfCountsCloud(); if(!$("[data-pane=feed]").hidden) renderFeed(); }
+  ACC.klar=true; renderAcc(); pfCounts(); pfCountsCloud(); if(!$("[data-pane=home]").hidden) renderHome(was!==ACC.user?.id||!HM.t||!HM.list.length); }
 if(sb){ sb.auth.getSession().then(({data})=>accSet(data.session?.user||null)); sb.auth.onAuthStateChange((ev,ses)=>{ if(ev==="PASSWORD_RECOVERY"){ ACC.recovery=true; setTimeout(()=>{ try{ switchTab("profile"); }catch(e){} },0); } if(ev==="SIGNED_IN"||ev==="SIGNED_OUT"||ev==="USER_UPDATED"||ev==="PASSWORD_RECOVERY") accSet(ses?.user||null); }); }
 function renderAcc(){ const box=$("#accBox"); if(!box) return;
   const pane=$("[data-pane=profile]"); const out=!sb||!ACC.user; pane?.classList.toggle("pfout",out); if(out&&PF.view){ PF.view=null; $$(".pfgrp").forEach(g=>{ g.hidden=false; g.classList.remove("sub"); g.querySelector(".pfb").hidden=true; }); }
@@ -6219,7 +6249,7 @@ function renderAcc(){ const box=$("#accBox"); if(!box) return;
     return; }
   if(!sb){ box.innerHTML=`<div class="small">Anmeldung gerade nicht verfügbar (keine Verbindung).</div>`; return; }
   if(!ACC.user){
-    box.innerHTML=`<div class="accerr" id="accErr" hidden></div><div class="accok" id="accOk" hidden></div><h3>Anmelden</h3><div class="small" style="margin-bottom:4px">Mit Konto siehst du den Feed der Gruppe, kannst Beiträge mit Fotos teilen, und Touren, Merkliste und Gipfelbuch sind auf iPhone und Mac gleich.</div>
+    box.innerHTML=`<div class="accerr" id="accErr" hidden></div><div class="accok" id="accOk" hidden></div><h3>Anmelden</h3><div class="small" style="margin-bottom:4px">Mit Konto siehst du die Touren deiner Freunde, kannst sie packen, und Touren, Merkliste und Gipfelbuch sind auf iPhone und Mac gleich.</div>
       <input type="email" id="accMail" placeholder="E-Mail" autocomplete="email"><input type="password" id="accPw" placeholder="Passwort (mind. 8 Zeichen)" autocomplete="current-password"><button type="button" class="acclink" id="accForgot">Passwort vergessen?</button><input type="text" id="accName" placeholder="Dein Name (nur bei Neu registrieren)" autocomplete="nickname" hidden>
       <div class="row" style="margin-top:6px"><button class="btn primary" id="accIn">Anmelden</button><button class="btn" id="accUp">Neu registrieren</button></div>
       <div class="small" id="accMsg" style="margin-top:6px"></div>`;
@@ -6286,16 +6316,17 @@ document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==
 addEventListener("online",()=>{ if(ACC.user) cloudSync(); });
 
 /* ================= Aktivitäten, Freunde, Einstellungen ================= */
-const ACT_COLS="id,user_id,done_at,title,sport,visibility,description,stats,track,photos,photo_pos,photo_time,start_lat,start_lng,place,activity_private(hr,stats,photos),profiles!activities_user_id_fkey(name,avatar_url),likes(user_id,profiles(name))";
-const VIS={private:{i:si("lock"),l:"Privat",d:"Nur du – in deinem Feed und unter Aktivitäten."},friends:{i:si("users"),l:"Freunde",d:"Du und deine Freunde sehen die Aktivität im Feed."},public:{i:si("globe"),l:"Öffentlich",d:"Freunde sehen sie im Feed. Route und Fotos kommen in die Tourendatenbank und werden bei Entdecken mit deinem Namen und Profilbild vorgeschlagen."}};
+const ACT_COLS="id,user_id,done_at,title,sport,visibility,description,stats,track,photos,photo_pos,photo_time,start_lat,start_lng,place,activity_private(hr,stats,photos),profiles!activities_user_id_fkey(name,avatar_url),likes(user_id,profiles(name)),challenges(user_id,done_at,profiles(name,avatar_url)),activity_start(track,photo_pos)";
+const VIS={private:{i:si("lock"),l:"Privat",d:"Nur du – auf deiner Home-Seite und unter Aktivitäten."},friends:{i:si("users"),l:"Freunde",d:"Du und deine Freunde sehen die Aktivität auf Home."},public:{i:si("globe"),l:"Öffentlich",d:"Freunde sehen sie auf Home. Route und Fotos kommen in die Tourendatenbank und werden bei Entdecken mit deinem Namen und Profilbild vorgeschlagen."}};
 const avHTML=(p,sz="")=>{ const n=(p?.name||"?").trim(); return `<span class="avt ${sz}">${p?.avatar_url?`<img src="${esc(fotoUrl(p.avatar_url))}" alt="">`:esc(n[0]?.toUpperCase()||"?")}</span>`; };
 const sportLabel=k=>ACTS[k]?.label||"Tour";
 const aCol=s=>ACTS[s]?actColor(s):"#c8352b";
 const fmtDT=iso=>{ const d=new Date(iso); return d.toLocaleDateString("de-AT",{day:"2-digit",month:"2-digit",year:"numeric"})+", "+d.toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit"}); };
 // Privater Teil einer Aktivität (Tabelle activity_private, nur Besitzer und Freunde dürfen sie lesen): Puls, Kalorien, für die Öffentlichkeit ausgeblendete Fotos
 function actMerge(a){ if(!a||a._m) return a; a._m=1; const pv=Array.isArray(a.activity_private)?a.activity_private[0]:a.activity_private; delete a.activity_private; a._priv=!!pv; a.hidden=[...(pv?.photos||[])];
-  if(pv){ a.stats={...(a.stats||{}),...(pv.stats||{})}; if(pv.hr?.length&&a.track) a.track=a.track.map((q,i)=>pv.hr[i]!=null?[q[0],q[1],q[2],q[3]??null,pv.hr[i]]:q);
+  if(pv){ a.stats={...(a.stats||{}),...(pv.stats||{})}; if(pv.hr?.length&&a.track&&!a.activity_start?.track) a.track=a.track.map((q,i)=>pv.hr[i]!=null?[q[0],q[1],q[2],q[3]??null,pv.hr[i]]:q);
     const ph=a.photos||[]; a.photos=[...ph,...a.hidden.filter(k=>!ph.includes(k))]; }
+  if(a.activity_start?.track){ a._voll=true; a._pub=a.track; a.track=a.activity_start.track; a.photo_pos=a.activity_start.photo_pos||a.photo_pos; } delete a.activity_start; // v2184: nur der Besitzer bekommt die ganze Route
   return a; }
 // Beim Speichern trennen: öffentlicher Teil ohne Puls/Kalorien, privater Teil mit
 function actSplit(track,stats){ const hr=(track||[]).map(q=>q[4]??null); const tr=(track||[]).map(q=>q.length>4?[q[0],q[1],q[2],q[3]]:q); const st={...(stats||{})}, ps={};
@@ -6330,7 +6361,7 @@ function thEnsure(){ const key=thStyleKey();
   TH.ready=new Promise(res=>{ const go=()=>{ TH.el=document.createElement("div"); TH.el.style.cssText="position:fixed;left:-3000px;top:0;width:480px;height:260px;pointer-events:none;visibility:hidden"; document.body.appendChild(TH.el);
       TH.map=new maplibregl.Map({container:TH.el,style:thStyle(),interactive:false,attributionControl:false,fadeDuration:0,pixelRatio:Math.min(2,devicePixelRatio||1),preserveDrawingBuffer:true,canvasContextAttributes:{preserveDrawingBuffer:true,antialias:true}});
       TH.map.once("load",()=>res()); TH.map.on("error",()=>{}); };
-    if(map.isStyleLoaded()) go(); else map.once("load",go); });
+    const warte=()=>map.isStyleLoaded()?go():setTimeout(warte,150); warte(); }); // v2184: nicht auf „load“ warten – das kommt nur einmal, die Vorschau blieb sonst manchmal für immer leer
   return TH.ready; }
 function thView(tr,W,H){ const bb=bboxOf(tr); const X=(lng,z)=>(lng+180)/360*512*2**z, Y=(lat,z)=>{ const s=Math.sin(lat*Math.PI/180); return (0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*512*2**z; };
   const fx=Math.log2((W*0.78)/Math.max(1e-9,X(bb.max_lng,0)-X(bb.min_lng,0))), fy=Math.log2((H*0.74)/Math.max(1e-9,Y(bb.min_lat,0)-Y(bb.max_lat,0)));
@@ -6344,13 +6375,50 @@ function thBase(tr,W,H){ const v=thView(tr,W,H); const z2=Math.round(v.z*100)/10
     return new Promise(res=>{ TH.q.push({W,H,z:v.z,c,key,res}); thRun(); }); })();
   TH.mem.set(key,pr); return pr; }
 async function thRun(){ if(TH.busy||!TH.q.length) return; TH.busy=true;
-  try{ await thEnsure(); while(TH.q.length){ const j=TH.q.shift(); try{
+  try{ await thEnsure(); while(TH.q.length){ const j=TH.q.shift(); try{ if(j.foto){ j.res(await thFoto(j)); continue; }
         TH.el.style.width=j.W+"px"; TH.el.style.height=j.H+"px"; TH.map.resize(); TH.map.jumpTo({center:j.c,zoom:j.z});
         await new Promise(r=>{ let done=false; const fin=()=>{ if(!done){ done=true; r(); } }; TH.map.once("idle",fin); setTimeout(fin,7000); TH.map.triggerRepaint(); });
         const url=TH.map.getCanvas().toDataURL("image/jpeg",0.82); if(url.length>2000) KV.set("th:"+j.key,url); j.res(url);
       }catch(e){ j.res(null); } } }
   catch(e){ TH.q.splice(0).forEach(j=>j.res(null)); }
   TH.busy=false; }
+/* v2184: fertiges Bild einer Tour aus der unsichtbaren Karte, in 3D (pitch>0, ohne Schriften) oder von oben; die Route wird in „area“ [links,oben,rechts,unten] eingepasst.
+   Blickrichtung: vom Start zum höchsten Punkt, damit der Berg hinten steht. Fertige Bilder bleiben auf dem Gerät gespeichert. */
+const tbMem=new Map();
+function tourBild(tr,col,o){ const {W,H,pitch=0,area=[W*.1,H*.12,W*.9,H*.88]}=o; if(!(tr?.length>1)) return Promise.resolve(null);
+  const key=`tb2:${thStyleKey()}|${W}x${H}|${pitch}|${area.map(Math.round)}|${col}|${tr.length}|`+[0,.25,.5,.75,1].map(f=>tr[Math.round((tr.length-1)*f)].slice(0,2).join()).join(";");
+  if(tbMem.has(key)) return tbMem.get(key);
+  const pr=(async()=>{ const hit=await KV.get(key); if(hit) return hit; const u=await new Promise(res=>{ TH.q.push({foto:1,tr,col,W,H,pitch,area,res}); thRun(); }); if(u) KV.set(key,u); else tbMem.delete(key); return u; })();
+  tbMem.set(key,pr); return pr; }
+const thStill=(m,ms)=>new Promise(r=>{ let z=false; const f=()=>{ if(!z){ z=true; r(); } }; m.once("idle",f); setTimeout(f,ms); m.triggerRepaint(); });
+async function thFoto(j){ const m=TH.map, {W,H,tr,area:A}=j, pr0=m.getPixelRatio(), weg=[]; let hi=0; tr.forEach((p,i)=>{ if((p[2]??-1e9)>(tr[hi][2]??-1e9)) hi=i; });
+  const s=tr[0], t=tr[hi], dx=(t[0]-s[0])*Math.cos(s[1]*Math.PI/180), dy=t[1]-s[1], bearing=j.pitch&&(t[2]-s[2]>80)&&Math.hypot(dx,dy)>.003?Math.atan2(dx,dy)*180/Math.PI:0;
+  try{ TH.el.style.width=W+"px"; TH.el.style.height=H+"px"; m.setPixelRatio(2); m.resize();
+    if(j.pitch){ m.setMaxPitch(80); if(!m.getSource("dem3d")) m.addSource("dem3d",map.getStyle().sources.dem3d); m.setTerrain({source:"dem3d",exaggeration:1.2});
+      m.getStyle().layers.forEach(l=>{ if((l.type==="symbol"||/contour|hoehenl/i.test(l.id))&&l.layout?.visibility!=="none"){ weg.push(l.id); m.setLayoutProperty(l.id,"visibility","none"); } }); }
+    m.addSource("tbr",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"LineString",coordinates:tr.map(p=>[p[0],p[1]])}}});
+    m.addLayer({id:"tbr-c",type:"line",source:"tbr",layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":"#fff","line-width":8}}); m.addLayer({id:"tbr-l",type:"line",source:"tbr",layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":j.col,"line-width":5}});
+    const v=thView(tr,A[2]-A[0],A[3]-A[1]), bb=bboxOf(tr), mitte=[(bb.min_lng+bb.max_lng)/2,(bb.min_lat+bb.max_lat)/2], z0=Math.min(14.5,v.z);
+    const passen=async(n,ms)=>{ for(let k=0;k<n;k++){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; tr.forEach(p=>{ const q=m.project([p[0],p[1]]); x0=Math.min(x0,q.x); x1=Math.max(x1,q.x); y0=Math.min(y0,q.y); y1=Math.max(y1,q.y); });
+      let f=Math.min((A[2]-A[0])/Math.max(1,x1-x0),(A[3]-A[1])/Math.max(1,y1-y0)); f=Math.max(.4,Math.min(3,f)); const z=Math.min(j.pitch?14.6:15.5,m.getZoom()+Math.log2(f)); f=2**(z-m.getZoom());
+      const c=m.unproject([(x0+x1)/2-((A[0]+A[2])/2-W/2)/f,(y0+y1)/2-((A[1]+A[3])/2-H/2)/f]); if(!isFinite(c.lng)||!isFinite(c.lat)) break; m.jumpTo({center:c,zoom:z}); await thStill(m,ms); } };
+    // wie viel der Route verdeckt ein Berg? (Bildpunkt zurück aufs Gelände rechnen und vergleichen)
+    const zu=()=>{ let n=0,g=0; const s=Math.max(1,Math.floor(tr.length/60)), tol=Math.max(120,punktAb([bb.min_lng,bb.min_lat],[bb.max_lng,bb.max_lat])*.04); for(let i=0;i<tr.length;i+=s){ const p=tr[i], q=m.unproject(m.project([p[0],p[1]])); g++; if(punktAb([q.lng,q.lat],p)>tol) n++; } return n/g; };
+    m.jumpTo({center:mitte,zoom:z0,pitch:j.pitch,bearing}); await thStill(m,6000); await passen(2,2500);
+    if(j.pitch){ let best={b:bearing,v:zu()}; if(best.v>.06) for(const d of [50,-50,100,-100]){ m.jumpTo({center:mitte,zoom:z0,bearing:bearing+d}); await thStill(m,1500); await passen(1,1200); const v=zu(); if(v<best.v-.02) best={b:bearing+d,v}; if(v<.03) break; }
+      if(Math.abs(m.getBearing()-best.b)%360>1){ m.jumpTo({center:mitte,zoom:z0,bearing:best.b}); await thStill(m,1500); await passen(2,1500); } j.zu=best; }
+    await passen(1,7000);
+    const u=m.getCanvas().toDataURL("image/jpeg",.86); return u.length>4000?u:null; }
+  finally{ try{ ["tbr-l","tbr-c"].forEach(i=>m.getLayer(i)&&m.removeLayer(i)); m.getSource("tbr")&&m.removeSource("tbr"); if(j.pitch) m.setTerrain(null); weg.forEach(i=>m.getLayer(i)&&m.setLayoutProperty(i,"visibility","visible")); m.jumpTo({pitch:0,bearing:0}); m.setPixelRatio(pr0); }catch(e){} } }
+/* v2184: Start und Ziel verstecken. In „activities“ steht für andere nur die gekürzte Route (300 bis 500 m vorne und hinten fehlen, jedes Mal etwas anders),
+   die ganze Route liegt in „activity_start“, die nur der Besitzer lesen kann. Strecke und Höhenmeter bleiben ganz. */
+const punktAb=(p,q)=>hav({lng:p[0],lat:p[1]},{lng:q[0],lat:q[1]});
+function spurKuerzen(tr){ const r=()=>300+Math.random()*200, a=r(), b=r(), Z=tr[tr.length-1]; let i=0,k=tr.length-1; while(i<k&&punktAb(tr[i],tr[0])<a) i++; while(k>i&&punktAb(tr[k],Z)<b) k--; return k-i>=5?tr.slice(i,k+1):null; }
+function posKuerzen(pos,tr){ if(!pos) return null; const o={}; for(const k in pos) if(punktAb(pos[k],tr[0])>520&&punktAb(pos[k],tr[tr.length-1])>520) o[k]=pos[k]; return Object.keys(o).length?o:null; }
+const ST_KURZ="Die Tour ist zu kurz, um Start und Ziel zu verstecken. Nimm das Häkchen weg oder stell sie auf Privat.";
+const stHTML=(id,an)=>`<div class="visopt"><label><input type="checkbox" id="${id}"${an?" checked":""}><span><b>Start und Ziel verstecken</b><small>Die ersten und letzten 300 bis 500 m sieht niemand außer dir, auch Freunde nicht. Strecke und Höhenmeter zählen trotzdem ganz.</small></span></label></div>`;
+// Haus in der Nähe von Start oder Ziel? Dann ist das Häkchen von selbst gesetzt
+async function hausNah(tr){ const f=async p=>{ const j=await getJSON(`https://photon.komoot.io/reverse?lat=${p[1].toFixed(4)}&lon=${p[0].toFixed(4)}&limit=5`); return (j.features||[]).some(x=>x.properties?.housenumber&&punktAb(x.geometry.coordinates,p)<120); }; const Z=tr[tr.length-1]; return await f(tr[0])||(punktAb(tr[0],Z)>150&&await f(Z)); }
 function drawThumb(cv,tr,col,mark){ if(!cv||!tr?.length) return; const W=Math.round(cv.clientWidth||300),H=Math.round(cv.clientHeight||170), R=2; cv.width=W*R; cv.height=H*R; const g=cv.getContext("2d"); g.scale(R,R);
   const v=thView(tr,W,H);
   const dot=(p,c,r=4.5)=>{ g.fillStyle=c; g.strokeStyle="#fff"; g.lineWidth=2; g.beginPath(); g.arc(v.X(p),v.Y(p),r,0,7); g.fill(); g.stroke(); };
@@ -6470,12 +6538,12 @@ function actPlanIt(a){ clearActPhotos(); map.getSource("actv")?.setData(fc([]));
 async function actDelete(a,onChange){ const {error}=await sb.from("activities").delete().eq("id",a.id); if(error){ toast("Löschen nicht möglich."); return; } deleteFotos(a.photos||[]); toast("Aktivität gelöscht.");
   if(!$("[data-pane=act]").hidden){ actClose(); } onChange?.(); }
 // Detailansicht: Route auf der Karte, unten die Daten
-let actBack="feed", ACT_CUR=null;
+let actBack="home", ACT_CUR=null;
 function actClose(){ clearActPhotos(); map.getSource("actv")?.setData(fc([])); map.getSource("actvp")?.setData(fc([])); ACT_CUR=null; switchTab(actBack); }
 function actOpen(a,onChange,opt={}){
   const cur=$$(".tab").find(t=>t.getAttribute("aria-selected")==="true")?.dataset.tab; if(cur&&cur!=="act") actBack=cur;
   ACT_CUR={a,onChange,opt}; switchTab("act"); const p=a.profiles||{}; const st=a.stats||{}; const own=a.user_id===ACC.user?.id;
-  { const add=fillPhotoPos(a); if(add&&own) sb.from("activities").update({photo_pos:a.photo_pos}).eq("id",a.id).then(()=>{},()=>{}); }
+  { const add=fillPhotoPos(a); if(add&&own){ sb.from("activities").update({photo_pos:a._voll?posKuerzen(a.photo_pos,a.track):a.photo_pos}).eq("id",a.id).then(()=>{},()=>{}); if(a._voll) sb.from("activity_start").update({photo_pos:a.photo_pos}).eq("activity_id",a.id).then(()=>{},()=>{}); } }
   const eles=(a.track||[]).map(x=>x[2]).filter(v=>v!=null); const top=eles.length?Math.max(...eles):null, low=eles.length?Math.min(...eles):null;
   const h=st.h||0, mov=st.mov||0, km=(st.m||0)/1000; const kmh=v=>v>0?(km/v).toLocaleString("de-AT",{maximumFractionDigits:1})+" km/h":"–";
   const row=([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`; const col=(cls,rows,extra="")=>`<div class="scol ${cls}">${rows.map(row).join("")}${extra}</div>`;
@@ -6484,13 +6552,13 @@ function actOpen(a,onChange,opt={}){
   $("#actView").innerHTML=`<div class="ash-head">${avHTML(p)}<div style="flex:1;min-width:0"><div class="ash-t">${esc(a.title||"Tour")}</div><div class="ash-place" data-place>${esc(a.place||"")}</div><div class="small">${esc(own?(ACC.profile?.name||"Du"):p.name||"Mitglied")} · ${fmtDT(a.done_at)} <span title="${esc(VIS[a.visibility]?.l||"")}">${VIS[a.visibility]?.i||""}</span></div></div>
       <button class="amore" id="actMore" title="Mehr">⋯</button><button class="amore" id="actX" title="Schließen">✕</button></div>
     <div class="ash-sport">${ICON[a.sport]||ICON.wandern} ${esc(sportLabel(a.sport))}</div>
-    <div id="actStats">${actStatsHTML(a,!lim)}</div>
+    <div id="actStats">${actStatsHTML(a,!lim)}</div>${packerHTML(a)}${a.track?.length>1?actKnoepfe(a):""}
     <div id="actProfW">${eles.length>1?actProfHTML(a,!lim):""}</div>
     ${a.description?`<p style="white-space:pre-line">${esc(a.description)}</p>`:""}
     ${(a.photos||[]).length?`<div class="aphotos">${photosByTime(a).map((k,i)=>`<img src="${esc(fotoUrl(k))}" data-i="${i}" alt="" loading="lazy">`).join("")}</div>`:""}${own&&(a.photos||[]).some(k=>!a.photo_pos?.[k])?`<div class="small">${(a.photos||[]).filter(k=>!a.photo_pos?.[k]).length} Foto(s) ohne Ort auf der Karte – unter Bearbeiten → Fotos das Foto antippen und auf der Route platzieren.</div>`:""}
     ${opt.like?`<div class="row" style="margin-top:10px;align-items:center">${likeBtn(a)}<span class="small" id="actLikers">${(()=>{ const li=likeInfo(a); return li.n?"Gefällt: "+esc(li.names.join(", ")):""; })()}</span></div>`:""}`;
   if(!a.place) actPlace(a).then(s=>{ const el=$("#actView [data-place]"); if(el&&s) el.textContent=s; });
-  showActOnMap(a); showActPhotos(a); bindActProfile(a,!lim);
+  showActOnMap(a); showActPhotos(a); bindActProfile(a,!lim); actKnoepfeBind($("#actView"),a);
   const v=$("#actView"); bindLike(v,a); v.querySelectorAll("[data-like]").forEach(b=>b.addEventListener("click",()=>setTimeout(()=>{ const li=likeInfo(a); $("#actLikers").textContent=li.n?"Gefällt: "+li.names.join(", "):""; },400)));
   $("#actX").onclick=actClose;
   $("#actMore").onclick=e=>actMenu(a,e.currentTarget,onChange);
@@ -6555,6 +6623,7 @@ function actEdit(a,photosFirst,onChange){
       <div class="small">Die Fotos stehen in der Reihenfolge, in der sie gemacht wurden. ★ macht ein Foto zum Titelbild, ✕ entfernt es, die durchgestrichene Welt blendet es für die Öffentlichkeit aus (Freunde sehen weiter alle Fotos). Foto antippen: Stelle auf der Route festlegen (wird beim Hinzufügen nach Möglichkeit automatisch erkannt).</div><div class="edph" id="aePh"></div>
       <div id="aePl" class="placer" hidden><div class="small"><b>Foto auf der Route platzieren</b> – Regler verschieben</div><div class="plrow"><img id="aePlImg" alt=""><canvas id="aePlCv"></canvas></div><input type="range" id="aePlR" min="0" max="1000" value="500" style="width:100%"><div class="small" id="aePlK"></div><div class="row"><button class="btn primary" id="aePlOk">Fertig</button><button class="btn" id="aePlNo">Ohne Ort</button></div></div>
     </div>
+    ${(a.track||[]).length>1?stHTML("aeH2",a._voll):""}
     <div class="row" style="margin-top:10px"><button class="btn primary" id="ok">Speichern</button><button class="btn" id="cancel">Abbrechen</button></div>`,dlg=>{
     let items=photosByTime(a).map(k=>({key:k,src:fotoUrl(k),pos:a.photo_pos?.[k]||null,t:a.photo_time?.[k]??null,hide:(a.hidden||[]).includes(k)})); let cover=items.find(x=>x.key===(a.photos||[])[0])||items[0]||null; const removed=[]; let plX=null;
     const tr=a.track||[]; const totKm=tr.length>1?trackCum(tr).slice(-1)[0]/1000:0;
@@ -6589,14 +6658,18 @@ function actEdit(a,photosFirst,onChange){
         const stats={...st,...(newTr?{hrAvg:newTr.stats.hrAvg,hrMax:newTr.stats.hrMax}:{})}; if(newTr&&!newTr.stats.hrAvg){ delete stats.hrAvg; delete stats.hrMax; } if(H!=null) stats.h=H; stats.mov=M; const K=num("#aeK",1000), U=num("#aeU"), A=num("#aeA"); if(K!=null) stats.m=K; if(U!=null) stats.up=U; if(A!=null) stats.down=A;
         const row={title:dlg.querySelector("#aeT").value.trim()||"Tour",place:dlg.querySelector("#aeO").value.trim()||null,sport:dlg.querySelector("#aeS").value,done_at:new Date(dlg.querySelector("#aeD").value).toISOString(),description:dlg.querySelector("#aeX").value.trim()||null,visibility:dlg.querySelector("input[name=aeV]:checked").value,stats,photos:cover?[cover.key,...items.filter(x=>x!==cover).map(x=>x.key)]:[],photo_time:(()=>{ const o={}; items.forEach(x=>{ if(x.t!=null) o[x.key]=x.t; }); return Object.keys(o).length?o:null; })(),photo_pos:(()=>{ const o={}; items.forEach(x=>{ if(x.pos) o[x.key]=x.pos; }); return Object.keys(o).length?o:null; })()};
         const allPh=row.photos, hidK=items.filter(x=>x.hide).map(x=>x.key); row.photos=allPh.filter(k=>!hidK.includes(k));
-        const sp=actSplit(newTr?newTr.track:a.track,stats); row.stats=sp.st; const priv={activity_id:a.id,stats:sp.ps,photos:hidK};
-        if(newTr){ const t2=sp.tr; Object.assign(row,{track:t2,start_lat:t2[0][1],start_lng:t2[0][0],...bboxOf(t2)}); priv.hr=sp.hr; }
+        // v2184: Start und Ziel verstecken – für andere die gekürzte Route, die ganze nur für mich
+        const voll=newTr?newTr.track:a.track, weg=!!dlg.querySelector("#aeH2")?.checked, posV=row.photo_pos, neuTr=!!newTr||weg!==!!a._voll, aus=weg?(neuTr?spurKuerzen(voll):a._pub):voll; if(weg&&!aus) throw new Error(ST_KURZ);
+        const sp=actSplit(aus,stats); row.stats=sp.st; const priv={activity_id:a.id,stats:sp.ps,photos:hidK}; if(weg) row.photo_pos=posKuerzen(posV,voll); const posA=row.photo_pos;
+        if(neuTr){ const t2=sp.tr; Object.assign(row,{track:t2,start_lat:t2[0][1],start_lng:t2[0][0],...bboxOf(t2)}); priv.hr=sp.hr; }
+        if(weg){ const {error:e3}=await sb.from("activity_start").upsert({activity_id:a.id,track:voll,photo_pos:posV},{onConflict:"activity_id"}); if(e3) throw e3; }
         const {error}=await sb.from("activities").update(row).eq("id",a.id); if(error) throw error;
+        if(!weg&&a._voll) await sb.from("activity_start").delete().eq("activity_id",a.id);
         { const {error:e2}=await sb.from("activity_private").upsert(priv,{onConflict:"activity_id"}); if(e2) toast("Puls/ausgeblendete Fotos konnten nicht gespeichert werden: "+e2.message,6000); }
-        row.photos=allPh; row.stats=stats; a.hidden=hidK; a._priv=true; if(newTr) row.track=newTr.track;
+        row.photos=allPh; row.stats=stats; a.hidden=hidK; a._priv=true; a._pub=weg?aus:null; a._voll=weg; row.track=voll; row.photo_pos=posV;
         if(removed.length) deleteFotos(removed);
         Object.assign(a,row); closeDialog(); toast("Aktivität gespeichert.");
-        { const fzA={title:row.title,track:a.track,photo_pos:row.photo_pos||{},photo_time:row.photo_time||{}};
+        { const fzA={title:row.title,track:a.track,photo_pos:posA||{},photo_time:row.photo_time||{}};
           fotoZiele({...fzA,visibility:row.visibility,photos:allPh.filter(k=>!hidK.includes(k))},{warten:neu.length>0}).then(()=>hidK.length?fotoZiele({...fzA,visibility:"friends",photos:hidK}):null).catch(()=>{}); } // v2060: Fotos neu zuordnen (neue Fotos, geänderte Stelle oder Sichtbarkeit)
         if(!$("[data-pane=act]").hidden) actOpen(a,onChange,ACT_CUR?.opt||{}); onChange?.();
       }catch(err){ ok.disabled=false; ok.textContent="Speichern"; toast("Speichern nicht möglich: "+(err.message||err)); } };
@@ -6696,7 +6769,7 @@ $("#actFromPlan").onclick=()=>{ if(!ACC.user){ toast("Bitte zuerst anmelden."); 
   const t=S.totals||{}; actDialog({title:tourName(),sport:S.legs[0]?.act||S.act,done_at:new Date().toISOString(),track:simplifyTrack(S.track.map(p=>[p.lng,p.lat,p.ele])),stats:{m:t.m||0,up:t.up||0,down:t.down||0,h:t.h||0}}); };
 // Abschluss-Dialog: Titel, Datum, Sportart, Fotos, Sichtbarkeit
 function actDialog(d){
-  if(!ACC.user){ toast("Bitte zuerst unter Mein Profil anmelden."); switchTab("profile"); return; }
+  if(!ACC.user){ toast("Bitte zuerst unter Profil anmelden."); switchTab("profile"); return; }
   const dt=new Date(d.done_at||Date.now()); const loc=new Date(dt.getTime()-dt.getTimezoneOffset()*60000).toISOString().slice(0,16);
   const vis="public"; /* neue Aktivitäten standardmäßig öffentlich */
   dialog(`<h2>Aktivität speichern${d.queue?` <span class="small">(${d.queue})</span>`:""}</h2>
@@ -6708,9 +6781,11 @@ function actDialog(d){
     <div class="row" style="align-items:center"><label class="btn">${si("camera")} Fotos der Tour hinzufügen<input type="file" id="adF" accept="image/*" multiple hidden></label><span class="small" id="adN"></span></div><div class="edph" id="adPv"></div>
     <div class="small" style="margin-top:6px"><b>Wer darf die Aktivität sehen?</b></div>
     <div class="visopt">${Object.entries(VIS).map(([k,v])=>`<label><input type="radio" name="adV" value="${k}" ${k===vis?"checked":""}><span><b>${v.i} ${v.l}</b><small>${v.d}</small></span></label>`).join("")}</div>
+    ${(d.track||[]).length>1?stHTML("adH",true):""}
     <div class="row"><button class="btn primary" id="ok">Speichern</button><button class="btn" id="cancel">${d.queue?"Überspringen":"Abbrechen"}</button></div>`,dlg=>{
     let imgs=[];
     let cover=null;
+    { const h=dlg.querySelector("#adH"); if(h){ let selbst=false; h.onchange=()=>{ selbst=true; }; hausNah(d.track).then(n=>{ if(!selbst) h.checked=n; }).catch(()=>{}); } } // v2184: kein Haus in der Nähe (z. B. Wanderparkplatz) = Start darf sichtbar bleiben
     const drawAd=()=>{ if(cover&&!imgs.includes(cover)) cover=null; if(!cover) cover=imgs[0]||null; if(cover) cover.hide=false;
       dlg.querySelector("#adPv").innerHTML=imgs.map((x,i)=>`<div class="edi${x.hide?" hid":""}"><img src="${x.data}" alt="">${x===cover?`<span class="tb">Titelbild</span>`:`<button data-star="${i}" title="Als Titelbild">★</button>`}<button data-rm="${i}" class="rm" title="Entfernen">✕</button>${x===cover?"":`<button data-hide="${i}" class="hd${x.hide?" on":""}" title="${x.hide?"Für die Öffentlichkeit ausgeblendet (Freunde sehen es)":"Für die Öffentlichkeit ausblenden"}">${HIDE_IC}</button>`}</div>`).join("");
       dlg.querySelectorAll("#adPv [data-hide]").forEach(b=>b.onclick=()=>{ const x=imgs[+b.dataset.hide]; x.hide=!x.hide; drawAd(); });
@@ -6726,20 +6801,20 @@ function actDialog(d){
     if(d.files?.length) addF(d.files);
     dlg.querySelector("#cancel").onclick=()=>{ closeDialog(); d.onDone?.(); };
     dlg.querySelector("#ok").onclick=async()=>{ const ok=dlg.querySelector("#ok"); ok.disabled=true; ok.textContent="Wird gespeichert …";
-      try{ const v=dlg.querySelector("input[name=adV]:checked").value; store.set("actVis",v);
+      try{ if(dlg.querySelector("#adH")?.checked&&!spurKuerzen(d.track)) throw new Error(ST_KURZ); const v=dlg.querySelector("input[name=adV]:checked").value; store.set("actVis",v);
         if(cover){ imgs=[cover,...imgs.filter(x=>x!==cover)]; } const keys=await uploadFotos(imgs.map(x=>x.data),n=>{ ok.textContent=`Fotos ${n}/${imgs.length} …`; }); /* v2060: 4 gleichzeitig */
-        const tr=d.track; const bb=bboxOf(tr); const doneAt=new Date(dlg.querySelector("#adD").value).toISOString();
+        const tr=d.track, weg=!!dlg.querySelector("#adH")?.checked, aus=weg?spurKuerzen(tr):tr; const bb=bboxOf(aus||tr); const doneAt=new Date(dlg.querySelector("#adD").value).toISOString();
         const photo_pos={}; imgs.forEach((x,i)=>{ const q=photoPosFor({...x.meta,time:x.meta.time||x.t},{track:tr,done_at:doneAt,stats:d.stats}); if(q) photo_pos[keys[i]]=q; }); const photo_time={}; imgs.forEach((x,i)=>{ if(x.t!=null) photo_time[keys[i]]=x.t; });
-        const sp=actSplit(tr,d.stats); const vis2=keys.filter((k,i)=>!imgs[i].hide), hid2=keys.filter((k,i)=>imgs[i].hide);
-        const row={title:dlg.querySelector("#adT").value.trim()||"Tour",sport:dlg.querySelector("#adS").value,done_at:new Date(dlg.querySelector("#adD").value).toISOString(),visibility:v,description:dlg.querySelector("#adX").value.trim()||null,stats:sp.st,track:sp.tr,photos:vis2,photo_pos:Object.keys(photo_pos).length?photo_pos:null,photo_time:Object.keys(photo_time).length?photo_time:null,start_lat:tr[0][1],start_lng:tr[0][0],...bb};
+        const posA=weg?(posKuerzen(photo_pos,tr)||{}):photo_pos, sp=actSplit(aus,d.stats); const vis2=keys.filter((k,i)=>!imgs[i].hide), hid2=keys.filter((k,i)=>imgs[i].hide);
+        const row={title:dlg.querySelector("#adT").value.trim()||"Tour",sport:dlg.querySelector("#adS").value,done_at:new Date(dlg.querySelector("#adD").value).toISOString(),visibility:v,description:dlg.querySelector("#adX").value.trim()||null,stats:sp.st,track:sp.tr,photos:vis2,photo_pos:Object.keys(posA).length?posA:null,photo_time:Object.keys(photo_time).length?photo_time:null,start_lat:aus[0][1],start_lng:aus[0][0],...bb};
         try{ row.place=await Promise.race([placeOf(row.start_lat,row.start_lng),new Promise(r=>setTimeout(()=>r(null),4000))])||null; }catch(_){}
         const {data:ins,error}=await sb.from("activities").insert(row).select("id").single(); if(error) throw error;
-        { const {error:e2}=await sb.from("activity_private").insert({activity_id:ins.id,hr:sp.hr,stats:sp.ps,photos:hid2}); if(e2) toast("Puls/ausgeblendete Fotos konnten nicht gespeichert werden: "+e2.message,6000); }
+        { const {error:e2}=await sb.from("activity_private").insert({activity_id:ins.id,hr:sp.hr,stats:sp.ps,photos:hid2}); if(weg){ const z={activity_id:ins.id,track:tr,photo_pos:Object.keys(photo_pos).length?photo_pos:null}; let q=await sb.from("activity_start").insert(z); if(q.error){ await sleep(1200); q=await sb.from("activity_start").upsert(z,{onConflict:"activity_id"}); } if(q.error) toast("Die ganze Route konnte nicht gesichert werden, gespeichert ist die gekürzte.",7000); } HM.t=0; if(e2) toast("Puls/ausgeblendete Fotos konnten nicht gespeichert werden: "+e2.message,6000); }
         /* v2060: Dialog sofort schließen; Gipfel (Gipfelbuch) und die Zuordnung der Fotos zu Gipfel, Hütte, See oder Joch laufen im Hintergrund weiter */
         closeDialog(); toast(`Gespeichert (${VIS[v].l}). Gipfel und Fotos werden im Hintergrund zugeordnet …`,4500); if(d.onDone) d.onDone(); else { PF.view="act"; switchTab("profile"); }
         (async()=>{ let gbMsg="", fz=null; const spur=d.full||tr;
           try{ gbMsg=gbSummary(await gbAutoAct({id:ins.id,sport:row.sport,done_at:row.done_at,track:spur})); }catch(_){}
-          try{ fz=await fotoZiele({title:row.title,visibility:v,track:spur,photos:vis2,photo_pos,photo_time},{warten:true});
+          try{ fz=await fotoZiele({title:row.title,visibility:v,track:spur,photos:vis2,photo_pos:posA,photo_time},{warten:true});
             if(hid2.length) await fotoZiele({title:row.title,visibility:"friends",track:spur,photos:hid2,photo_pos,photo_time},{warten:true}); }catch(_){} // ausgeblendete Fotos bleiben ohne Ort und Bildadresse
           const fm=fz?.ziele?.length?`Fotos zugeordnet: ${fz.ziele.slice(0,4).join(", ")}${fz.ziele.length>4?" …":""}`:"";
           if(gbMsg||fm) toast([gbMsg,fm].filter(Boolean).join(" · "),8000);
@@ -6787,7 +6862,7 @@ function renderSettings(){ const box=$("#setBox"); if(!box) return;
   $("#setOut").onclick=async()=>{ clearTimeout(syncT); await cloudPush(); await sb.auth.signOut({scope:"local"}); PF.view=null; renderProfile(); toast("Abgemeldet. Deine Daten sind in deinem Konto gespeichert."); };
 }
 
-/* ================= Feed (Aktivitäten von dir und deinen Freunden) ================= */
+/* ================= Fotos hochladen ================= */
 // Fotos liegen im eigenen Cloudflare-Speicher (Westeuropa, 10 GB gratis); hochladen nur angemeldet, über den Vermittler
 async function sbToken(){ const {data:{session}}=await sb.auth.getSession(); if(!session) throw new Error("nicht angemeldet"); return session.access_token; }
 async function uploadFoto(dataUrl){ const tok=await sbToken(); const blob=await (await fetch(dataUrl)).blob();
@@ -6799,28 +6874,224 @@ async function uploadFotos(list,onStep){ const out=new Array(list.length); let i
   catch(e){ i=list.length; await sleep(1500); deleteFotos(out.filter(Boolean)); throw e; }   // v2125: schon hochgeladene Fotos nicht verwaist im Speicher lassen
   return out; }
 async function deleteFotos(keys){ const tok=await sbToken().catch(()=>null); if(!tok) return; for(const k of keys) fetch(FOTO_BASE+"/api/foto?key="+encodeURIComponent(k),{method:"DELETE",headers:{Authorization:"Bearer "+tok}}).catch(()=>{}); }
-$("#feedReload").onclick=()=>renderFeed();
 function resizeImg(file,max=900){ return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>{ const im=new Image(); im.onload=()=>{ const s=Math.min(1,max/Math.max(im.width,im.height)); const c=document.createElement("canvas"); c.width=im.width*s; c.height=im.height*s; c.getContext("2d").drawImage(im,0,0,c.width,c.height); res(c.toDataURL("image/jpeg",.72)); }; im.onerror=rej; im.src=fr.result; }; fr.onerror=rej; fr.readAsDataURL(file); }); }
-async function renderFeed(){
-  const box=$("#feedlist");
-  if(!sb||!ACC.user){ box.innerHTML=`<div class="empty">Der Feed zeigt deine Aktivitäten und die deiner Freunde. Bitte unter <a href="#" id="toAcc">Mein Profil</a> anmelden.</div>`; $("#toAcc").onclick=e=>{ e.preventDefault(); switchTab("profile"); }; return; }
-  box.innerHTML=`<div class="small">Feed wird geladen …</div>`;
-  const ids=[ACC.user.id,...(await friendIds())];
-  const {data,error}=await sb.from("activities").select(ACT_COLS).in("user_id",ids).order("done_at",{ascending:false}).limit(50); (data||[]).forEach(actMerge);
-  if(error){ box.innerHTML=`<div class="empty">Feed gerade nicht erreichbar. <a href="#" id="fr">Nochmal</a></div>`; $("#fr").onclick=e=>{ e.preventDefault(); renderFeed(); }; return; }
-  if(!data.length){ box.innerHTML=`<div class="empty">Noch keine Aktivitäten. Unter Mein Profil → Aktivitäten eine gemachte Tour eintragen (GPX von der Uhr oder eine geplante Tour), unter Freunde Freunde hinzufügen.</div>`; return; }
-  actCards(box,data,renderFeed,{like:true});
-}
-function renderFeedOld(){
-  const feed=store.get("feed",[]); const box=$("#feedlist");
-  if(!feed.length){ box.innerHTML=`<div class="empty">Noch keine Beiträge. Unter <b>Touren</b> eine gespeicherte Tour mit Text und Fotos posten.</div>`; return; }
-  box.innerHTML=feed.map(f=>`<div class="card"><div class="who"><span class="av">${esc((f.who||"?")[0])}</span><span><b style="color:var(--ink)">${esc(f.who)}</b> war ${esc([...new Set(f.tour.acts)].map(a=>ACTS[a]?.label).join(" + "))} unterwegs · ${fmtDate(f.date)}</span></div>
-    <div class="t">${esc(f.tour.name)}</div><div class="m">${fmtKm(f.tour.stats.m)} km · ${fmtInt(f.tour.stats.up)} Hm · ${fmtH(f.tour.stats.h)} h</div>
-    ${f.text?`<div>${esc(f.text)}</div>`:""}${miniSVG(f.tour.track,actColor(f.tour.acts[0]||"wandern"))}
-    ${f.imgs?.length?`<div class="feedimgs">${f.imgs.map(s=>`<img src="${s}" alt="">`).join("")}</div>`:""}
-    <div class="row"><button class="btn danger" data-del="${f.id}">Beitrag löschen</button></div></div>`).join("");
-  box.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ if(b.dataset.sure){ store.set("feed",store.get("feed",[]).filter(x=>x.id!==+b.dataset.del)); renderFeed(); } else { b.dataset.sure=1; b.textContent="Wirklich löschen?"; } });
-}
+/* ================= Home (v2184): Tagesvorschlag, Touren von Freunden, „Pack ich“, Bild zum Teilen =================
+   Ersetzt den Feed. ^ steht für eine Tour („^Zimba“). Packen = Strecke UND Höhenmeter erreichen, der Weg ist frei, mehrere Touren zählen zusammen,
+   14 Tage Zeit, Tempo zählt nie. Zu Fuß nur zu Fuß, Rad nur mit Rad, E-Bike nur mit E-Bike (wird auch in der Datenbank geprüft). */
+const HM={t:0,uid:undefined,list:[],n:10,seq:0,top:0};
+const sportGrp=s=>/^(wandern|bergsteigen|klettersteig|laufen)$/.test(s)?"fuss":/^(mtb|rad)$/.test(s)?"rad":s==="emtb"?"ebike":s;
+const GRP_NUR={fuss:"Nur zu Fuß",rad:"Nur mit dem Rad, ohne Motor",ebike:"Nur mit dem E-Bike"};
+const dachTxt=t=>String(t||"Tour").trim().replace(/^\^+\s*/,"")||"Tour";
+const dachHTML=t=>`<span class="dach">^</span>${esc(dachTxt(t))}`;
+const hStat=(m,up,h)=>`<div class="hst"><span><b>${fmtKm(m||0)}</b> km</span><span><b>${fmtInt(up||0)}</b> hm</span>${h>0?`<span><b>${fmtH(h)}</b> h</span>`:""}</div>`;
+const hWann=iso=>{ const d=new Date(iso), n=Math.round((new Date(new Date().toDateString())-new Date(d.toDateString()))/864e5), u=d.toLocaleTimeString("de-AT",{hour:"numeric",minute:"2-digit"})+" Uhr";
+  return n===0?"Heute, "+u:n===1?"Gestern, "+u:n>1&&n<7?`Vor ${n} Tagen, ${u}`:d.toLocaleDateString("de-AT",{day:"numeric",month:"long",...(d.getFullYear()!==new Date().getFullYear()?{year:"numeric"}:{})})+", "+u; };
+const undList=L=>L.length<2?(L[0]||""):L.slice(0,-1).join(", ")+" und "+L[L.length-1];
+function renderHome(neu){ const uid=ACC.user?.id||null;
+  if(!neu&&HM.uid===uid&&HM.t&&Date.now()-HM.t<180000){ $("[data-pane=home]").scrollTop=HM.top; return; }
+  HM.t=Date.now(); if(HM.uid!==uid){ HM.list=[]; HM.n=10; HM.uid=uid; } homeVorschlag(); homeFeed(); }
+$("#feedReload").onclick=()=>homeFeed();
+async function homeFeed(){ const box=$("#feedlist"), off=$("#hmOpen"), my=++HM.seq;
+  if(sb&&!ACC.klar){ box.innerHTML=`<div class="small">Lädt …</div>`; return; }
+  if(!sb||!ACC.user){ off.hidden=true; $("#feedReload").hidden=true; box.innerHTML=`<div class="hleer">Mit Konto siehst du hier, wo deine Freunde unterwegs waren, und kannst ihre Touren packen.<div class="hact"><button class="tlink pri" id="toAcc">Anmelden</button></div></div>`; $("#toAcc").onclick=()=>switchTab("profile"); return; }
+  $("#feedReload").hidden=false; if(!HM.list.length) box.innerHTML=`<div class="small">Lädt …</div>`;
+  const me=ACC.user.id, fr=await friendIds().catch(()=>[]);
+  const [A,C]=await Promise.all([sb.from("activities").select(ACT_COLS).in("user_id",[me,...fr]).order("done_at",{ascending:false}).limit(50),
+    sb.from("challenges").select(`*,activities(${ACT_COLS})`).eq("user_id",me).is("done_at",null).order("created_at",{ascending:false})]);
+  if(my!==HM.seq) return;
+  if(A.error){ box.innerHTML=`<div class="hleer">Gerade nicht erreichbar.<div class="hact"><button class="tlink pri" id="fr">Nochmal</button></div></div>`; $("#fr").onclick=()=>homeFeed(); return; }
+  HM.list=(A.data||[]).map(actMerge); HM.fr=fr.length; homeListe(); homeOffen((C.data||[]).filter(c=>c.activities)); }
+function homeListe(){ const box=$("#feedlist"), L=HM.list.slice(0,HM.n);
+  if(!L.length){ box.innerHTML=`<div class="hleer">${HM.fr?"Deine Freunde waren noch nicht unterwegs.":"Hol deine Freunde dazu, dann siehst du hier ihre Touren."}<div class="hact"><button class="tlink pri" id="hmFr">Freunde suchen</button></div></div>`; $("#hmFr").onclick=homeZuFreunden; return; }
+  homeKarten(box,L);
+  if(HM.list.length>HM.n){ const b=document.createElement("button"); b.className="tlink hmehr"; b.textContent="Ältere zeigen"; b.onclick=()=>{ HM.n+=10; homeListe(); }; box.appendChild(b); }
+  if(!HM.fr) box.insertAdjacentHTML("beforeend",`<div class="hleer">Mit Freunden macht das mehr Spaß.<div class="hact"><button class="tlink pri" id="hmFr">Freunde suchen</button></div></div>`), $("#hmFr").onclick=homeZuFreunden; }
+function homeZuFreunden(){ switchTab("profile"); try{ PF.view="friends"; renderProfile(); }catch(e){} }
+/* Karte einer Tour: zuerst unsere Karte in 3D mit der Route, danach die Fotos */
+function homeKarten(box,list){ const me=ACC.user?.id;
+  box.innerHTML=list.map((a,i)=>{ const p=a.profiles||{}, own=a.user_id===me, st=a.stats||{}, n=(a.photos||[]).length+1;
+    return `<article class="hcard" data-i="${i}"><div class="hkopf">${avHTML(own?(ACC.profile||p):p)}<div><b>${esc(own?(ACC.profile?.name||"Du"):p.name||"Mitglied")}</b><small>${hWann(a.done_at)}</small></div><span class="hsp" style="color:${aCol(a.sport)}" title="${esc(sportLabel(a.sport))}">${ICON[a.sport]||ICON.wandern}</span>${own?`<button class="amore" data-more title="Bearbeiten, Fotos, Löschen" aria-label="Mehr">⋯</button>`:""}</div>
+      <div class="hmedia"><div class="hmap">${miniSVG(a.track,aCol(a.sport))}</div>${n>1?`<span class="hpos">1 von ${n}</span><button class="hpf prev" data-sl="-1" aria-label="Vorheriges Bild" hidden><i>${HP_L}</i></button><button class="hpf next" data-sl="1" aria-label="Nächstes Bild"><i>${HP_R}</i></button>`:""}</div>
+      <div class="hbody"><h3>${dachHTML(a.title)}</h3>${hStat(st.m,st.up,st.h)}${packerHTML(a)}${actKnoepfe(a)}</div></article>`; }).join("");
+  homeKarten._io?.disconnect(); const io=homeKarten._io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ io.unobserve(e.target); const a=list[+e.target.closest(".hcard").dataset.i]; homeBild(e.target,a); } }),{rootMargin:"250px"});
+  box.querySelectorAll(".hcard").forEach(c=>{ const a=list[+c.dataset.i], md=c.querySelector(".hmedia"), hm=c.querySelector(".hmap"); io.observe(hm);
+    const ord=(a.photos||[]).length?[a.photos[0],...photosByTime(a).filter(k=>k!==a.photos[0])]:[]; let k=0, x0=null, sw=false;
+    const go=d=>{ k=Math.max(0,Math.min(ord.length,k+d)); let im=md.querySelector("img.hfoto"); if(k&&!im){ im=document.createElement("img"); im.className="hfoto"; im.alt=""; md.prepend(im); } if(im){ im.hidden=!k; if(k) im.src=fotoUrl(ord[k-1]); } hm.hidden=!!k;
+      c.querySelector(".hpos").textContent=`${k+1} von ${ord.length+1}`; c.querySelector(".hpf.prev").hidden=!k; c.querySelector(".hpf.next").hidden=k===ord.length; if(ord[k]) new Image().src=fotoUrl(ord[k]); };
+    c.querySelectorAll("[data-sl]").forEach(b=>b.onclick=e=>{ e.stopPropagation(); go(+b.dataset.sl); });
+    if(ord.length){ md.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; sw=false; },{passive:true}); md.addEventListener("touchend",e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40){ sw=true; go(dx<0?1:-1); } });
+      md.addEventListener("click",e=>{ if(sw){ e.stopPropagation(); sw=false; } },true); }
+    c.querySelector("[data-more]")?.addEventListener("click",e=>{ e.stopPropagation(); actMenu(a,e.currentTarget,()=>renderHome(true)); });
+    actKnoepfeBind(c,a); c.onclick=()=>actOpen(a,()=>renderHome(true)); }); }
+const HP_L='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>', HP_R=HP_L.replace("m15 5-7 7 7 7","m9 5 7 7-7 7");
+async function homeBild(el,a){ if(!(a.track?.length>1)) return; const url=await tourBild(a.track,aCol(a.sport),{W:420,H:330,pitch:60}); if(!el.isConnected) return;
+  if(url){ el.innerHTML=`<img src="${url}" alt="Karte mit der Route">`; } else { el.innerHTML="<canvas></canvas>"; drawThumb(el.firstChild,a.track,aCol(a.sport)); } }
+// Wer hat diese Tour gepackt?
+function packerHTML(a){ const L=(a.challenges||[]).filter(c=>c.done_at); if(!L.length) return ""; const me=ACC.user?.id, N=L.map(c=>c.user_id===me?"Du":(c.profiles?.name||"Mitglied").split(" ")[0]).sort((x,y)=>(y==="Du")-(x==="Du"));
+  const wer=N.length>3?N.slice(0,2).join(", ")+` und ${N.length-2} weitere`:undList(N); return `<div class="hgp"><span>${L.slice(0,3).map(c=>avHTML(c.profiles,"s")).join("")}</span>${esc(wer)} ${N.length===1&&N[0]!=="Du"?"hat":N.length===1?"hast":"haben"} es gepackt</div>`; }
+// Textknöpfe unter einer Tour (Home und Detailansicht)
+function actKnoepfe(a){ const me=ACC.user?.id, own=a.user_id===me, C=(a.challenges||[]).find(c=>c.user_id===me), gem=store.get("tours",[]).some(t=>t.von===a.id);
+  return `<div class="hact hlin">${own?"":`<button class="tlink pri" data-h="pack">${si("peak")} ${C?.done_at?"Gepackt":C?"Mein Stand":"Pack ich"}</button><button class="tlink" data-h="merk" aria-pressed="${gem}">${si("bookmark")} ${gem?"Gemerkt":"Merken"}</button>`}${own||a.visibility==="public"?`<button class="tlink${own?"":" re"}" data-h="teil">${si("share")} Teilen</button>`:""}</div>`; }
+function actKnoepfeBind(root,a){ root.querySelectorAll("[data-h]").forEach(b=>b.onclick=e=>{ e.stopPropagation(); const k=b.dataset.h;
+  if(k==="pack") packOpen(a); else if(k==="teil") bildTeilen(a); else if(k==="merk"){ const an=actMerken(a); b.innerHTML=si("bookmark")+(an?" Gemerkt":" Merken"); b.setAttribute("aria-pressed",an); } }); }
+function actMerken(a){ const T=store.get("tours",[]), i=T.findIndex(t=>t.von===a.id); if(i>=0){ T.splice(i,1); store.set("tours",T); renderTours(); toast("Nicht mehr gemerkt."); return false; }
+  const act=ACTS[a.sport]?a.sport:"wandern", st=a.stats||{}, co=a.track.map(c=>[c[0],c[1],c[2]]);
+  T.unshift({id:Date.now(),name:dachTxt(a.title),date:new Date().toISOString(),wps:[],fixed:{name:dachTxt(a.title),coords:co,act},track:simplify(co,Math.max(1,Math.round(co.length/180))),acts:[act],stats:{m:st.m||0,up:st.up||0,down:st.down||0,h:st.h||0},src:"home",von:a.id});
+  if(!store.set("tours",T)) return false; renderTours(); toast("Gemerkt. Du findest die Tour im Profil unter Touren."); return true; }
+
+/* ----- Pack ich ----- */
+const PK={a:null,c:null,L:[],an:new Set(),back:"home"};
+const tag0=t=>{ const d=new Date(t); d.setHours(0,0,0,0); return d; };
+const packSum=L=>L.reduce((s,x)=>({m:s.m+(x.stats?.m||0),up:s.up+(x.stats?.up||0)}),{m:0,up:0});
+const packReicht=(s,z)=>Math.round(s.m/100)>=Math.round(z.m/100)&&Math.round(s.up)>=Math.round(z.up); // gleiche Rundung wie in der Datenbank
+function packFehlt(s,z){ const km=Math.max(0,Math.round(z.m/100)-Math.round(s.m/100))/10, up=Math.max(0,Math.round(z.up)-Math.round(s.up)); return [km?km.toLocaleString("de-AT")+" km":"",up?fmtInt(up)+" hm":""].filter(Boolean).join(" und "); }
+const packTage=c=>Math.max(0,Math.ceil((Date.parse(c.until)-Date.now())/864e5));
+async function packMeine(c){ const {data,error}=await sb.from("activities").select("id,title,sport,stats,done_at,track,visibility,photos,photo_pos,activity_start(track,photo_pos)").eq("user_id",ACC.user.id).gte("done_at",tag0(c.created_at).toISOString()).lte("done_at",c.until).order("done_at",{ascending:false}); if(error) throw error;
+  return (data||[]).map(actMerge).filter(x=>sportGrp(x.sport)===sportGrp(c.sport)); }
+async function homeOffen(L){ const box=$("#hmOpen"); if(!L.length){ box.hidden=true; box.innerHTML=""; return; } const my=HM.seq;
+  let M=[]; try{ const ab=tag0(Math.min(...L.map(c=>Date.parse(c.created_at)))).toISOString(); M=(await sb.from("activities").select("id,sport,stats,done_at").eq("user_id",ACC.user.id).gte("done_at",ab)).data||[]; }catch(e){} if(my!==HM.seq) return;
+  const R=L.map(c=>{ const s=packSum(M.filter(x=>sportGrp(x.sport)===sportGrp(c.sport)&&Date.parse(x.done_at)>=+tag0(c.created_at)&&Date.parse(x.done_at)<=Date.parse(c.until))); return {c,s,ok:packReicht(s,c)}; }).filter(r=>r.ok||Date.parse(r.c.until)>Date.now());
+  box.hidden=!R.length; box.innerHTML=`<h2>Packst du gerade</h2>`+R.map((r,i)=>{ const f=Math.min(1,(Math.min(1,r.s.m/(r.c.m||1))+Math.min(1,r.c.up>=1?r.s.up/r.c.up:1))/2), t=packTage(r.c);
+    return `<button class="hoff" data-i="${i}"><b>${dachHTML(r.c.activities.title)}</b><span class="hbar"><i style="width:${Math.round(f*100)}%"></i></span><small>${r.ok?`<em>Reicht. Trag es ein.</em>`:`Noch ${packFehlt(r.s,r.c)}`}<span>${t===1?"noch 1 Tag":t?`noch ${t} Tage`:""}</span></small></button>`; }).join("");
+  box.querySelectorAll(".hoff").forEach(b=>b.onclick=()=>packOpen(actMerge(R[+b.dataset.i].c.activities))); }
+async function packOpen(a){ if(!ACC.user){ toast("Bitte zuerst anmelden."); switchTab("profile"); return; }
+  if(!(a.stats?.m>0)){ toast("Bei dieser Tour fehlt die Strecke, sie lässt sich nicht packen."); return; }
+  PK.back=$("[data-pane=act]").hidden?(curTab()||PK.back||"home"):"act"; PK.a=a; PK.c=null; PK.L=[]; PK.an.clear(); PK.im=PK.cv=null; $("#packView").innerHTML=`<div class="small">Lädt …</div>`; switchTab("pack"); showActOnMap(a);
+  try{ let {data:c,error}=await sb.from("challenges").select("*").eq("activity_id",a.id).eq("user_id",ACC.user.id).maybeSingle(); if(error) throw error;
+    if(!c){ const r=await sb.from("challenges").insert({activity_id:a.id}).select("*").single(); if(r.error) throw r.error; c=r.data; HM.t=0; a.challenges=[...(a.challenges||[]),{user_id:ACC.user.id,done_at:null,profiles:ACC.profile}]; toast("Angenommen. Du hast 14 Tage Zeit."); }
+    PK.c=c; PK.L=await packMeine(c); if(PK.a!==a) return;
+    // Vorauswahl: eine einzelne Tour, die reicht, sonst alle zusammen
+    if(c.done_at) PK.an=new Set(c.parts||[]); else { const e=PK.L.find(x=>packReicht(packSum([x]),c)); PK.an=new Set(e?[e.id]:PK.L.map(x=>x.id)); }
+    packZeigen(); }catch(e){ if(PK.a!==a) return; console.warn("Packen:",e); $("#packView").innerHTML=`<div class="hleer">Gerade nicht erreichbar.<div class="hact"><button class="tlink pri" id="pkN">Nochmal</button><button class="tlink" id="pkX">Zurück</button></div></div>`; $("#pkN").onclick=()=>packOpen(a); $("#pkX").onclick=packZu; } }
+function packZu(){ const z=PK.back; PK.a=null; if(z!=="act"){ map.getSource("actv")?.setData(fc([])); map.getSource("actvp")?.setData(fc([])); } switchTab(z); if(z==="act"&&ACT_CUR) actOpen(ACT_CUR.a,ACT_CUR.onChange,ACT_CUR.opt); }
+function packZeigen(){ if(PK.cv){ PK.im=PK.cv._thImg; PK.imK=PK.cv._thKey; PK.cv=null; } const {a,c}=PK, W=PK.L.filter(x=>PK.an.has(x.id)), s=packSum(W), ok=packReicht(s,c), fertig=!!c.done_at, aus=!fertig&&Date.parse(c.until)<Date.now(), n=W.length;
+  const fk=Math.min(1.25,s.m/(c.m||1)), fu=Math.min(1.25,c.up>=1?s.up/c.up:(n?1:0)), t=packTage(c), er=(a.profiles?.name||"").split(" ")[0];
+  const kopf=fertig?["Gepackt","Am "+new Date(c.done_at).toLocaleDateString("de-AT",{day:"numeric",month:"long"})+(n>1?` in ${n} Etappen`:"")]:ok?[`Reicht für ${dachHTML(a.title)}`,n>1?`Geschafft in ${n} Etappen`:"Mit einer Tour geschafft"]:aus?["Die Zeit ist um",`Es fehlten ${packFehlt(s,c)}`]:n?["Da fehlt noch was",`Noch ${packFehlt(s,c)}`]:[dachHTML(a.title),`${fmtKm(c.m)} km und ${fmtInt(c.up)} hm warten auf dich`];
+  const tri=(x,y,st)=>`<path d="M${75-52*x} 100 75 ${100-70*y} ${75+52*x} 100" ${st}/>`;
+  const bar=(v,z,e,f)=>`<div><div class="pkz"><b>${v}</b><span>von ${z} ${e}</span></div><div class="hbar"><i style="width:${Math.min(100,Math.round(z==="0"?100:f*100))}%"></i></div></div>`;
+  $("#packView").innerHTML=`<div class="pkm"><canvas></canvas></div><div class="pkh"><div><h3>${kopf[0]}</h3><p>${kopf[1]}</p></div><svg viewBox="8 8 134 94" aria-hidden="true">${n?tri(Math.max(.12,fk),Math.max(.12,fu),'class="ich"'):""}${tri(1,1,'class="ziel"')}</svg><button class="amore" id="pkX" title="Schließen" aria-label="Schließen">✕</button></div>
+    <div class="pkb">${bar(fmtKm(s.m),fmtKm(c.m),"km",fk)}${bar(fmtInt(s.up),fmtInt(c.up),"hm",fu)}</div>
+    <div class="sec"><h2>Womit packst du es?</h2>${PK.L.length?PK.L.map(x=>`<button class="pkt" data-id="${x.id}" aria-pressed="${PK.an.has(x.id)}"${fertig?" disabled":""}><canvas></canvas><span><b>${esc(dachTxt(x.title))}</b><small>${fmtKm(x.stats?.m||0)} km, ${fmtInt(x.stats?.up||0)} hm</small></span><i>${si("haken")}</i></button>`).join(""):`<p class="small">Noch keine passende Tour seit ${tag0(c.created_at)>=tag0(Date.now())?"heute":"dem "+new Date(c.created_at).toLocaleDateString("de-AT",{day:"numeric",month:"long"})}. Such dir eine aus und geh los, danach trägst du sie hier ein.</p>`}</div>
+    <div class="hact">${fertig?`<button class="tlink pri" id="pkT">${si("share")} Bild teilen</button>`:ok?`<button class="tlink pri" id="pkOk">${si("peak")} Als gepackt eintragen</button>`:aus?`<button class="tlink pri" id="pkNeu">Nochmal versuchen</button>`:`<button class="tlink pri" id="pkPlan">Tour planen</button><button class="tlink" id="pkEin">Tour eintragen</button>`}${fertig?"":`<button class="tlink re" id="pkWeg">Doch nicht</button>`}</div>
+    <p class="small pkn">${GRP_NUR[sportGrp(c.sport)]||"Nur mit derselben Sportart"}${er&&!fertig?`, weil ${esc(er)} auch so unterwegs war`:""}. Der Weg ist frei, mehrere Touren zählen zusammen.${fertig?"":` ${t===1?"Noch 1 Tag":t?`Noch ${t} Tage`:"Keine Tage mehr"}, Tempo zählt nicht.`}${!fertig&&(/^(klettersteig|bergsteigen)$/.test(a.sport)||c.up>=1500)?" Du musst nicht auf denselben Berg. Nimm Touren, die du sicher schaffst.":""}</p>`;
+  const v=$("#packView"); $("#pkX").onclick=packZu; if(innerWidth<=760){ const cv=v.querySelector(".pkm canvas"); cv._thImg=PK.im; cv._thKey=PK.imK; requestAnimationFrame(()=>drawThumb(cv,a.track,aCol(a.sport))); PK.cv=cv; } // am Handy verdeckt der Planer die Karte, darum hier nochmal
+  v.querySelectorAll(".pkt").forEach(b=>{ const x=PK.L.find(y=>y.id===b.dataset.id); requestAnimationFrame(()=>drawThumb(b.querySelector("canvas"),x.track,aCol(x.sport))); b.onclick=()=>{ PK.an.has(x.id)?PK.an.delete(x.id):PK.an.add(x.id); packZeigen(); }; });
+  const kl=(id,f)=>{ const b=$(id); if(b) b.onclick=f; };
+  kl("#pkPlan",()=>{ PK.a=null; map.getSource("actv")?.setData(fc([])); map.getSource("actvp")?.setData(fc([])); S.act=ACTS[c.sport]?c.sport:"wandern"; store.set("act",S.act); renderActs(); switchTab("plan"); setMode("plan"); toast(`Plan dir eine Tour mit ${fmtKm(c.m)} km und ${fmtInt(c.up)} hm, oder mehrere kleinere.`,6000); });
+  kl("#pkEin",()=>{ PK.a=null; map.getSource("actv")?.setData(fc([])); map.getSource("actvp")?.setData(fc([])); PF.view="act"; switchTab("profile"); toast("Lade hier die Tour von deiner Uhr, dann zählt sie mit.",5000); });
+  kl("#pkT",()=>{ const x=W[0]; if(x) bildTeilen(x); else toast("Die Tour dazu gibt es nicht mehr."); });
+  kl("#pkOk",async e=>{ e.currentTarget.disabled=true; const {data,error}=await sb.from("challenges").update({done_at:new Date().toISOString(),parts:W.map(x=>x.id)}).eq("id",c.id).select("*").single(); if(error){ toast("Eintragen nicht möglich: "+error.message,5000); packZeigen(); return; }
+    PK.c=data; HM.t=0; a.challenges=[...(a.challenges||[]).filter(x=>x.user_id!==ACC.user.id),{user_id:ACC.user.id,done_at:data.done_at,profiles:ACC.profile}]; packZeigen(); toast(`Gepackt. ^${dachTxt(a.title)} gehört dir.`,4500); });
+  kl("#pkWeg",async()=>{ const {error}=await sb.from("challenges").delete().eq("id",c.id); if(error){ toast("Gerade nicht möglich."); return; } a.challenges=(a.challenges||[]).filter(x=>x.user_id!==ACC.user.id); HM.t=0; packZu(); });
+  kl("#pkNeu",async()=>{ await sb.from("challenges").delete().eq("id",c.id); a.challenges=(a.challenges||[]).filter(x=>x.user_id!==ACC.user.id); const b=PK.back; await packOpen(a); PK.back=b; }); }
+
+/* ----- Heute passt: Vorschlag aus den fertig berechneten Touren in der Nähe, geprüft mit dem Wetter -----
+   Regeln: Dauer passt in den Rest des Tages (vor Sonnenuntergang zurück), kein Regen, kein Gewitter, kein starker Wind, kein Schnee am Ziel;
+   Dezember bis April nur Ziele bis 1400 m und keine Bergtouren. Geht heute nichts mehr, wird morgen vorgeschlagen. */
+const HV={seq:0,L:[],i:0,ort:null,W:new Map(),tag:0};
+const HV_TXT={wandern:"Wanderung",bergsteigen:"Bergtour",laufen:"Laufrunde",bh:"E-Bike und zu Fuß",rad:"Radtour",emtb:"Mit dem E-Bike"};
+const hvWinter=()=>/^(11|0|1|2|3)$/.test(String(new Date().getMonth())); // Dezember bis April
+const hvZufall=s=>{ let h=2166136261; for(const c of s){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return ((h>>>0)%10007)/10007; };
+const ortKurz=s=>String(s||"").split(",")[0].replace(/^Gemeinde /,"").trim();
+async function hvOrt(){ const o=store.get("homeOrt",null); if(o) return o;
+  if(await geoState()==="granted"){ const p=await new Promise(r=>navigator.geolocation.getCurrentPosition(x=>r({lat:x.coords.latitude,lng:x.coords.longitude}),()=>r(null),{maximumAge:36e5,timeout:6000})); if(p) return {...p,name:ortKurz(await placeOf(p.lat.toFixed(3),p.lng.toFixed(3)))||"deinen Standort"}; }
+  const c=map.getCenter(); return {lat:c.lat,lng:c.lng,mitte:1,name:ortKurz(await placeOf(c.lat.toFixed(3),c.lng.toFixed(3)))||"die Kartenmitte"}; }
+async function hvTouren(o){ const heute=ymdLocal(Date.now()), key=`hv2:${heute}:${o.lat.toFixed(2)},${o.lng.toFixed(2)}:${o.mitte?1:0}`, hit=await KV.get(key); if(hit?.length) return hit; if(!KS.ok) return [];
+  const UM=13000, kx=111320*Math.cos(o.lat*Math.PI/180), ids=[]; for(let x=Math.floor((o.lng-UM/kx)/VT_ZELLE);x<=Math.floor((o.lng+UM/kx)/VT_ZELLE);x++) for(let y=Math.floor((o.lat-UM/110540)/VT_ZELLE);y<=Math.floor((o.lat+UM/110540)/VT_ZELLE);y++) ids.push([x,y]);
+  const pf=paceF(), we=/^(0|6)$/.test(String(new Date().getDay())), MAX=we?6:4.5, winter=hvWinter(), all=(await pool(ids,6,([x,y])=>vtZelle(x,y))).flatMap(z=>z||[]);
+  const nah=x=>hav(o,{lat:x.t.la,lng:x.t.lo}), wert=x=>hvZufall(heute+x.a+x.t.id)-(x.t.w?.35:0)-(x.t.el||0)/7000+nah(x)/UM*.45+(x.str||0)/1000*.4+(x.t.ty==="peak"||x.t.ty==="hut"?0:.15)-(x.s.k==="Wanderparkplatz"?.15:0);
+  const gut=all.filter(x=>HV_TXT[x.a]&&!(winter&&((x.t.el||0)>1400||x.a==="bergsteigen"||x.t.ty==="peak"&&x.up>600))&&!PK_NICHT.test(x.s?.n||"")&&nah(x)<=UM&&x.h*pf>=(x.a==="laufen"?.5:winter?.7:1)&&x.h*pf<=(x.a==="laufen"?2.2:MAX)&&(x.a!=="bergsteigen"||x.t.ty==="peak")&&(x.a!=="rad"||x.t.ty!=="hut"||x.rs)&&(x.a!=="bh"||x.b.footUp<=900));
+  const namen=new Set(), je={}; for(const a of Object.keys(HV_TXT)){ if(a==="emtb") continue; je[a]=[]; for(const x of gut.filter(x=>x.a===a).map(x=>[wert(x),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1])){ if(je[a].length>=5) break; const k=x.t.n.toLowerCase(); if(namen.has(k)) continue; namen.add(k); je[a].push(x); } }
+  const out={}; for(const a in je){ out[a]=(await Promise.all(je[a].map(async x=>{ const ll=await vtLinien(x._z), l=ll?.[x._i]; if(!l) return null; const r=vtForm(x,l); r.typ=a; r.kmT=x.km*2; r.up=(x.up||0)+(x.dn||0); return r; }))).filter(Boolean); }
+  // E-Bike ab dem Ort (z. B. zu einer Alpe): Ziel steht fest, die Route wird erst beim Zeigen gerechnet
+  out.emtb=[]; if(!o.mitte){ const e0=await demEle(o.lng,o.lat,12).catch(()=>null); for(const x of all.filter(x=>x.a==="wandern"&&x.t.ty==="hut"&&x.t.el<=(winter?1200:1700)&&x.t.el-(e0??600)>=250&&nah(x)>=2500&&nah(x)<=10000).map(x=>[hvZufall(heute+"e"+x.t.id)-(x.t.w?.3:0),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1])){ if(out.emtb.length>=4) break; const k=x.t.n.toLowerCase(); if(namen.has(k)) continue; namen.add(k);
+      out.emtb.push({typ:"emtb",act:"emtb",offen:1,start:{lng:o.lng,lat:o.lat},startName:o.name,t:{id:x.t.id,name:x.t.n,type:"hut",lat:x.t.la,lng:x.t.lo,ele:x.t.el,tags:{name:x.t.n}},h:1.5}); } }
+  // Reihenfolge: was man selbst oft macht zuerst, sonst jeden Tag anders gemischt
+  const oft={}; (store.get("activities",[])||[]).forEach(a=>{ const k=({klettersteig:"bergsteigen",mtb:"emtb"})[a.act]||a.act; oft[k]=(oft[k]||0)+1; }); const N=Object.values(oft).reduce((p,q)=>p+q,0)||1;
+  const A=Object.keys(out).map(a=>[hvZufall(heute+a)-(oft[a]||0)/N*.7,a]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]), L=[]; for(let i=0;i<5;i++) for(const a of A) if(out[a][i]) L.push(out[a][i]);
+  if(L.length) KV.set(key,L); return L; }
+async function hvWetter(L,o){ const key=`hvw2:${ymdLocal(Date.now())}:${Math.floor(new Date().getHours()/2)}:${o.lat.toFixed(2)},${o.lng.toFixed(2)}:${L.length}`; let j=await KV.get(key);
+  if(!j){ const v=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${L.map(r=>r.t.lat.toFixed(3)).join(",")}&longitude=${L.map(r=>r.t.lng.toFixed(3)).join(",")}&elevation=${L.map(r=>Math.round(r.t.ele||1000)).join(",")}&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_gusts_10m,cape,snow_depth&daily=sunset&timezone=Europe%2FVienna&forecast_days=2`); j=Array.isArray(v)?v:[v]; KV.set(key,j); }
+  return j; }
+// passt die Tour an diesem Tag (0 = heute, 1 = morgen)?
+function hvPasst(r,w,tag){ const h=w?.hourly; if(!h) return null; const n=new Date(), sun=w.daily.sunset[tag], unter=+sun.slice(11,13)+ +sun.slice(14,16)/60, winter=hvWinter();
+  const v=tag?9:Math.max(9,Math.ceil(n.getHours()+n.getMinutes()/60+.75)), b=v+r.h*1.15+.3, I=[]; for(let k=v;k<=Math.min(23,Math.ceil(b));k++) I.push(tag*24+k); const mx=f=>Math.max(0,...I.map(i=>h[f][i]||0)), su=f=>I.reduce((s,i)=>s+(h[f][i]||0),0);
+  let ab=null; for(let k=v;k<=21;k++){ const i=tag*24+k; if((h.precipitation[i]||0)>.15&&(h.precipitation_probability[i]??50)>=35){ ab=k; break; } }
+  const m=tag*24+Math.min(23,Math.round((v+Math.min(b,20))/2)), schnee=h.snow_depth?.[I[0]||0]||0, spitz=r.t.type==="peak"||r.typ==="bergsteigen", rad=/^(emtb|rad|bh)$/.test(r.typ);
+  const zeit=b<=unter-.4, trocken=su("precipitation")<=.8&&mx("weather_code")<95&&mx("cape")<1000, wind=mx("wind_gusts_10m")<=(spitz?50:65), kalt=(h.temperature_2m[m]??5)>=(rad?1:-8);
+  const weiss=schnee<=(rad||r.typ==="laufen"?.02:spitz?.08:.2)&&!(winter&&((r.t.ele||0)>1400||r.typ==="bergsteigen"));
+  return {ok:zeit&&trocken&&wind&&kalt&&weiss,zeit,weiss,t:Math.round(h.temperature_2m[m]??0),code:h.weather_code[m]??3,txt:ab==null?"trocken":ab<=v?"Niederschlag":`trocken bis ${ab} Uhr`}; }
+async function homeVorschlag(neu){ const box=$("#hmSug"), my=++HV.seq; if(!box.querySelector(".hcard")||neu) box.innerHTML=`<h2>Heute passt</h2><div class="hcard hwart"></div>`;
+  try{ const o=await hvOrt(); if(my!==HV.seq) return; HV.ort=o; const L=await hvTouren(o); if(my!==HV.seq) return; if(!L.length) return hvLeer("In dieser Gegend gibt es noch keine fertigen Touren.");
+    let W=null; try{ W=await hvWetter(L,o); }catch(e){} if(my!==HV.seq) return; HV.W=new Map(); HV.tag=0; HV.i=0;
+    if(!W) HV.L=L; else for(const tag of [0,1]){ const g=L.map((r,i)=>[r,hvPasst(r,W[i],tag)]), ok=g.filter(x=>x[1]?.ok); if(ok.length||tag){ HV.tag=tag; HV.L=ok.map(x=>x[0]); ok.forEach(x=>HV.W.set(x[0],x[1])); if(!ok.length){ HV.rest=g.filter(x=>x[1]&&x[1].weiss&&x[1].zeit); HV.rest.forEach(x=>HV.W.set(x[0],x[1])); } break; } }
+    if(!HV.L.length) return hvLeer("Heute und morgen passt das Wetter für keine Tour so richtig.",HV.rest?.length); if(HV.L[0].offen){ const k=HV.L.findIndex(r=>!r.offen); if(k>0) HV.L.unshift(HV.L.splice(k,1)[0]); } await hvZeigen(my);
+  }catch(e){ console.warn("Vorschlag:",e); if(my===HV.seq) hvLeer("Der Vorschlag lässt sich gerade nicht laden."); } }
+function hvOrtZeile(){ return `<div class="hort">Rund um ${esc(HV.ort?.name||"?")}<button class="tlink" id="hvOrtB">Ändern</button></div>`; }
+function hvLeer(t,trotz){ $("#hmSug").innerHTML=`<h2>Heute passt</h2><div class="hleer">${t}${trotz?`<div class="hact"><button class="tlink pri" id="hvTr">Trotzdem zeigen</button></div>`:""}</div>${hvOrtZeile()}`; const b=$("#hvTr"); if(b) b.onclick=()=>{ HV.L=HV.rest.map(x=>x[0]); HV.i=0; hvZeigen(HV.seq); }; $("#hvOrtB").onclick=hvOrtWahl; }
+// Tour an der Reihe zeigen; E-Bike-Route wird jetzt gerechnet, Gesperrtes übersprungen
+async function hvZeigen(my){ const box=$("#hmSug"); for(let z=0;z<HV.L.length;z++){ const r=HV.L[HV.i%HV.L.length]; let ok=true;
+    if(r.offen){ const te=await (r.vor||sgRoute(r.start,r.t,"emtb").catch(()=>null)); r.vor=null; if(my!==HV.seq) return; if(!te||te.km>17||te.up<150) ok=false; else { Object.assign(r,{offen:0,route:te,h:te.h,kmT:te.km*2,up:te.up+te.down,lines:[{coords:te.L.coords,col:actColor("emtb")}]}); } }
+    else if(!r.frei){ try{ for(const l of r.lines) if(await sgGesperrt({coords:l.coords},r.b?(l===r.lines[0]?"emtb":"bergsteigen"):r.act)){ ok=false; break; } }catch(e){} if(my!==HV.seq) return; r.frei=ok; }
+    if(ok){ hvKarte(r); return; } HV.L.splice(HV.i%HV.L.length,1); z=-1; }
+  hvLeer("Gerade gibt es keinen passenden Vorschlag."); }
+function hvKarte(r){ const box=$("#hmSug"), w=HV.W.get(r), a=r.b?"emtb":r.act, sn=r.startName||"Start", tr=r.lines.flatMap(l=>l.coords); HV.r=r;
+  box.innerHTML=`<h2>${HV.tag?"Morgen passt":"Heute passt"}${w?`<span class="hwx">${si(w.code<=2?"sun":"cloud")}${w.t} Grad, ${w.txt}</span>`:""}</h2>
+    <article class="hcard"><div class="hvm"><canvas></canvas></div><div class="hbody"><h3 class="kl">${dachHTML(r.t.name)}</h3><p class="hsub">${HV_TXT[r.typ]} ab ${esc(sn)}</p>${hStat(r.kmT*1000,Math.round(r.up/5)*5,r.h)}
+    <div class="hact"><button class="tlink pri" id="hvA">Ansehen</button><button class="tlink" id="hvM">Merken</button>${HV.L.length>1?`<button class="tlink re grau" id="hvN">Andere Tour</button>`:""}</div></div></article>${hvOrtZeile()}`;
+  requestAnimationFrame(()=>drawThumb(box.querySelector("canvas"),tr,actColor(a)));
+  $("#hvA").onclick=box.querySelector(".hvm").onclick=()=>hvPlan(r); $("#hvOrtB").onclick=hvOrtWahl;
+  $("#hvM").onclick=e=>{ sgSaveTour(r); renderTours(); e.currentTarget.textContent="Gemerkt"; e.currentTarget.disabled=true; };
+  { const v=HV.L[(HV.i+1)%HV.L.length]; if(v?.offen&&!v.vor) v.vor=sgRoute(v.start,v.t,"emtb").catch(()=>null); } // die nächste E-Bike-Route schon im Hintergrund rechnen
+  const n=$("#hvN"); if(n) n.onclick=()=>{ HV.i=(HV.i+1)%HV.L.length; n.disabled=true; n.textContent="Sucht …"; hvZeigen(HV.seq); }; }
+function hvPlan(r){ const st=r.start, sn=r.startName||"Start", a=r.act; S.fixed=null;
+  if(r.b){ const e={lng:r.b.end.lng,lat:r.b.end.lat,name:"Rad abstellen"}; S.wps=[{...st,act:"emtb",name:sn},{...e,act:"emtb"},{lng:r.t.lng,lat:r.t.lat,act:"bergsteigen",name:r.t.name},{...e,act:"bergsteigen"},{lng:st.lng,lat:st.lat,act:"emtb",name:sn}]; }
+  else { S.wps=[{lng:st.lng,lat:st.lat,act:a,name:sn},{lng:r.t.lng,lat:r.t.lat,act:a,name:r.t.name},{lng:st.lng,lat:st.lat,act:a,name:sn}]; S.act=a; store.set("act",a); renderActs(); }
+  changed(); switchTab("plan"); setMode("plan"); const b=new maplibregl.LngLatBounds(); r.lines.forEach(l=>l.coords.forEach(c=>b.extend([c[0],c[1]])));
+  const mob=innerWidth<=760, ph=mob?(document.querySelector(".panel")?.getBoundingClientRect().height||0):0; map.fitBounds(b,{padding:mob?{top:80,bottom:Math.min(innerHeight*.6,ph)+30,left:40,right:40}:sgPad(),maxZoom:14}); }
+// Ort für die Vorschläge wählen
+function hvOrtWahl(){ dialog(`<h2>Vorschläge rund um</h2><input type="search" id="hoQ" placeholder="Ort suchen" autocomplete="off"><div id="hoR" class="hor"></div><div class="hact"><button class="tlink pri" id="hoM">Mein Standort</button><button class="tlink" id="hoK">Mitte der Karte</button><button class="tlink re grau" id="cancel">Schließen</button></div>`,d=>{
+  const nimm=o=>{ store.set("homeOrt",o); closeDialog(); homeVorschlag(true); }, q=d.querySelector("#hoQ"); let t; d.querySelector("#cancel").onclick=closeDialog;
+  q.oninput=()=>{ clearTimeout(t); const v=q.value.trim(); if(v.length<2){ d.querySelector("#hoR").innerHTML=""; return; } t=setTimeout(async()=>{ try{ const c=map.getCenter(), j=await getJSON(`https://photon.komoot.io/api/?q=${encodeURIComponent(v)}&lat=${c.lat.toFixed(2)}&lon=${c.lng.toFixed(2)}&limit=6&lang=de&osm_tag=place`); if(q.value.trim()!==v) return;
+      d.querySelector("#hoR").innerHTML=(j.features||[]).map((f,i)=>`<button data-i="${i}"><b>${esc(f.properties.name||"")}</b> <small>${esc([f.properties.county,f.properties.state,f.properties.country].filter(Boolean).slice(0,2).join(", "))}</small></button>`).join("")||`<div class="small">Nichts gefunden.</div>`;
+      d.querySelectorAll("#hoR [data-i]").forEach(b=>b.onclick=()=>{ const f=j.features[+b.dataset.i], [lng,lat]=f.geometry.coordinates; nimm({lng,lat,name:f.properties.name}); }); }catch(e){ d.querySelector("#hoR").innerHTML=`<div class="small">Suche gerade nicht erreichbar.</div>`; } },300); };
+  d.querySelector("#hoK").onclick=async()=>{ const c=map.getCenter(); nimm({lat:c.lat,lng:c.lng,mitte:1,name:ortKurz(await placeOf(c.lat.toFixed(3),c.lng.toFixed(3)))||"die Kartenmitte"}); };
+  d.querySelector("#hoM").onclick=e=>{ const b=e.currentTarget; if(!navigator.geolocation){ toast("Dieses Gerät gibt keinen Standort heraus."); return; } b.disabled=true; navigator.geolocation.getCurrentPosition(async x=>{ const p={lat:x.coords.latitude,lng:x.coords.longitude}; nimm({...p,name:ortKurz(await placeOf(p.lat.toFixed(3),p.lng.toFixed(3)))||"deinen Standort"}); },()=>{ b.disabled=false; toast("Standort nicht freigegeben. Such stattdessen deinen Ort."); },{timeout:9000,maximumAge:6e5}); }; }); }
+
+/* ----- Bild zum Teilen: Karte in 3D, von oben oder ein Foto; unten das echte Höhenprofil der Tour ----- */
+async function bildLaden(src){ const im=new Image(); im.crossOrigin="anonymous"; await new Promise((r,x)=>{ im.onload=r; im.onerror=x; im.src=src; }); return im; }
+async function bildMalen(cv,a,art,foto){ const W=1080,H=1920,g=cv.getContext("2d"), tr=a.track||[], st=a.stats||{}, col=aCol(a.sport), DU="#26372d", BASIS=1445;
+  await Promise.all(["700 100px 'Barlow Condensed'","600 40px 'Barlow Condensed'","500 36px 'Barlow'"].map(f=>document.fonts.load(f).catch(()=>{})));
+  let im=null; try{ if(art==="foto") im=foto; else { const u=await tourBild(tr,col,{W:540,H:960,pitch:art==="3d"?58:0,area:[50,105,490,545]}); if(u) im=await bildLaden(u); } }catch(e){}
+  g.fillStyle="#dfe6d3"; g.fillRect(0,0,W,H); if(im){ const s=Math.max(W/im.width,(art==="foto"?1500:H)/im.height), w=im.width*s, h=im.height*s; g.drawImage(im,(W-w)/2,art==="foto"?(1500-h)/2:(H-h)/2,w,h); }
+  // Höhenprofil als Oberkante der dunklen Fläche
+  const c=trackCum(tr), L=c[c.length-1]||1, E=tr.map((p,i)=>[c[i]/L,p[2]]).filter(p=>p[1]!=null), P=[]; if(E.length>3) for(let k=0,j=0;k<=140;k++){ const f=k/140; while(j<E.length-1&&E[j][0]<f) j++; P.push(E[j][1]); }
+  const Q=P.map((v,i)=>{ let s=0,n=0; for(let j=Math.max(0,i-1);j<=Math.min(P.length-1,i+1);j++){ s+=P[j]; n++; } return s/n; }), lo=Math.min(...Q), hi=Math.max(...Q), amp=Q.length?Math.min(330,Math.max(25,(hi-lo)*.75)):0;
+  const linie=()=>{ g.beginPath(); if(!Q.length){ g.moveTo(-10,BASIS); g.lineTo(W+10,BASIS); } else Q.forEach((v,i)=>{ const x=W*i/(Q.length-1), y=BASIS-(v-lo)/((hi-lo)||1)*amp; i?g.lineTo(x,y):(g.moveTo(-10,y),g.lineTo(x,y)); }); };
+  linie(); g.lineTo(W+10,H+10); g.lineTo(-10,H+10); g.closePath(); g.fillStyle=DU; g.fill(); linie(); g.strokeStyle="#f0a673"; g.lineWidth=9; g.lineJoin="round"; g.stroke();
+  // beim Foto die Route klein als Linie dazu
+  if(art==="foto"&&tr.length>1){ const v=thView(tr,300,300); g.save(); g.translate(60,60); g.lineJoin=g.lineCap="round"; for(const [f,w] of [["rgba(0,0,0,.35)",16],["#fcf7ee",9]]){ g.strokeStyle=f; g.lineWidth=w; g.beginPath(); tr.forEach((p,i)=>i?g.lineTo(v.X(p),v.Y(p)):g.moveTo(v.X(p),v.Y(p))); g.stroke(); } g.restore(); }
+  g.textBaseline="alphabetic"; let t=dachTxt(a.title), gr=150; const br=s=>{ g.font=`700 ${s}px 'Barlow Condensed'`; return g.measureText("^"+t).width; }; while(gr>66&&br(gr)>W-120) gr-=4; while(br(gr)>W-120&&t.length>4) t=t.slice(0,-2).trim()+"…";
+  let x=(W-br(gr))/2; g.textAlign="left"; g.fillStyle="#f0a673"; g.fillText("^",x,BASIS+165); x+=g.measureText("^").width; g.fillStyle="#fcf7ee"; g.fillText(t,x,BASIS+165);
+  const V=[[fmtKm(st.m||0),"km"],[fmtInt(st.up||0),"hm"],...(st.h>0?[[fmtH(st.h),"h"]]:[])]; g.textAlign="center"; V.forEach(([z,e],i)=>{ const mx=W/2+(i-(V.length-1)/2)*265; g.font="700 88px 'Barlow Condensed'"; g.fillText(z,mx,BASIS+295); g.font="500 36px 'Barlow'"; g.globalAlpha=.8; g.fillText(e,mx,BASIS+345); g.globalAlpha=1; });
+  g.font="700 50px 'Barlow Condensed'"; const bw=g.measureText("qfe-active").width+72; g.fillStyle=DU; g.beginPath(); g.roundRect(W-bw-48,48,bw,96,28); g.fill(); g.fillStyle="#fcf7ee"; g.fillText("qfe-active",W-48-bw/2,113);
+  if(art!=="foto"){ g.font="500 24px 'Barlow'"; g.globalAlpha=.55; g.fillText("Karte: OpenStreetMap-Mitwirkende, Mapterhorn",W/2,H-36); g.globalAlpha=1; } return !!im||art==="foto"; }
+function bildTeilen(a){ const PH=photosByTime(a); let art="3d", fi=0, eig=null, lauf=0, blob=null;
+  dialog(`<h2>Bild zum Teilen</h2><div class="tbw"><canvas id="tbC" width="1080" height="1920"></canvas><span id="tbL">Bild wird gemacht …</span></div>
+    <div class="hseg" role="tablist"><button data-b="3d" aria-pressed="true">3D</button><button data-b="karte" aria-pressed="false">Karte</button><button data-b="foto" aria-pressed="false">Foto</button></div>
+    <div class="hact" id="tbF" hidden>${PH.length>1?`<button class="tlink" id="tbN">Nächstes Foto</button>`:""}<label class="tlink">${si("camera")} Anderes Foto<input type="file" id="tbI" accept="image/*" hidden></label></div>
+    <div class="hact hlin tbk"><button class="tlink grau" id="cancel">Zurück</button><button class="tlink" id="tbS" disabled>Bild speichern</button><button class="tlink pri re" id="tbT" disabled>${si("share")} Teilen</button></div>`,d=>{
+    const cv=d.querySelector("#tbC"), S1=d.querySelector("#tbS"), T1=d.querySelector("#tbT"), name=`qfe-active ${dachTxt(a.title)}.jpg`.replace(/[^\wäöüÄÖÜß\-. ]+/g,"_");
+    const mal=async()=>{ const my=++lauf, w=document.createElement("canvas"); w.width=1080; w.height=1920; blob=null; S1.disabled=T1.disabled=true; d.querySelector("#tbL").hidden=false; let f=null; try{ if(art==="foto") f=eig||await bildLaden(fotoUrl(PH[fi])); }catch(e){ toast("Das Foto lässt sich gerade nicht laden."); }
+      await bildMalen(w,a,art,f); if(my!==lauf||!cv.isConnected) return; cv.getContext("2d").drawImage(w,0,0); d.querySelector("#tbL").hidden=true; blob=await new Promise(r=>w.toBlob(r,"image/jpeg",.92)); if(my!==lauf) return; S1.disabled=T1.disabled=!blob; };
+    const seg=()=>{ d.querySelectorAll("[data-b]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.b===art)); d.querySelector("#tbF").hidden=art!=="foto"; };
+    d.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{ if(b.dataset.b==="foto"&&!PH.length&&!eig){ d.querySelector("#tbI").click(); return; } art=b.dataset.b; seg(); mal(); });
+    d.querySelector("#tbI").onchange=async e=>{ const f=e.target.files?.[0]; e.target.value=""; if(!f) return; try{ eig=await bildLaden(await resizeImg(f,1920)); art="foto"; seg(); mal(); }catch(x){ toast("Dieses Bild lässt sich nicht öffnen."); } };
+    const n=d.querySelector("#tbN"); if(n) n.onclick=()=>{ if(eig) eig=null; else fi=(fi+1)%PH.length; mal(); };
+    const sichern=()=>{ const u=URL.createObjectURL(blob), l=document.createElement("a"); l.href=u; l.download=name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(u),6e4); };
+    d.querySelector("#cancel").onclick=()=>{ lauf++; closeDialog(); }; S1.onclick=()=>{ sichern(); toast("Bild gespeichert."); };
+    T1.onclick=async()=>{ const f=new File([blob],name,{type:"image/jpeg"}); if(navigator.canShare?.({files:[f]})){ try{ await navigator.share({files:[f]}); }catch(e){ if(e.name!=="AbortError") sichern(); } } else { sichern(); toast("Teilen geht hier nicht direkt, das Bild ist gespeichert.",5000); } };
+    mal(); }); }
 
 /* ================= Legende ================= */
 function legendHTML(){
@@ -6856,7 +7127,7 @@ function dialog(html,init){ if(!/vs-head/.test(html)) $("#dlgin").classList.remo
 function closeDialog(){ $("#dlg").hidden=true; }
 $("#dlg").addEventListener("click",e=>{ if(e.target.id==="dlg") closeDialog(); });
 $("#settingsbtn").onclick=()=>dialog(`<h2>Einstellungen</h2>
-  <label for="sn" class="small">Dein Name im Feed</label><input type="text" id="sn" value="${esc(S.settings.name)}">
+  <label for="sn" class="small">Dein Name</label><input type="text" id="sn" value="${esc(S.settings.name)}">
   <label for="sm" class="small">Mapillary-Zugangsschlüssel (optional, für mehr Trailview-Bilder)</label><input type="text" id="sm" value="${esc(S.settings.mly)}" placeholder="MLY|…">
   <p class="small" style="margin:0">Kostenlos: auf mapillary.com anmelden, unter „Developers“ eine App anlegen und den „Client Token“ hier einfügen.</p>
   <div class="row"><button class="btn primary" id="ok">Speichern</button><button class="btn" id="cancel">Abbrechen</button></div>`,(d)=>{
@@ -6880,12 +7151,12 @@ function clearExplorePoint(){ if(typeof xMarker==="undefined") return; xMarker?.
   new MutationObserver(place).observe(tabs,{subtree:true,attributes:true,attributeFilter:["aria-selected"]}); try{ new ResizeObserver(place).observe(tabs); }catch(e){} addEventListener("resize",place); document.fonts?.ready?.then(place); place(); }catch(e){} })();
 function switchTab(name){ const prev=$$(".tab").find(t=>t.getAttribute("aria-selected")==="true")?.dataset.tab;
   PLAN_ON=(name==="plan"); showPlanOnMap(PLAN_ON); // v1976: immer (auch während Kartenstücke laden), sonst blieb die Route nach dem Zurückwechseln unsichtbar
-  if(prev==="explore"&&name!=="explore") clearExplorePoint();
+  if(prev==="explore"&&name!=="explore") clearExplorePoint(); if(!$("[data-pane=home]").hidden) HM.top=$("[data-pane=home]").scrollTop;
   // v2072: violetter Ausgangspunkt (Punkt auf Karte) und blauer Ort-Punkt nur im Reiter Entdecken zeigen; Antipp-Modus beim Verlassen beenden
   try{ if(name!=="explore"){ if(NB.picking){ NB.picking=false; $("#nbPickS").textContent=NB.pickPt?.name||"Tippe danach auf die Karte."; map.getCanvas().style.cursor=""; } nbPickMarker?.getElement().classList.add("off"); nbPlaceMarker?.getElement().classList.add("off"); } else renderNbSrc(); }catch(e){}
-  if(name!=="act"&&typeof clearActPhotos==="function"){ clearActPhotos(); map.getSource("actv")?.setData(fc([])); map.getSource("actvp")?.setData(fc([])); map.getSource("actvh")?.setData(fc([])); } $$(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.tab===name)); $$("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!==name); try{ refreshMine(); }catch(_){}
-  if(name==="profile") renderProfile(); if(name==="feed") renderFeed(); if(name==="plan") requestAnimationFrame(()=>drawProfile()); }
-$$(".tab").forEach(t=>t.onclick=()=>{ if(t.dataset.tab==="profile"&&!$("[data-pane=profile]").hidden&&typeof PF!=="undefined") PF.view=null; switchTab(t.dataset.tab); if(t.dataset.tab==="explore") setMode("explore"); if(t.dataset.tab==="plan") setMode("plan"); });
+  if(name==="pack") clearActPhotos(); if(name!=="act"&&name!=="pack"&&typeof clearActPhotos==="function"){ clearActPhotos(); map.getSource("actv")?.setData(fc([])); map.getSource("actvp")?.setData(fc([])); map.getSource("actvh")?.setData(fc([])); } $$(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.tab===name)); $$("[data-pane]").forEach(p=>p.hidden=p.dataset.pane!==name); try{ refreshMine(); }catch(_){}
+  if(name==="profile") renderProfile(); if(name==="home") renderHome(); if(name==="plan") requestAnimationFrame(()=>drawProfile()); }
+$$(".tab").forEach(t=>t.onclick=()=>{ if(t.dataset.tab==="profile"&&!$("[data-pane=profile]").hidden&&typeof PF!=="undefined") PF.view=null; switchTab(t.dataset.tab); if(t.dataset.tab==="explore") setMode("explore"); if(t.dataset.tab==="plan") setMode("plan"); if(t.dataset.tab==="home"&&planerZu()) setPanel(true); });
 function setMode(m){ S.mode=m; try{ updMini(); }catch(e){} $("#m-plan").setAttribute("aria-pressed",m==="plan"); $("#m-explore").setAttribute("aria-pressed",m==="explore"); map.getCanvas().style.cursor=m==="explore"?"help":""; }
 $("#m-plan").onclick=()=>{ setMode("plan"); switchTab("plan"); };
 $("#m-explore").onclick=()=>{ setMode("explore"); switchTab("explore"); };
@@ -7309,7 +7580,7 @@ let sT; $("#q").addEventListener("input",e=>{ clearTimeout(sT); const v=e.target
 $("#q").addEventListener("keydown",e=>{ if(e.key==="Escape") $("#results").hidden=true; if(e.key==="Enter") $("#results button[data-i]")?.click(); });
 document.addEventListener("click",e=>{ if(!e.target.closest(".search")) $("#results").hidden=true; if(!e.target.closest("#layers,#layerbtn")) $("#layers").hidden=true; });
 
-renderActs(); renderWpList(); renderTours();
+renderActs(); renderWpList(); renderTours(); switchTab("home"); // v2184: die App startet mit Home
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{ renderActs(); drawRoute(); drawProfile(); });
 </script>
 <script>
