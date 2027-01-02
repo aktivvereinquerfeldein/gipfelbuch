@@ -1,4 +1,4 @@
-# Sperren – Prüfliste (2027-01-01)
+# Sperren – Prüfliste (2027-01-02)
 
 Für den Abgleich mit Claude (April/Oktober) oder zwischendurch. Entscheidungen in daten/sperren/entscheidungen.json.
 
